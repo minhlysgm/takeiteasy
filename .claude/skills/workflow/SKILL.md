@@ -90,11 +90,14 @@ Cập nhật STATE sau mỗi task con. Xong → sang ⑥ luôn.
 5. `git push -u origin task/<slug>` → `npm run deploy:wait -- --env preview` → `npm run smoke -- <URL in ra>`.
 6. Gộp **một tin**: link Preview (để Minh bấm thử, nhất là trên điện thoại) + kết quả smoke + báo cáo ⑦.
 
-Preview bị khoá đăng nhập (smoke nhận trang đăng nhập Vercel / 302 về `vercel.com/sso-api` / 401) →
-**dừng ở ⑥**, nhờ Minh: **(Khuyên dùng)** tắt khoá Preview trong Vercel (Settings → Deployment Protection →
-Vercel Authentication: tắt, hoặc chỉ bật cho Production) — không phải sửa code; cách kia là mã bỏ qua cho
-automation, nhưng `smoke` chưa biết gửi mã đó (phải làm thêm). Minh "ok" = đã làm xong → chạy lại smoke;
-vẫn bị khoá → báo lại, không chạy lặp. Không bỏ qua bước Preview.
+**Lệnh báo lỗi → dừng, báo Minh nguyên lời nhắn, không chạy lặp, không sửa code:**
+- `smoke` thoát **4** = bản deploy bị Vercel khoá đăng nhập. Nhờ Minh tắt Vercel Authentication (Vercel → Settings →
+  Deployment Protection) — không phải sửa code; lưu ý cho Minh: tắt rồi người ngoài cũng gọi được tra nghĩa trên bản
+  Preview, vẫn bị trần $9 và 30 lượt/giờ chặn. Minh "ok" = đã tắt → chạy lại smoke; vẫn 4 → báo lại.
+  Không bỏ qua bước Preview.
+- `smoke` thoát **5** (không vào được URL) hoặc `deploy:wait` thoát khác 0 (1 Vercel báo hỏng · 2 quá giờ ·
+  3 GitHub lỗi / hết lượt hỏi · 4 commit chưa push · 64 lỗi git) → báo lời nhắn của lệnh + đề xuất bước kế.
+- Smoke xanh nhưng tra nghĩa **skipped** (bị giới hạn lượt) → ghi rõ trong báo cáo là lần này chưa kiểm được tra nghĩa.
 
 **⑦ Nghiệm thu** _(cổng: Minh duyệt)_ — Báo cáo ngắn: làm được gì, bằng chứng (output test, ảnh
 chụp, link Preview), những quyết định bạn tự chọn, và một dòng "sub-agent: N haiku · N sonnet · N opus".
@@ -102,10 +105,11 @@ Minh "ok" **một lần** → tự làm hết, không hỏi thêm:
 1. `git checkout main && git pull --ff-only && git merge --no-ff task/<slug>` → `git push origin main`.
 2. `npm run deploy:wait -- --env production` (chờ xong) → `npm run smoke -- https://takeiteasy-navy.vercel.app`
    (domain Production công khai; URL riêng từng bản deploy bị Vercel khoá đăng nhập).
-3. Xanh → trên `main`: chuyển task sang "Đã xong" trong STATE (kèm commit + URL đã kiểm), commit
+3. Xanh → trên `main`: chuyển task sang "Đã xong" trong STATE (kèm commit + URL đã kiểm; STATE chỉ giữ
+   3 mục gần nhất, mục cũ nhất dời xuống cuối `docs/workflow/DA-XONG.md`), commit
    `chore: state — …`, `git push origin main` (chỉ đổi giấy tờ, không smoke lại); xoá nhánh
    (`git branch -d task/<slug>`, `git push origin --delete task/<slug>`), gợi ý task kế từ backlog.
-4. **Đỏ → dừng, báo Minh ngay**: lỗi gì, ảnh trong `test-results/`, đề xuất (quay về bản cũ hay sửa tiếp).
+4. **`deploy:wait` hoặc smoke đỏ → dừng, báo Minh ngay**: lỗi gì, ảnh trong `test-results/`, đề xuất (quay về bản cũ hay sửa tiếp).
    Không tự revert, không tự sửa khi Minh chưa chọn.
 
 ## Context — giữ session gọn
