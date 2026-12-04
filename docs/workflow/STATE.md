@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhận 2026-12-04, nhánh `task/ai-workflow-v2` (tạo sớm từ lúc duyệt spec; spec + plan + STATE commit trên nhánh này, `main` chưa đổi). Spec đã duyệt 2026-12-04: `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`. Đang ở **④ Plan — chờ Minh duyệt** `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md` (6 task con: 1 `deploy:wait` · 2 `smoke` · 3 `verify` + build · 4 `.claude/settings.json` · 5 skill `workflow` v2 · 6 dọn STATE/CLAUDE.md). Duyệt xong → đổi session → ⑤ Build bắt đầu từ Task 1 (Task 1–2 giao sonnet, Task 3–6 session chính làm).
+**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhận 2026-12-04, nhánh `task/ai-workflow-v2` (tạo sớm từ lúc duyệt spec; spec + plan + STATE commit trên nhánh này, `main` chưa đổi). Spec đã duyệt 2026-12-04: `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`. Plan đã duyệt 2026-12-04: `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md`. Đang ở **⑤ Build — chưa bắt đầu, bước kế: Task 1** (6 task con: 1 `deploy:wait` · 2 `smoke` · 3 `verify` + build · 4 `.claude/settings.json` · 5 skill `workflow` v2 · 6 dọn STATE/CLAUDE.md). Task 1–2 giao implementer `model: sonnet` + review sonnet (theo `superpowers:subagent-driven-development`); Task 3–6 session chính làm. Session build cần đọc: plan (đủ để làm), spec khi cần đối chiếu. Xong 6 task → ⑥ ⑦ chạy theo quy trình mới (mục "Sau Build" cuối plan).
 
 - Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
 
