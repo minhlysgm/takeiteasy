@@ -16,7 +16,8 @@
     "ui:snap": "node scripts/ui-snap.mjs",
     "content": "node scripts/content/cards.ts",
     "verify": "tsc --noEmit && eslint . --max-warnings=0 && vitest run && playwright test",
-    "audio": "tsx scripts/audio/generate.ts"
+    "audio": "tsx scripts/audio/generate.ts",
+    "deploy:wait": "node scripts/deploy/wait.ts"
   },
   "repository": {
     "type": "git",
