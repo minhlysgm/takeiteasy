@@ -1,7 +1,7 @@
 # takeiteasy
 
-Reader song ngữ giúp học tiếng Anh qua đọc sách: nguyên văn + bản dịch, các "chunk" đáng học được
-gạch chân, ghi chú tay và drawer giải thích. Next.js 16 (App Router) · React 19 · Tailwind 3 · TypeScript.
+Học tiếng Anh qua sách bằng **thẻ "vẽ trước"**: hình phác thảo tự vẽ, rồi đoạn mô tả tiếng Anh + bản dịch
+do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi chú tay và drawer giải thích. Next.js 16 (App Router) · React 19 · Tailwind 3 · TypeScript.
 
 ## Cách làm việc — QUAN TRỌNG
 
@@ -9,7 +9,8 @@ gạch chân, ghi chú tay và drawer giải thích. Next.js 16 (App Router) · 
 - Minh **không nhớ cú pháp**. Khi Minh nói "tiếp", "task tiếp theo", "làm tiếp", "ok/duyệt",
   "đang tới đâu rồi", hoặc mô tả task mới → **đọc `docs/workflow/STATE.md` rồi dùng skill `workflow`**.
 - Quy trình 7 trạm: ① Nhận task → ② Làm rõ → ③ Chốt spec → ④ Plan → ⑤ Build → ⑥ Kiểm thử & soi UI → ⑦ Nghiệm thu.
-  Chi tiết trong `.claude/skills/workflow/SKILL.md`.
+  Push = Vercel deploy: ⑥ push nhánh → smoke bản Preview → gửi link cho Minh; ⑦ Minh "ok" → merge, push `main`
+  → smoke Production. Chi tiết (kèm bảng model cho sub-agent) trong `.claude/skills/workflow/SKILL.md`.
 - Minh thích phản biện kiểu Product Owner, duyệt từng phần, và **xem mockup trước khi chốt UI**.
 - **Nội dung thẻ** (Minh gửi ảnh/đoạn sách, "biên tập", "làm thẻ", "thẻ tiếp", "biên tập tiếp", góp ý câu chữ/hình
   của một thẻ) → **dùng skill `bien-tap`**, không dùng `workflow`. "tiếp" trơn = `workflow` (task code trong STATE).
@@ -22,7 +23,9 @@ gạch chân, ghi chú tay và drawer giải thích. Next.js 16 (App Router) · 
 | `npm test` | Unit test (vitest, `tests/`) |
 | `npm run e2e` | E2E (Playwright, `e2e/`) — tự bật dev server nếu chưa chạy |
 | `npm run lint` | ESLint (flat config `eslint.config.mjs`), cảnh báo cũng tính là hỏng |
-| `npm run verify` | type-check + lint + unit + e2e — **bắt buộc xanh trước khi báo "xong"** |
+| `npm run verify` | type-check + lint + unit + build + e2e — **bắt buộc xanh trước khi báo "xong"** |
+| `npm run deploy:wait` | Chờ Vercel deploy xong commit hiện tại, in URL — `-- --env preview\|production` |
+| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 9 kịch bản, có một lượt tra nghĩa thật (Production: `https://takeiteasy-navy.vercel.app`) |
 | `npm run ui:snap` | Chụp màn hình desktop/mobile × sáng/tối vào `.ui-snaps/` |
 | `npm run content -- status` | Sổ thẻ: đã biên tập tới đâu, thẻ nào dở (thêm `check [id]`, `preview <id>`, `ledger`) |
 | `npm run audio` | Tạo file giọng ElevenLabs còn thiếu vào `public/audio/` (`--dry-run` xem trước số ký tự, `--prune` xoá file thừa) |
@@ -34,7 +37,8 @@ gạch chân, ghi chú tay và drawer giải thích. Next.js 16 (App Router) · 
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)
 - `docs/content/<book>/` — biên tập thẻ: `SO-THE.md` (sổ thẻ) + `cards/<id>.md|.sketch.json` · `scripts/content/cards.ts` — công cụ soát
-- `docs/superpowers/specs|plans/` — spec & plan đã duyệt · `docs/workflow/STATE.md` — trạng thái + backlog
+- `scripts/deploy/` — `deploy:wait`, `smoke` · `e2e/smoke/*.smoke.ts` — bộ smoke (config riêng `playwright.smoke.config.ts`, `npm run e2e` không nhặt)
+- `docs/superpowers/specs|plans/` — spec & plan đã duyệt · `docs/workflow/STATE.md` — trạng thái + backlog (cũ: `DA-XONG.md`)
 
 ## Quy ước
 
