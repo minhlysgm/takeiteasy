@@ -5,7 +5,16 @@
 
 ## Đang làm
 
-_(trống — đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" (giới hạn lượt theo IP giả được), chờ Minh đồng ý)_
+**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhận 2026-12-04, đang ở **③ Chốt spec — chờ Minh duyệt** `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md` (chưa commit; duyệt xong thì commit spec + STATE rồi sang ④ Plan).
+
+- Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
+
+- Minh muốn: mở session → mô tả task → Claude ghi nhận → session chính (model cao nhất) đọc hiểu, giao sub-agent model thấp hơn làm → test → deploy (push GitHub → Vercel tự deploy) → agent tự kiểm trên site thật. **Không** làm GitHub Actions.
+- Đã kiểm (2026-12-04): `npm run verify` xanh (525 unit / 268 e2e), `npm run build` qua; máy không có `gh` / `vercel` CLI nhưng repo public nên đọc được trạng thái deploy qua `api.github.com/repos/minhlysgm/takeiteasy/deployments` (vercel[bot] ghi `success` + URL); URL deploy mở được không cần đăng nhập; e2e hiện gắn cứng `localhost:3000`, `/api/lookup` luôn bị giả, `verify` chưa có `next build`.
+- Claude tự chọn (Minh đổi được ở ③): Explore = haiku, implementer = sonnet, review = opus, session chính chỉ nhận task / spec / plan / điều phối / nghiệm thu — bảng model nằm trong skill `workflow`, ghi rõ model mỗi lần giao (không tạo `.claude/agents/`); cỡ S làm thẳng, không giao sub-agent; kiểm prod bằng bộ smoke Playwright nhỏ (`E2E_BASE_URL`), không chạy cả 268 test; thêm `next build` vào `verify`.
+- Gộp luôn việc dọn từ lần soát 2026-12-04: hook SessionStart chưa từng tồn tại (thêm `.claude/settings.json`), skill `artifact-design` không có, quyền `git add/merge/branch *` cho chạy thẳng, STATE lệch ("chưa push", backlog số 0, "Đã xong" quá dài), dòng mô tả CLAUDE.md cũ.
+
+_(đề xuất sau task này: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B")_
 
 ## Backlog
 
