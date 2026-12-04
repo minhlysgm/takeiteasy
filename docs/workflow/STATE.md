@@ -5,17 +5,9 @@
 
 ## Đang làm
 
-**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhánh `task/ai-workflow-v2`. Spec `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`, plan `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md` (đều đã duyệt 2026-12-04). Đang ở **⑥ Kiểm thử & soi** (⑤ xong cả 6 task):
+_(trống)_
 
-- ✅ Task 1 `npm run deploy:wait` · Task 2 `npm run smoke` (9/9 xanh vào Production trong 7,3 giây, có 1 lượt tra nghĩa thật) · Task 3 `verify` có `next build` · Task 4 `.claude/settings.json` (Minh chép tay vì Claude bị chặn ghi file quyền; hook nạp STATE đã kiểm bằng `claude -p` ✅, `git add -A` / `push --force` bị chặn ✅) · Task 5 skill `workflow` v2 (diễn tập opus 2 vòng) · Task 6 dọn STATE/CLAUDE.md.
-- ⑥ (2026-12-04): review opus → Minh "ok" → sửa I1 (tra nghĩa smoke chọn cụm ngẫu nhiên, không trúng cache), I2 (smoke thoát 4 khi bị khoá đăng nhập), M3/M10 (`deploy:wait`: inactive, commit chưa push, test mã thoát), M5/M9 (skill). Review sonnet duyệt. `verify` xanh (561 unit · build · 268 e2e). Đã push nhánh; `deploy:wait --env preview` → `https://takeiteasy-p6filhy6h-minhly-3677s-projects.vercel.app`; **smoke Preview thoát 4 = bị Vercel khoá**. Thử đường hỏng (tiêu chí 11): smoke vào `https://example.com` → 9 failed, thoát 1 → dừng, không sửa ✅.
-- 2026-12-04: Minh nhờ → Claude tắt Vercel Authentication qua trình duyệt Playwright (Minh đã đăng nhập sẵn) → Preview mở công khai (200). **Smoke Preview 9/9 xanh, 7,7 giây**, có tra nghĩa thật.
-- **Đang ở ⑦ — chờ Minh "ok"** (đã gửi link Preview + báo cáo). "ok" → `git checkout main && git pull --ff-only && git merge --no-ff task/ai-workflow-v2` → `git push origin main` → `npm run deploy:wait -- --env production` → `npm run smoke -- https://takeiteasy-navy.vercel.app` → xanh: STATE "Đã xong" (dời mục cũ nhất sang DA-XONG), commit + push main, xoá nhánh máy + GitHub. Sub-agent: 0 haiku · 7 sonnet · 3 opus.
-- Phát hiện lúc build: URL riêng của từng bản deploy (kể cả Preview) bị Vercel khoá đăng nhập (302 → `vercel.com/sso-api`); domain Production `https://takeiteasy-navy.vercel.app` mở công khai → smoke prod chạy vào domain đó. Đã tắt Vercel Authentication 2026-12-04 → Preview giờ mở công khai.
-- Sau Task 4 → ⑥ ⑦ theo quy trình mới (mục "Sau Build" cuối plan). Tiêu chí 9 chỉ kiểm được ở task kế sau khi v2 lên `main`: **task kế là phép thử tiêu chí 9; vấp chỗ nào thì sửa skill ngay trong task đó.**
-- Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
-
-_(đề xuất sau task này: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task này sang "Đã xong", giữ câu này.)_
+_(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task đó sang "Đã xong", bỏ câu này.)_
 
 ## Backlog
 1. **[S] Giọng đọc: còn lại** — iOS có thể chặn giọng máy (dự phòng khi file lỗi) vì gọi ngoài cú chạm → cần thử iPhone thật; ~1,6 MB audio/thẻ → tính Git LFS/kho ngoài trước ~50 thẻ.
@@ -34,7 +26,7 @@ _(đề xuất sau task này: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B
 
 ## Đã xong
 
+- 2026-12-04 · AI workflow v2: phân tầng model + deploy tự kiểm (cỡ M) — bảng model trong skill `workflow` (haiku đọc · sonnet code/review · opus review nhánh), ⑥ push nhánh → `deploy:wait` → smoke Preview, ⑦ "ok" một lần → merge + push main → smoke prod; `npm run deploy:wait`, `npm run smoke` (9 kịch bản, tra nghĩa cụm ngẫu nhiên), `verify` có `next build`, `.claude/settings.json` (hook nạp STATE, chặn force-push/add -A/reset --hard), STATE gọn + `DA-XONG.md`. Tắt Vercel Authentication (Preview công khai). Spec `2026-12-04-ai-workflow-v2-design.md`, plan `2026-12-04-ai-workflow-v2.md`. vitest 561 / e2e 268. Merge `eefa9df`, smoke prod `https://takeiteasy-navy.vercel.app` 9/9 xanh.
 - 2026-11-07 · Giọng đọc: vụn vặt từ ⑥ (cỡ S · UI): viền focus cả dòng giọng, ←/→, Safari focus khi bấm, nhớ giọng khi localStorage chặn, hook `useCloseOnFocusOut` dùng chung, `npm run audio` báo đúng lỗi `.env.local` + thử lại 429, gia cố test (không Web Speech, mẫu dừng, ✕, Shift+Tab). Giữ nút "thử" trong radiogroup. vitest 525 / e2e 268
 - 2026-11-07 · Header mobile dính, ẩn khi cuộn xuống / hiện khi cuộn lên (cỡ S · UI) — mockup B https://claude.ai/artifact/MQCiiRy7KPJkK38nsARH9i; `lib/useHideOnScroll.ts` (≤ 44px luôn hiện, ngưỡng 8px, focus vào header đang ẩn → hiện + giữ chỗ đang đọc), chỉ mobile, 200ms ease-out + motion-reduce. Test `e2e/header-autohide(.mobile).spec.ts`, `tests/hide-on-scroll.test.ts`. vitest 517 / e2e 261. **Chưa thử máy thật** (iOS bounce cuối trang có thể làm header hiện thoáng)
-- 2026-11-07 · Giọng đọc AI ElevenLabs + chọn 1 trong 5 giọng (cỡ M · UI): "đọc to" + ▶ câu ví dụ phát file audio tạo sẵn (eleven_multilingual_v2, tạo lúc đang gói Starter → dùng thương mại được), file lỗi thì lui về giọng máy; chọn giọng Will (mặc định)/Brian/Adam/Sarah/Jessica, có nghe thử, nhớ lựa chọn (`tie:voice`), header mobile (loa) + desktop (phím v). `npm run audio` tạo file còn thiếu (tên theo hash nội dung, chặn file ≤ 1 KB), test đỏ khi thiếu audio, cache `immutable` cho `/audio/*`. Spec `2026-11-06-ai-voice-design.md`, plan `2026-11-06-ai-voice.md`, mockup A https://claude.ai/artifact/6CpSz4ffdVoBQtjYvfkYJE. ⑥ sửa 9 mục (tương phản, vùng bấm ▶ 24px, tiêu đề giữa, nút không giật, ■/▶ aria-hidden…). Minh duyệt 3 quyết định tự chọn: tắt nút "N" dev, đóng ô bằng chuột không trả focus (desktop), `--dry-run` không cần key. vitest 512 / e2e 255
 - Cũ hơn: `docs/workflow/DA-XONG.md`

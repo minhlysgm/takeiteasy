@@ -106,7 +106,7 @@ Minh "ok" **một lần** → tự làm hết, không hỏi thêm:
 2. `npm run deploy:wait -- --env production` (chờ xong) → `npm run smoke -- https://takeiteasy-navy.vercel.app`
    (domain Production công khai; URL riêng từng bản deploy bị Vercel khoá đăng nhập).
 3. Xanh → trên `main`: chuyển task sang "Đã xong" trong STATE (kèm commit + URL đã kiểm; STATE chỉ giữ
-   3 mục gần nhất, mục cũ nhất dời xuống cuối `docs/workflow/DA-XONG.md`), commit
+   3 mục gần nhất, mục cũ nhất chuyển lên đầu danh sách trong `docs/workflow/DA-XONG.md`), commit
    `chore: state — …`, `git push origin main` (chỉ đổi giấy tờ, không smoke lại); xoá nhánh
    (`git branch -d task/<slug>`, `git push origin --delete task/<slug>`), gợi ý task kế từ backlog.
 4. **`deploy:wait` hoặc smoke đỏ → dừng, báo Minh ngay**: lỗi gì, ảnh trong `test-results/`, đề xuất (quay về bản cũ hay sửa tiếp).
