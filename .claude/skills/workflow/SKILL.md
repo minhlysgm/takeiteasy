@@ -108,7 +108,7 @@ Minh "ok" **một lần** → tự làm hết, không hỏi thêm:
 3. Xanh → trên `main`: chuyển task sang "Đã xong" trong STATE (kèm commit + URL đã kiểm; STATE chỉ giữ
    3 mục gần nhất, mục cũ nhất chuyển lên đầu danh sách trong `docs/workflow/DA-XONG.md`), commit
    `chore: state — …`, `git push origin main` (chỉ đổi giấy tờ, không smoke lại); xoá nhánh
-   (`git branch -d task/<slug>`, `git push origin --delete task/<slug>`), gợi ý task kế từ backlog.
+   (GitHub trước: `git push origin --delete task/<slug>`, rồi `git branch -d task/<slug>`), gợi ý task kế từ backlog.
 4. **`deploy:wait` hoặc smoke đỏ → dừng, báo Minh ngay**: lỗi gì, ảnh trong `test-results/`, đề xuất (quay về bản cũ hay sửa tiếp).
    Không tự revert, không tự sửa khi Minh chưa chọn.
 
