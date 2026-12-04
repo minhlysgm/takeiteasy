@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhận 2026-12-04, đang ở **③ Chốt spec — chờ Minh duyệt** `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md` (chưa commit; duyệt xong thì commit spec + STATE rồi sang ④ Plan).
+**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhận 2026-12-04, nhánh `task/ai-workflow-v2` (tạo sớm từ lúc duyệt spec; spec + plan + STATE commit trên nhánh này, `main` chưa đổi). Spec đã duyệt 2026-12-04: `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`. Đang ở **④ Plan — chờ Minh duyệt** `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md` (6 task con: 1 `deploy:wait` · 2 `smoke` · 3 `verify` + build · 4 `.claude/settings.json` · 5 skill `workflow` v2 · 6 dọn STATE/CLAUDE.md). Duyệt xong → đổi session → ⑤ Build bắt đầu từ Task 1 (Task 1–2 giao sonnet, Task 3–6 session chính làm).
 
 - Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
 
