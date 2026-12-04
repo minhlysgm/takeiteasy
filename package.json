@@ -17,7 +17,8 @@
     "content": "node scripts/content/cards.ts",
     "verify": "tsc --noEmit && eslint . --max-warnings=0 && vitest run && playwright test",
     "audio": "tsx scripts/audio/generate.ts",
-    "deploy:wait": "node scripts/deploy/wait.ts"
+    "deploy:wait": "node scripts/deploy/wait.ts",
+    "smoke": "node scripts/deploy/smoke.mjs"
   },
   "repository": {
     "type": "git",
