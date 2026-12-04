@@ -8,7 +8,7 @@ export type DeployEnv = "production" | "preview";
 export type DeployOutcome =
   | { kind: "success"; url: string; environment: string }
   | { kind: "failed"; state: string } // state của GitHub: "failure" | "error"
-  | { kind: "timeout" }
+  | { kind: "timeout"; sawDeployment: boolean } // sawDeployment: có lần nào thấy Vercel tạo deployment cho commit không
   | { kind: "api-error"; status: number; rateLimited: boolean };
 
 export interface WaitOptions {
@@ -52,6 +52,7 @@ export async function waitForDeploy(opts: WaitOptions): Promise<DeployOutcome> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let found: GhDeployment | null = null;
+  let sawDeployment = false;
   let slept = 0;
 
   for (;;) {
@@ -64,6 +65,7 @@ export async function waitForDeploy(opts: WaitOptions): Promise<DeployOutcome> {
     }
 
     if (found) {
+      sawDeployment = true;
       const res = await fetchFn(found.statuses_url, { headers });
       if (!res.ok) return apiError(res);
       const statuses = (await res.json()) as GhStatus[]; // mới nhất trước
@@ -73,10 +75,46 @@ export async function waitForDeploy(opts: WaitOptions): Promise<DeployOutcome> {
         const url = latest.environment_url || statuses.find((s) => s.environment_url)?.environment_url;
         if (url) return { kind: "success", url, environment: found.environment };
       }
+      // Deploy mới hơn trong cùng môi trường xong thì GitHub đánh dấu deploy cũ là "inactive" — nhưng nó từng thành công.
+      if (latest?.state === "inactive") {
+        const ok = statuses.find((s) => s.state === "success" && s.environment_url);
+        if (ok?.environment_url) return { kind: "success", url: ok.environment_url, environment: found.environment };
+      }
     }
 
-    if (slept >= timeoutMs) return { kind: "timeout" };
+    if (slept >= timeoutMs) return { kind: "timeout", sawDeployment };
     await sleep(intervalMs);
     slept += intervalMs;
+  }
+}
+
+/** Cái `wait.ts` cần làm: mã thoát + dòng in ra stdout (chỉ khi thành công: URL trần) + dòng in ra stderr. */
+export interface OutcomeReport {
+  code: number; // 0 xong · 1 deploy hỏng · 2 hết giờ chờ · 3 lỗi hỏi GitHub
+  stdout?: string;
+  stderr?: string;
+}
+
+export function describeOutcome(outcome: DeployOutcome): OutcomeReport {
+  switch (outcome.kind) {
+    case "success":
+      return { code: 0, stdout: outcome.url, stderr: `Deploy xong (${outcome.environment}).` };
+    case "failed":
+      return { code: 1, stderr: `Vercel báo deploy hỏng (${outcome.state}). Xem log trên Vercel.` };
+    case "timeout":
+      return {
+        code: 2,
+        stderr: outcome.sawDeployment
+          ? "Chờ 10 phút chưa thấy deploy xong."
+          : "Chờ 10 phút không thấy Vercel tạo deployment cho commit này.",
+      };
+    case "api-error":
+      if (outcome.rateLimited) {
+        return { code: 3, stderr: "GitHub hết lượt hỏi (60/giờ khi không đăng nhập). Chờ một lúc hoặc đặt GITHUB_TOKEN." };
+      }
+      if (outcome.status === 404) {
+        return { code: 3, stderr: "Không đọc được repo — nếu repo đã chuyển private thì cần GITHUB_TOKEN." };
+      }
+      return { code: 3, stderr: `GitHub trả lỗi ${outcome.status}.` };
   }
 }

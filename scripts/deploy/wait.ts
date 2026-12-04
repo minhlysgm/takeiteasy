@@ -3,18 +3,28 @@
  *
  * sha mặc định = HEAD; repo lấy từ `git remote get-url origin`; token (không bắt buộc) từ GITHUB_TOKEN.
  * Thành công: dòng stdout CUỐI CÙNG là URL trần (lệnh sau lấy bằng `tail -1`). Tiến độ in ra stderr.
- * Mã thoát: 0 xong · 1 deploy hỏng · 2 hết giờ chờ · 3 lỗi hỏi GitHub.
+ * Mã thoát: 0 xong · 1 deploy hỏng · 2 hết giờ chờ (kể cả "không thấy deployment nào")
+ *           · 3 lỗi hỏi GitHub · 4 commit chưa được push lên GitHub · 64 dùng sai (tuỳ chọn / lỗi git).
  */
 import { execFileSync } from "node:child_process";
-import { repoFromRemote, waitForDeploy } from "./deployStatus.ts";
+import { describeOutcome, repoFromRemote, waitForDeploy } from "./deployStatus.ts";
 import type { DeployEnv } from "./deployStatus.ts";
 
 const log = (msg: string) => console.error(msg);
-const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
 function fail(code: number, msg: string): never {
   log(msg);
   process.exit(code);
+}
+
+/** Chạy git; hỏng (không có origin, sha sai, không phải repo git…) thì báo tiếng Việt và thoát 64. */
+function git(what: string, ...args: string[]): string {
+  try {
+    return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  } catch (e) {
+    const detail = e instanceof Error ? e.message.split("\n")[0] : String(e);
+    return fail(64, `Không ${what} được (git ${args.join(" ")}): ${detail}`);
+  }
 }
 
 const args = process.argv.slice(2);
@@ -32,10 +42,15 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-const remote = git("remote", "get-url", "origin");
+const remote = git("lấy địa chỉ remote origin", "remote", "get-url", "origin");
 const repo = repoFromRemote(remote);
 if (!repo) fail(64, `Remote origin không phải GitHub: ${remote}`);
-sha = git("rev-parse", sha ?? "HEAD"); // rút gọn hay đầy đủ đều ra sha đủ 40 ký tự
+sha = git(`tìm commit ${sha ?? "HEAD"}`, "rev-parse", "--verify", `${sha ?? "HEAD"}^{commit}`); // rút gọn hay đầy đủ đều ra sha đủ 40 ký tự
+
+// Commit chưa push thì Vercel không bao giờ deploy nó → báo ngay, khỏi chờ 10 phút (không fetch, dùng nhánh remote đang có sẵn).
+if (!git("kiểm tra commit đã push chưa", "branch", "-r", "--contains", sha)) {
+  fail(4, `Commit ${sha.slice(0, 7)} chưa có trên GitHub — push trước rồi chạy lại.`);
+}
 
 log(`Chờ deploy ${sha.slice(0, 7)} (${repo}${env ? `, ${env}` : ""})…`);
 
@@ -58,23 +73,7 @@ try {
   fail(3, `Không gọi được GitHub: ${e instanceof Error ? e.message : String(e)}`);
 }
 
-switch (outcome.kind) {
-  case "success":
-    log(`Deploy xong (${outcome.environment}).`);
-    console.log(outcome.url);
-    break;
-  case "failed":
-    fail(1, `Vercel báo deploy hỏng (${outcome.state}). Xem log trên Vercel.`);
-    break;
-  case "timeout":
-    fail(2, "Chờ 10 phút chưa thấy deploy xong.");
-    break;
-  case "api-error":
-    if (outcome.rateLimited) {
-      fail(3, "GitHub hết lượt hỏi (60/giờ khi không đăng nhập). Chờ một lúc hoặc đặt GITHUB_TOKEN.");
-    } else if (outcome.status === 404) {
-      fail(3, "Không đọc được repo — nếu repo đã chuyển private thì cần GITHUB_TOKEN.");
-    } else {
-      fail(3, `GitHub trả lỗi ${outcome.status}.`);
-    }
-}
+const report = describeOutcome(outcome);
+if (report.stderr) log(report.stderr);
+if (report.stdout) console.log(report.stdout);
+process.exit(report.code);

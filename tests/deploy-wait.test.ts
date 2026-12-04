@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { repoFromRemote, waitForDeploy } from "../scripts/deploy/deployStatus.ts";
+import { describeOutcome, repoFromRemote, waitForDeploy } from "../scripts/deploy/deployStatus.ts";
 
 describe("repoFromRemote", () => {
   it("nhận https có và không có .git", () => {
@@ -79,15 +79,48 @@ describe("waitForDeploy", () => {
     expect(await waitForDeploy(base(fn))).toEqual({ kind: "failed", state: "error" });
   });
 
-  it("mãi pending → { kind: 'timeout' } sau đúng timeoutMs / intervalMs lần ngủ", async () => {
+  it("mãi pending → { kind: 'timeout', sawDeployment: true } sau đúng timeoutMs / intervalMs lần ngủ", async () => {
     const { fn } = fakeFetch({
       [DEPLOYS]: [{ body: [dep(1, "Production")] }],
       [STATUSES]: [{ body: [{ state: "pending" }] }],
     });
     const sleep = vi.fn(async () => {});
-    expect(await waitForDeploy(base(fn, sleep))).toEqual({ kind: "timeout" });
+    expect(await waitForDeploy(base(fn, sleep))).toEqual({ kind: "timeout", sawDeployment: true });
     expect(sleep).toHaveBeenCalledTimes(5);
     expect(sleep).toHaveBeenCalledWith(10);
+  });
+
+  it("hết giờ mà chưa từng thấy deployment nào → { kind: 'timeout', sawDeployment: false }", async () => {
+    const { fn } = fakeFetch({ [DEPLOYS]: [{ body: [] }] });
+    expect(await waitForDeploy(base(fn))).toEqual({ kind: "timeout", sawDeployment: false });
+  });
+
+  it("deployment cũ bị GitHub đánh dấu inactive nhưng từng success → trả success với URL đó", async () => {
+    const { fn } = fakeFetch({
+      [DEPLOYS]: [{ body: [dep(1, "Production")] }],
+      [STATUSES]: [
+        {
+          body: [
+            { state: "inactive" },
+            { state: "success", environment_url: "https://old.vercel.app" },
+            { state: "pending" },
+          ],
+        },
+      ],
+    });
+    expect(await waitForDeploy(base(fn))).toEqual({
+      kind: "success",
+      url: "https://old.vercel.app",
+      environment: "Production",
+    });
+  });
+
+  it("inactive mà chưa từng success → vẫn chờ tiếp (không trả success)", async () => {
+    const { fn } = fakeFetch({
+      [DEPLOYS]: [{ body: [dep(1, "Production")] }],
+      [STATUSES]: [{ body: [{ state: "inactive" }, { state: "pending" }] }],
+    });
+    expect(await waitForDeploy(base(fn))).toEqual({ kind: "timeout", sawDeployment: true });
   });
 
   it("chưa có deployment nào → chờ tiếp, lần sau có thì trả success", async () => {
@@ -155,5 +188,53 @@ describe("waitForDeploy", () => {
     });
     await waitForDeploy(base(fn2));
     expect((calls2[0].init?.headers as Record<string, string>).Authorization).toBeUndefined();
+  });
+});
+
+describe("describeOutcome", () => {
+  it("success → thoát 0, stdout đúng URL trần, tiến độ ở stderr", () => {
+    const out = describeOutcome({ kind: "success", url: "https://x.vercel.app", environment: "Production" });
+    expect(out.code).toBe(0);
+    expect(out.stdout).toBe("https://x.vercel.app");
+    expect(out.stderr).toContain("Production");
+  });
+
+  it("failed → thoát 1, nêu state, không có stdout", () => {
+    const out = describeOutcome({ kind: "failed", state: "error" });
+    expect(out.code).toBe(1);
+    expect(out.stderr).toContain("error");
+    expect(out.stdout).toBeUndefined();
+  });
+
+  it("timeout đã thấy deployment → thoát 2, câu 'chưa thấy deploy xong'", () => {
+    const out = describeOutcome({ kind: "timeout", sawDeployment: true });
+    expect(out.code).toBe(2);
+    expect(out.stderr).toBe("Chờ 10 phút chưa thấy deploy xong.");
+    expect(out.stdout).toBeUndefined();
+  });
+
+  it("timeout chưa từng thấy deployment → thoát 2, câu riêng", () => {
+    const out = describeOutcome({ kind: "timeout", sawDeployment: false });
+    expect(out.code).toBe(2);
+    expect(out.stderr).toBe("Chờ 10 phút không thấy Vercel tạo deployment cho commit này.");
+  });
+
+  it("api-error hết lượt → thoát 3, nhắc GITHUB_TOKEN", () => {
+    const out = describeOutcome({ kind: "api-error", status: 403, rateLimited: true });
+    expect(out.code).toBe(3);
+    expect(out.stderr).toContain("hết lượt");
+    expect(out.stderr).toContain("GITHUB_TOKEN");
+  });
+
+  it("api-error 404 → thoát 3, nói về repo private", () => {
+    const out = describeOutcome({ kind: "api-error", status: 404, rateLimited: false });
+    expect(out.code).toBe(3);
+    expect(out.stderr).toContain("private");
+  });
+
+  it("api-error khác → thoát 3, nêu mã lỗi", () => {
+    const out = describeOutcome({ kind: "api-error", status: 500, rateLimited: false });
+    expect(out.code).toBe(3);
+    expect(out.stderr).toContain("500");
   });
 });
