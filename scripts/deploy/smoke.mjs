@@ -1,5 +1,7 @@
 // `npm run smoke -- <URL>`: chạy bộ kiểm nhanh (Playwright) vào bản ĐÃ deploy.
 // Không bao giờ chạy vào máy mình, không bật server, không giả API.
+// Mã thoát: 0 xanh · khác 0 = Playwright (có test hỏng) · 2 URL sai / không chạy được Playwright
+//           · 4 bản deploy bị Vercel khoá đăng nhập · 5 không gọi tới được bản deploy.
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
@@ -24,7 +26,17 @@ export function parseSmokeUrl(arg) {
   return url.origin;
 }
 
-function main() {
+/**
+ * Soi phản hồi đầu tiên của bản deploy: bị khoá đăng nhập Vercel (Deployment Protection) thì "locked", còn lại "ok".
+ * `location` là header Location (không có thì null). Hàm thuần để test.
+ */
+export function classifyPreflight(status, location) {
+  if (status === 401) return "locked";
+  if (status >= 300 && status < 400 && location && /vercel\.com\/(sso-api|login)/.test(location)) return "locked";
+  return "ok";
+}
+
+async function main() {
   let smokeUrl;
   try {
     smokeUrl = parseSmokeUrl(process.argv[2]);
@@ -33,6 +45,23 @@ function main() {
     process.exit(2);
   }
   console.error(`Smoke vào ${smokeUrl}`);
+
+  // Bản deploy bị khoá đăng nhập thì Playwright chỉ thấy trang login → báo sớm, khỏi chạy cả bộ rồi hỏng khó hiểu.
+  try {
+    const res = await fetch(smokeUrl, { redirect: "manual" });
+    if (classifyPreflight(res.status, res.headers.get("location")) === "locked") {
+      console.error(
+        "Bản deploy này bị Vercel khoá đăng nhập (Deployment Protection) — smoke không vào được. " +
+          "Tắt Vercel Authentication trong Vercel → Settings → Deployment Protection rồi chạy lại.",
+      );
+      process.exit(4);
+    }
+  } catch (e) {
+    const why = e instanceof Error ? (e.cause instanceof Error ? `${e.message} (${e.cause.message})` : e.message) : String(e);
+    console.error(`Không gọi tới được ${smokeUrl}: ${why}`);
+    process.exit(5);
+  }
+
   const child = spawn("npx", ["playwright", "test", "-c", "playwright.smoke.config.ts"], {
     stdio: "inherit",
     env: { ...process.env, SMOKE_URL: smokeUrl },
@@ -45,4 +74,4 @@ function main() {
 }
 
 // Chỉ chạy khi gọi trực tiếp (test import parseSmokeUrl thì không spawn).
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
