@@ -5,10 +5,10 @@
 
 ## Đang làm
 
-**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhánh `task/ai-workflow-v2`. Spec `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`, plan `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md` (đều đã duyệt 2026-12-04). Đang ở **⑤ Build — xong 5/6 task, Task 4 chờ Minh**:
+**[M] Tối ưu AI workflow: phân tầng model + deploy tự kiểm** — nhánh `task/ai-workflow-v2`. Spec `docs/superpowers/specs/2026-12-04-ai-workflow-v2-design.md`, plan `docs/superpowers/plans/2026-12-04-ai-workflow-v2.md` (đều đã duyệt 2026-12-04). Đang ở **⑥ Kiểm thử & soi** (⑤ xong cả 6 task):
 
-- ✅ Task 1 `npm run deploy:wait` · Task 2 `npm run smoke` (9/9 xanh vào Production trong 7,3 giây, có 1 lượt tra nghĩa thật) · Task 3 `verify` có `next build` · Task 5 skill `workflow` v2 · Task 6 dọn STATE/CLAUDE.md.
-- ⏸ **Task 4 `.claude/settings.json`** — Claude bị chặn ghi file cấp quyền cho chính nó. Bản soạn sẵn: `/private/tmp/claude-501/s/027306338385/scratchpad/settings.json` (hook nạp STATE + quyền + chặn force-push/`add -A`/`reset --hard`) và `settings.local.json` (dọn còn 32/69 dòng). Minh chép vào `.claude/` (nếu scratchpad đã mất: lấy nội dung chốt ở plan Task 4) → Claude commit `.claude/settings.json`, kiểm hook (tiêu chí 7) + kiểm chặn (tiêu chí 8).
+- ✅ Task 1 `npm run deploy:wait` · Task 2 `npm run smoke` (9/9 xanh vào Production trong 7,3 giây, có 1 lượt tra nghĩa thật) · Task 3 `verify` có `next build` · Task 4 `.claude/settings.json` (Minh chép tay vì Claude bị chặn ghi file quyền; hook nạp STATE đã kiểm bằng `claude -p` ✅, `git add -A` / `push --force` bị chặn ✅) · Task 5 skill `workflow` v2 (diễn tập opus 2 vòng) · Task 6 dọn STATE/CLAUDE.md.
+- Bước kế ở ⑥: verify → review cả nhánh (opus) → Minh chọn mục sửa → push nhánh → `deploy:wait --env preview` → smoke Preview → gửi link + báo cáo ⑦.
 - Phát hiện lúc build: URL riêng của từng bản deploy (kể cả Preview) bị Vercel khoá đăng nhập (302 → `vercel.com/sso-api`); domain Production `https://takeiteasy-navy.vercel.app` mở công khai → smoke prod chạy vào domain đó. **Smoke Preview sẽ bị chặn ở ⑥** cho tới khi Minh tắt khoá Preview (Vercel → Settings → Deployment Protection) hoặc tạo mã bỏ qua cho automation.
 - Sau Task 4 → ⑥ ⑦ theo quy trình mới (mục "Sau Build" cuối plan). Tiêu chí 9 chỉ kiểm được ở task kế sau khi v2 lên `main`: **task kế là phép thử tiêu chí 9; vấp chỗ nào thì sửa skill ngay trong task đó.**
 - Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
