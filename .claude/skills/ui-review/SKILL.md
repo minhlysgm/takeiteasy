@@ -16,7 +16,7 @@ npm run ui:snap -- / /read/the-subtle-art/ch01/2  # route tuỳ chọn; thêm "#
 
 ## 2. Soi — giao cho subagent để khỏi tốn context
 
-Dispatch 1 subagent (`general-purpose`) đọc các ảnh liên quan tới thay đổi + file component +
+Dispatch 1 subagent (`general-purpose`, **`model: sonnet`**) đọc các ảnh liên quan tới thay đổi + file component +
 `lib/theme.css`, chấm theo checklist dưới, trả về **chỉ danh sách phát hiện** (không mô tả lại ảnh).
 
 Checklist:
