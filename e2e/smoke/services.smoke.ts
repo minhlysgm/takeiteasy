@@ -1,12 +1,17 @@
 import { test, expect } from "@playwright/test";
 import { audioPath } from "@/lib/audio/audioPath";
 import { DEFAULT_VOICE } from "@/lib/audio/voices";
-import { getPassage } from "@/lib/content";
+import { getBook, getPassage, getPassages } from "@/lib/content";
+import { pickLookupSpan, type SpanSource } from "./pickLookupSpan";
 import type { LookupRequest, LookupResponse } from "@/lib/lookupTypes";
 
 const BOOK = "the-subtle-art";
 const CH = "ch01";
 const PASSAGE_1 = getPassage(BOOK, CH, 1)!;
+// Mọi đoạn của mọi chương trong sách — nguồn để chọn chữ tra ngẫu nhiên.
+const SOURCES: SpanSource[] = getBook(BOOK)!.chapters.flatMap((c) =>
+  getPassages(BOOK, c.id)!.map((p, i) => ({ chapterId: c.id, passageIndex: i + 1, caption: p.caption })),
+);
 
 test("file audio tải được", async ({ request }) => {
   const text = PASSAGE_1.chunks[0].examples[0].en;
@@ -16,24 +21,16 @@ test("file audio tải được", async ({ request }) => {
   expect((await res.body()).length).toBeGreaterThan(1024);
 });
 
-/** Chữ để tra: từ chỉ gồm chữ cái, dài ≥ 5, không trùng; xoay theo ngày để không dồn vào một chữ. */
-function pickWord(caption: string): string {
-  const words = [...new Set(caption.split(/[^A-Za-z]+/).filter((w) => w.length >= 5))];
-  const day = Math.floor(Date.now() / 86_400_000);
-  return words[day % words.length];
-}
-
 test("tra nghĩa thật", async ({ request }) => {
-  const caption = PASSAGE_1.caption;
-  const word = pickWord(caption);
-  const start = caption.indexOf(word);
+  // Chữ ngẫu nhiên ở đoạn ngẫu nhiên → hầu như không trúng cache server, nên khoá Anthropic hỏng sẽ lộ ra.
+  const span = pickLookupSpan(SOURCES);
   const body: LookupRequest = {
     bookId: BOOK,
-    chapterId: CH,
-    passageIndex: 1,
-    text: word,
-    start,
-    end: start + word.length,
+    chapterId: span.chapterId,
+    passageIndex: span.passageIndex,
+    text: span.text,
+    start: span.start,
+    end: span.end,
   };
   const res = await request.post("/api/lookup", { data: body });
   const json = (await res.json()) as LookupResponse;
@@ -42,8 +39,11 @@ test("tra nghĩa thật", async ({ request }) => {
     test.skip(true, "bị giới hạn 30 lượt/giờ — không kiểm được tra nghĩa lần này");
     return;
   }
+  const where = `${span.chapterId}/${span.passageIndex} [${span.start},${span.end}]`;
   if (json.status === "unavailable") {
-    throw new Error(`Tra nghĩa "${word}" không dùng được: reason = ${json.reason} (HTTP ${res.status()})`);
+    throw new Error(
+      `Tra nghĩa "${span.text}" (${where}) không dùng được: reason = ${json.reason} (HTTP ${res.status()})`,
+    );
   }
-  expect(json.result.meaning.trim()).not.toBe("");
+  expect(json.result.meaning.trim(), `Tra nghĩa "${span.text}" (${where}) trả nghĩa rỗng`).not.toBe("");
 });
