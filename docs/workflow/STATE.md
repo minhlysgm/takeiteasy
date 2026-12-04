@@ -13,7 +13,7 @@
 - Sau Task 4 → ⑥ ⑦ theo quy trình mới (mục "Sau Build" cuối plan). Tiêu chí 9 chỉ kiểm được ở task kế sau khi v2 lên `main`: **task kế là phép thử tiêu chí 9; vấp chỗ nào thì sửa skill ngay trong task đó.**
 - Minh chốt ở ② (2026-12-04): Claude tự push sau khi Minh "ok" ở ⑦ · luôn qua Preview trước prod · smoke prod hỏng thì báo ngay, chờ Minh.
 
-_(đề xuất sau task này: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B")_
+_(đề xuất sau task này: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task này sang "Đã xong", giữ câu này.)_
 
 ## Backlog
 1. **[S] Giọng đọc: còn lại** — iOS có thể chặn giọng máy (dự phòng khi file lỗi) vì gọi ngoài cú chạm → cần thử iPhone thật; ~1,6 MB audio/thẻ → tính Git LFS/kho ngoài trước ~50 thẻ.

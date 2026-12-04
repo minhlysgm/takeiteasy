@@ -91,8 +91,10 @@ Cập nhật STATE sau mỗi task con. Xong → sang ⑥ luôn.
 6. Gộp **một tin**: link Preview (để Minh bấm thử, nhất là trên điện thoại) + kết quả smoke + báo cáo ⑦.
 
 Preview bị khoá đăng nhập (smoke nhận trang đăng nhập Vercel / 302 về `vercel.com/sso-api` / 401) →
-**dừng ở ⑥**, nói Minh hai cách: tắt khoá Preview trong Vercel (Deployment Protection), hoặc tạo mã bỏ qua
-cho automation rồi để vào `.env.local`. Không bỏ qua bước Preview.
+**dừng ở ⑥**, nhờ Minh: **(Khuyên dùng)** tắt khoá Preview trong Vercel (Settings → Deployment Protection →
+Vercel Authentication: tắt, hoặc chỉ bật cho Production) — không phải sửa code; cách kia là mã bỏ qua cho
+automation, nhưng `smoke` chưa biết gửi mã đó (phải làm thêm). Minh "ok" = đã làm xong → chạy lại smoke;
+vẫn bị khoá → báo lại, không chạy lặp. Không bỏ qua bước Preview.
 
 **⑦ Nghiệm thu** _(cổng: Minh duyệt)_ — Báo cáo ngắn: làm được gì, bằng chứng (output test, ảnh
 chụp, link Preview), những quyết định bạn tự chọn, và một dòng "sub-agent: N haiku · N sonnet · N opus".
