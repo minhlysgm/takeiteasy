@@ -1,0 +1,138 @@
+"use client";
+
+import { useState } from "react";
+import type { PickScreen } from "@/content/topics/types";
+import { formatVnd } from "@/lib/topics";
+
+// Chỗ ba đồng xu xanh trong hũ, theo thứ tự các món có thuế.
+const COIN_SPOTS = [
+  { cx: 46, cy: 76 },
+  { cx: 72, cy: 77 },
+  { cx: 98, cy: 76 },
+];
+
+const JAR_STROKES = [
+  "M 15.0 14.0 L 15.0 92.0 C 15.0 106.0 21.0 110.0 33.0 110.0 L 117.0 110.0 C 129.0 110.0 135.0 106.0 135.0 92.0 L 135.0 14.0",
+  "M 7.0 14.0 L 23.0 14.0",
+  "M 127.0 14.0 L 143.0 14.0",
+];
+
+const GOLD_COINS = [
+  "M22 96 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
+  "M48 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
+  "M74 96 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
+  "M100 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
+];
+
+export function PickGame({ screen }: { screen: PickScreen }) {
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
+
+  const toggle = (id: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  const total = screen.items.reduce((sum, it) => (picked.has(it.id) ? sum + it.tax : sum), 0);
+  const taxedItems = screen.items.filter((it) => it.tax > 0);
+  const notes = screen.items.filter((it) => picked.has(it.id) && it.note);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="text-lg font-bold text-bright">{screen.title}</h2>
+      <p className="text-[14px] leading-relaxed text-muted">{screen.hint}</p>
+
+      <div className="grid grid-cols-2 gap-[10px]">
+        {screen.items.map((it) => {
+          const on = picked.has(it.id);
+          const border = !on ? "border-line bg-transparent" : it.tax > 0 ? "border-accent bg-surface" : "border-ink bg-surface";
+          return (
+            <button
+              key={it.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggle(it.id)}
+              className={`flex min-h-[96px] flex-col items-start gap-1 rounded-lg border-[1.5px] px-3 py-[10px] text-left ${border}`}
+            >
+              <span className="text-[14.5px] font-bold text-bright">{it.name}</span>
+              <span className="text-[13px] text-muted">{formatVnd(it.price)}</span>
+              {on && (
+                <span className={`text-[13px] font-bold ${it.tax > 0 ? "text-accent-strong" : "text-ink"}`}>
+                  thuế {formatVnd(it.tax)}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center gap-4 rounded-lg border border-line bg-surface p-3">
+        <div className="w-[124px] flex-none">
+          <svg
+            viewBox="0 0 150 148"
+            role="img"
+            aria-label={screen.jarAlt}
+            data-testid="pick-jar"
+            className="block h-auto w-full"
+          >
+            {[...JAR_STROKES.map((d) => [d, "var(--text)"]), ...GOLD_COINS.map((d) => [d, "var(--ink)"])].map(([d, c]) => (
+              <path
+                key={d}
+                d={d}
+                fill="none"
+                stroke={c}
+                strokeWidth={2.4}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ))}
+            {taxedItems.slice(0, COIN_SPOTS.length).map((it, i) => {
+              const on = picked.has(it.id);
+              return (
+                <circle
+                  key={it.id}
+                  cx={COIN_SPOTS[i].cx}
+                  cy={COIN_SPOTS[i].cy}
+                  r={11}
+                  fill="var(--accent)"
+                  className="fig-coin"
+                  data-testid="pick-coin"
+                  data-on={on ? "true" : "false"}
+                  style={on ? { opacity: 1, transform: "none" } : { opacity: 0, transform: "translateY(-70px)" }}
+                />
+              );
+            })}
+            <text
+              x={75}
+              y={140}
+              textAnchor="middle"
+              fill="var(--ink)"
+              fontSize={20}
+              style={{ fontFamily: "var(--font-hand)" }}
+            >
+              {screen.jarLabel}
+            </text>
+          </svg>
+        </div>
+        <div className="min-w-0">
+          <p className="text-[14px] text-muted">{screen.totalLabel}</p>
+          <p data-testid="pick-total" className="text-[30px] font-bold tabular-nums text-accent-strong">
+            {formatVnd(total)}
+          </p>
+          {total > 0 && (
+            <p data-testid="pick-year" className="text-[14px] leading-relaxed text-bright">
+              {screen.yearLine.replace("{year}", formatVnd(total * 365))}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {notes.map((it) => (
+        <p key={it.id} data-testid="pick-note" className="text-[14px] leading-relaxed text-muted">
+          {it.note}
+        </p>
+      ))}
+    </div>
+  );
+}
