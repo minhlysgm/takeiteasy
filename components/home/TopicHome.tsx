@@ -34,7 +34,7 @@ export function TopicHome({ topics }: { topics: Topic[] }) {
                   key={card.id}
                   href={`/chu-de/${topic.id}/${i + 1}`}
                   data-testid="card-link"
-                  className="mb-3 flex flex-col gap-2.5 border border-accent bg-surface px-4 py-5"
+                  className="mb-3 flex flex-col gap-2.5 border border-accent bg-surface px-4 py-5 transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
                 >
                   <span className="text-[19px] font-semibold leading-[1.5] text-bright [text-wrap:balance]">
                     {card.question}

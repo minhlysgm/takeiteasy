@@ -9,7 +9,7 @@ import { SourceSheet } from "./SourceSheet";
 import { TopBar } from "./TopBar";
 
 const BTN =
-  "inline-flex min-h-[44px] min-w-[64px] touch-manipulation items-center justify-center border bg-transparent px-[14px] text-[14px]";
+  "inline-flex min-h-[44px] min-w-[64px] touch-manipulation items-center justify-center border bg-transparent px-[14px] text-[14px] transition-colors duration-150 motion-reduce:transition-none";
 
 /** Khoảng đầu ở màn cuối mà "xong" và ô món lờ cú bấm — cú chạm dồn để sang màn không lọt vào đó. */
 export const SETTLE_MS = 700;
@@ -187,14 +187,14 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
 
         <footer className="h-16 flex-none border-t border-line">
           <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
-            <button type="button" onClick={back} className={`${BTN} border-line text-bright`}>
+            <button type="button" onClick={back} className={`${BTN} border-line text-bright hover:border-muted`}>
               ← trước
             </button>
             <button
               ref={sourceBtnRef}
               type="button"
               onClick={() => setSourceOpen(true)}
-              className="min-h-[44px] touch-manipulation bg-transparent px-3 text-[13px] text-muted underline underline-offset-4"
+              className="min-h-[44px] touch-manipulation bg-transparent px-3 text-[13px] text-muted underline underline-offset-4 transition-colors duration-150 motion-reduce:transition-none hover:text-bright"
             >
               nguồn
             </button>
@@ -203,7 +203,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
               type="button"
               onClick={at === last ? done : forward}
               onKeyDown={ignoreRepeat}
-              className={`${BTN} w-[88px] border-accent text-accent-strong`}
+              className={`${BTN} w-[88px] border-accent text-accent-strong hover:bg-accent-soft`}
             >
               {at === last ? "xong" : "tiếp →"}
             </button>

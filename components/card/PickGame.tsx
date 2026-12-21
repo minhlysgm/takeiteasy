@@ -68,14 +68,14 @@ export function PickGame({
       <div className="grid grid-cols-2 gap-[10px]">
         {screen.items.map((it) => {
           const on = picked.has(it.id);
-          const border = !on ? "border-line" : it.tax > 0 ? "border-accent" : "border-ink";
+          const border = !on ? "border-line hover:border-muted" : it.tax > 0 ? "border-accent" : "border-ink";
           return (
             <button
               key={it.id}
               type="button"
               aria-pressed={on}
               onClick={() => toggle(it.id)}
-              className={`flex min-h-[96px] flex-col items-start gap-[3px] touch-manipulation border-[1.5px] bg-surface px-3 py-[10px] text-left ${border}`}
+              className={`flex min-h-[96px] flex-col items-start gap-[3px] touch-manipulation border-[1.5px] bg-surface px-3 py-[10px] text-left transition-colors duration-150 motion-reduce:transition-none ${border}`}
             >
               <span className="text-[14.5px] leading-[1.4] text-bright">{it.name}</span>
               <span className="text-[13px] text-muted">{formatVnd(it.price)}</span>

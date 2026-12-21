@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useTheme } from "@/lib/useTheme";
 
-const HIT = "flex h-11 w-11 flex-none items-center justify-center text-text";
+const HIT = "flex h-11 w-11 flex-none items-center justify-center text-text transition-colors duration-150 motion-reduce:transition-none hover:text-bright";
 
 /** Thanh trên của thẻ chạm (48px): ✕ về trang chủ · tiêu đề · nút đổi nền. */
 export function TopBar({ title, closeHref }: { title: string; closeHref?: string }) {
