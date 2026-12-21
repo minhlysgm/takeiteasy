@@ -7,7 +7,7 @@
 
 **Thẻ chạm + thẻ 1 chủ đề Thuế** (cỡ L · UI) — bước đầu của việc chuyển hướng sang "kiến thức đời sống trường ít dạy".
 
-- **Trạm: ⑥ Kiểm thử & soi — đang làm** (⑤ xong đủ 8 task con). Spec + plan Minh duyệt 2026-12-21. Nhánh `task/the-cham-thue`.
+- **Trạm: ⑥ Kiểm thử & soi — chờ Minh chọn danh sách đề xuất** (⑤ xong đủ 8 task con). `npm run verify` xanh ở `6b507f3` (vitest 616 · e2e 307). Đã soi UI + review cả nhánh: 0 lỗi nặng, 6 mục khuyên sửa (A–F), phần còn lại vào backlog. Danh sách + số đo: `.superpowers/sdd/2026-12-21-the-cham-thue/final-findings.md` (không commit). Minh "ok" = làm A–F → một implementer sonnet sửa cả đợt → review hẹp → verify → `git push -u origin task/the-cham-thue` → `deploy:wait --env preview` → smoke → báo cáo ⑦. Chưa push nhánh. Spec + plan Minh duyệt 2026-12-21. Nhánh `task/the-cham-thue`.
 - Tiến độ task con: ✅ 1 (`907bdac`) · ✅ 2 (`090d121`) · ✅ 3 (`358e458`) · ✅ 4 (`d055627`) · ✅ 5 (`f0da2d4`) · ✅ 6 (`fcfa7e4`) · ✅ 7 (`a26b6d7`) · ✅ 8 (`8b8e3d2`). Sổ chi tiết (không commit): `.superpowers/sdd/2026-12-21-the-cham-thue/progress.md`.
 - Plan: `docs/superpowers/plans/2026-12-21-the-cham-thue.md` — 8 task con (1 `/sach` · 2 dữ liệu thẻ · 3 `Figure` · 4 `PickGame` · 5 `TapCard` + route · 6 tấm nguồn · 7 trang chủ · 8 smoke/ui:snap/CLAUDE.md + verify). Model ghi ở đầu từng task (task 5 opus, còn lại sonnet).
 - Cách làm ⑤: `superpowers:subagent-driven-development`, mỗi task một implementer (model ghi ở đầu task) + một review sonnet; đọc spec + plan trước. Minh bảo dựng luôn trong session viết plan (không đổi session).
@@ -15,7 +15,7 @@
 - Bản bấm thử Minh đã duyệt: https://claude.ai/artifact/6yDDdJWLa5WpCEcrbMph5J (hàng "Thẻ 1 đang chọn: trường công lập").
 - Đã chốt với Minh: thẻ chạm (mỗi chạm một hình + một câu), 7 màn thẻ 1 nguyên văn trong spec mục C, trò "Hôm nay bạn mua gì?", bản đầu chỉ cần thẻ 1.
 - Spec đã qua một lượt soát độc lập (3 câu hỏi, đều đã trả lời trong spec).
-- Việc treo: mức thuế 8%/10% phải tra lại trước khi lên Production (spec mục "Cổng nội dung"); Minh chưa nhìn hoá đơn KOI thật.
+- Việc treo: mức thuế 8%/10% phải tra lại trước khi lên Production (spec mục "Cổng nội dung") — tra lại 2026-12-21: chưa có văn bản gia hạn 8% sang 2027; Minh chưa nhìn hoá đơn KOI thật.
 
 _(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task đó sang "Đã xong", bỏ câu này.)_
 
