@@ -1,0 +1,70 @@
+export type Tone = "text" | "ink" | "accent"; // → token --text / --ink / --accent
+
+/** `at` = giây bắt đầu chuyển động; không có `at` = hiện sẵn, không chuyển động. */
+export type FigurePart =
+  | { kind: "path"; d: string; tone: Tone; solid?: true; at?: number } // nét; solid = tô đặc cùng màu (đồng xu)
+  | { kind: "fill"; d: string; tone: Tone; opacity: number; at?: number } // mảng tô không viền
+  | {
+      kind: "text";
+      text: string;
+      x: number;
+      y: number;
+      size: number;
+      tone: Tone;
+      anchor?: "middle";
+      at?: number;
+      enter?: "slide";
+    }
+  | { kind: "group"; enter: "fall"; at: number; parts: FigurePart[] };
+
+export interface Figure {
+  alt: string;
+  parts: FigurePart[];
+}
+
+export interface SayScreen {
+  kind: "say";
+  figure: Figure;
+  say: string;
+  strong?: true;
+}
+
+/** tax = 0 thì bắt buộc có note. */
+export interface PickItem {
+  id: string;
+  name: string;
+  price: number;
+  tax: number;
+  note?: string;
+}
+
+export interface PickScreen {
+  kind: "pick";
+  title: string;
+  hint: string;
+  items: PickItem[];
+  totalLabel: string;
+  yearLine: string; // chứa "{year}"
+  jarLabel: string;
+  jarAlt: string;
+}
+
+export type Screen = SayScreen | PickScreen;
+
+export interface Card {
+  id: string;
+  question: string;
+  minutes: number;
+  rate: number; // % thuế đang dùng
+  screens: Screen[];
+  sourceTitle: string;
+  sources: string[];
+  checkedOn: string; // ISO "2026-12-18"
+}
+
+export interface Topic {
+  id: string;
+  title: string;
+  cards: Card[];
+  nextNote: string;
+}
