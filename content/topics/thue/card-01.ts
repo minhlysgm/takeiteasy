@@ -247,5 +247,5 @@ export const card01: Card = {
     "Màn cuối: cà phê, xe công nghệ, bữa trưa tính thuế 10%. Rau do người trồng tự bán, hoặc người bán có doanh thu từ 500 triệu một năm trở xuống, thì không chịu thuế này (Điều 5, Luật 48/2024/QH15).",
     "Tiểu học công lập không thu học phí: Điều 99, Luật Giáo dục 2019. Từ năm học 2025-2026 miễn cho cả mầm non tới lớp 12: Nghị quyết 217/2025/QH15.",
   ],
-  checkedOn: "2026-12-18",
+  checkedOn: "2026-12-21",
 };

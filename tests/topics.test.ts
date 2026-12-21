@@ -37,7 +37,7 @@ describe("dữ liệu thẻ 1 — chủ đề Thuế", () => {
     expect(card.minutes).toBe(1);
     expect(card.rate).toBe(10);
     expect(card.sourceTitle).toBe("Số và luật lấy ở đâu?");
-    expect(card.checkedOn).toBe("2026-12-18");
+    expect(card.checkedOn).toBe("2026-12-21");
   });
 
   it("có 7 màn: 6 màn hình + câu, màn cuối là trò chơi", () => {
