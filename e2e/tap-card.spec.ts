@@ -192,22 +192,29 @@ test("RF1 bấm chuột dồn 10 lần vào cùng chỗ nút 'tiếp →' (cách
   await expect(page).toHaveURL(HOME);
 });
 
-test("RF1 chạm dồn 11 lần vào giữa thẻ (cách ~120ms): tới màn 7 nhưng không món nào bị bật", async ({ page }) => {
-  // đo chỗ ô món đầu tiên ở màn 7 rồi tải lại (màn đang xem không lưu → về màn 1).
-  // 11 chứ không 10: 6 chạm đầu sang màn, số chạm dư phải lẻ, nếu chẵn thì bật/tắt triệt nhau và che mất lỗi.
+test("RF1 chạm dồn 10 lần vào giữa thẻ (cách ~120ms): tới màn 7 nhưng không món nào bị bật", async ({ page }) => {
+  // đo chỗ ô món đầu tiên ở màn 7 rồi tải lại (màn đang xem không lưu → về màn 1)
   await openCard(page);
   await goToScreen(page, 7);
-  const body = (await page.getByTestId("card-body").boundingBox())!;
   const tile = (await item(page, "Ly cà phê").boundingBox())!;
-  const at = { x: tile.x + tile.width / 2 - body.x, y: tile.y + tile.height / 2 - body.y };
+  const at = { x: tile.x + tile.width / 2, y: tile.y + tile.height / 2 };
   await page.reload();
   await openCard(page, page.url());
+  // 4 cú chạm dư bật/tắt triệt nhau → ghi lại nếu có ô nào TỪNG được bật
+  await page.evaluate(() => {
+    const w = window as unknown as { everPressed: boolean };
+    w.everPressed = false;
+    new MutationObserver(() => {
+      if (document.querySelector('[aria-pressed="true"]')) w.everPressed = true;
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"], childList: true });
+  });
 
-  for (let i = 0; i < 11; i++) {
-    await page.getByTestId("card-body").click({ position: at });
+  for (let i = 0; i < 10; i++) {
+    await page.mouse.click(at.x, at.y);
     await page.waitForTimeout(120);
   }
   await expect(card(page)).toHaveAttribute("data-screen", "7");
+  expect(await page.evaluate(() => (window as unknown as { everPressed: boolean }).everPressed)).toBe(false);
   await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
   await expect(page.getByTestId("pick-total")).toHaveText("0đ");
 });
