@@ -203,7 +203,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
               type="button"
               onClick={at === last ? done : forward}
               onKeyDown={ignoreRepeat}
-              className={`${BTN} w-[88px] border-accent text-accent-strong hover:bg-accent-soft`}
+              className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-accent-soft`}
             >
               {at === last ? "xong" : "tiếp →"}
             </button>

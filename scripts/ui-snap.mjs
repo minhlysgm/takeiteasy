@@ -69,6 +69,8 @@ try {
             await page.locator(`[data-testid="tap-card"][data-screen="${at + 1}"]`).waitFor();
           }
           if (screenNo === "7") {
+            // màn cuối lờ cú bấm ~700ms đầu (data-settling) → chờ qua rồi mới chọn món
+            await page.locator('[data-testid="tap-card"]:not([data-settling])').waitFor();
             for (const name of [/Ly cà phê/, /Cuốc xe/, /Bữa trưa/, /Bó rau/]) {
               await page.getByRole("button", { name }).click();
             }

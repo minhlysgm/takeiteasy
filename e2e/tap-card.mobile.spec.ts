@@ -111,9 +111,17 @@ for (const [width, height] of [
   });
 }
 
-test("nút 'nguồn' không nhích khi 'tiếp →' đổi thành 'xong' (màn 6 → 7)", async ({ page }) => {
+test("nút 'nguồn' không nhích khi 'tiếp →' đổi thành 'xong' (màn 6 → 7), 'tiếp →' không xuống dòng", async ({ page }) => {
   await openCard(page);
   await goToScreen(page, 6);
+  // bề rộng cố định vẫn đủ cho "tiếp →" trên một dòng (đếm số dòng chữ thật, không đo chiều cao nút vì min-h 44px che mất)
+  await page.evaluate(() => document.fonts.ready);
+  const lines = await page.getByRole("button", { name: "tiếp →" }).evaluate((el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size;
+  });
+  expect(lines).toBe(1);
   const x6 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
   await goToScreen(page, 7);
   const x7 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
