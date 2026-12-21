@@ -131,6 +131,7 @@ test("TC15 tới màn 7: trò chơi chọn món, chạm chỗ trống không r�
   for (const b of await items.all()) await expect(b).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByTestId("pick-total")).toHaveText("0đ");
   await expect(page.getByRole("button", { name: "xong" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "câu tiếp theo" })).toHaveCount(0);
   await page.getByTestId("card-body").click({ position: { x: 10, y: 10 } });
   await expect(card(page)).toHaveAttribute("data-screen", "7");
 });

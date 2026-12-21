@@ -63,9 +63,17 @@ test("RF4 360×640 màn 3: nút tiếp trong khung, cuộn tới đáy thấy tr
   expect(say.y).toBeGreaterThanOrEqual(b.y);
   expect(say.y + say.height).toBeLessThanOrEqual(b.y + b.height);
 
-  await page.getByRole("button", { name: "tiếp →" }).click();
+  // đang cuộn ở đáy: chạm gần đáy phần giữa (lớp chạm vẫn phủ phần đã cuộn) → sang màn 4, về đầu
+  await body.tap({ position: { x: b.width / 2, y: b.height - 20 } });
   await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "4");
-  expect(await body.evaluate((el) => el.scrollTop)).toBe(0);
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
+
+  // màn 4 cũng cuộn được ở khổ này: cuộn tới đáy rồi bấm "tiếp →" → về đầu
+  await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "tiếp →" }).click();
+  await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "5");
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
 });
 
 test("chạm vào phần giữa → sang màn 2", async ({ page }) => {
