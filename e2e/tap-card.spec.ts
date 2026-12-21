@@ -178,6 +178,48 @@ test("TC19 rời màn 7 rồi quay lại: các món về chưa chọn", async ({
   await expect(page.getByTestId("pick-total")).toHaveText("0đ");
 });
 
+test("RF1 bấm chuột dồn 10 lần vào cùng chỗ nút 'tiếp →' (cách ~120ms): dừng ở màn 7, không văng khỏi thẻ", async ({ page }) => {
+  await openCard(page);
+  const b = (await page.getByRole("button", { name: "tiếp →" }).boundingBox())!;
+  for (let i = 0; i < 10; i++) {
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(120);
+  }
+  await expect(card(page)).toHaveAttribute("data-screen", "7");
+  expect(new URL(page.url()).pathname).toBe(CARD_1);
+  await page.waitForTimeout(800);
+  await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+  await expect(page).toHaveURL(HOME);
+});
+
+test("RF1 chạm dồn 11 lần vào giữa thẻ (cách ~120ms): tới màn 7 nhưng không món nào bị bật", async ({ page }) => {
+  // đo chỗ ô món đầu tiên ở màn 7 rồi tải lại (màn đang xem không lưu → về màn 1).
+  // 11 chứ không 10: 6 chạm đầu sang màn, số chạm dư phải lẻ, nếu chẵn thì bật/tắt triệt nhau và che mất lỗi.
+  await openCard(page);
+  await goToScreen(page, 7);
+  const body = (await page.getByTestId("card-body").boundingBox())!;
+  const tile = (await item(page, "Ly cà phê").boundingBox())!;
+  const at = { x: tile.x + tile.width / 2 - body.x, y: tile.y + tile.height / 2 - body.y };
+  await page.reload();
+  await openCard(page, page.url());
+
+  for (let i = 0; i < 11; i++) {
+    await page.getByTestId("card-body").click({ position: at });
+    await page.waitForTimeout(120);
+  }
+  await expect(card(page)).toHaveAttribute("data-screen", "7");
+  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.getByTestId("pick-total")).toHaveText("0đ");
+});
+
+test("RF1 giữ Enter trên nút 'tiếp →': chỉ sang một màn", async ({ page }) => {
+  await openCard(page);
+  await page.getByRole("button", { name: "tiếp →" }).focus();
+  for (let i = 0; i < 8; i++) await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(card(page)).toHaveAttribute("data-screen", "2");
+});
+
 test("RF1 bấm dồn phím → 10 lần: dừng ở màn 7, không lỗi", async ({ page }) => {
   const errors: string[] = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));

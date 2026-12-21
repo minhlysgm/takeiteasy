@@ -10,7 +10,10 @@ export async function openCard(page: Page, path: string = CARD_1): Promise<void>
   await expect(page.locator('[data-testid="tap-card"][data-ready="true"]')).toBeVisible();
 }
 
-/** Bấm "tiếp →" cho tới khi đứng ở màn n (chỉ đi tới, không lùi). */
+/**
+ * Bấm "tiếp →" cho tới khi đứng ở màn n (chỉ đi tới, không lùi). Tới màn cuối thì chờ qua khoảng ~700ms
+ * thẻ lờ cú bấm (data-settling) để bước sau bấm "xong" / chọn món được ngay.
+ */
 export async function goToScreen(page: Page, n: number): Promise<void> {
   const card = page.getByTestId("tap-card");
   let at = Number(await card.getAttribute("data-screen"));
@@ -19,6 +22,7 @@ export async function goToScreen(page: Page, n: number): Promise<void> {
     at += 1;
     await expect(card).toHaveAttribute("data-screen", String(at));
   }
+  await expect(card).not.toHaveAttribute("data-settling", "true");
 }
 
 /**

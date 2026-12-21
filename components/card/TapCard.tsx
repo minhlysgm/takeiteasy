@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Card, Topic } from "@/content/topics/types";
 import { markCardDone } from "@/lib/cardsDone";
@@ -10,6 +10,14 @@ import { TopBar } from "./TopBar";
 
 const BTN =
   "inline-flex min-h-[44px] min-w-[64px] items-center justify-center border bg-transparent px-[14px] text-[14px]";
+
+/** Khoảng đầu ở màn cuối mà "xong" và ô món lờ cú bấm — cú chạm dồn để sang màn không lọt vào đó. */
+export const SETTLE_MS = 700;
+
+/** Giữ Enter: trình duyệt bấm nút lại theo mỗi keydown lặp — chặn, chỉ nhận lần đầu. */
+const ignoreRepeat = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+  if (e.key === "Enter" && e.repeat) e.preventDefault();
+};
 
 /**
  * Khung thẻ chạm: mỗi lần chạm phần giữa (hoặc "tiếp →", phím →) là sang màn kế.
@@ -50,7 +58,22 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
     return () => ro.disconnect();
   }, [checkMore]);
 
+  // Màn cuối: SETTLE_MS đầu lờ cú bấm "xong" và ô món (`armed` = đã qua khoảng đó; rời màn thì đặt lại).
+  const [armed, setArmed] = useState(false);
+  const settling = at === last && !armed;
+  useEffect(() => {
+    if (at !== last) return;
+    const t = setTimeout(() => setArmed(true), SETTLE_MS);
+    return () => {
+      clearTimeout(t);
+      setArmed(false);
+    };
+  }, [at, last]);
+
   const forward = () => setAt((s) => Math.min(s + 1, last));
+  const done = () => {
+    if (!settling) router.push("/");
+  };
   const back = () => (at === 1 ? router.push("/") : setAt(at - 1));
 
   useEffect(() => {
@@ -72,7 +95,13 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
   }, [at, last, screen.kind, router, sourceOpen]);
 
   return (
-    <div data-testid="tap-card" data-screen={at} data-ready={ready} className="flex h-dvh flex-col">
+    <div
+      data-testid="tap-card"
+      data-screen={at}
+      data-ready={ready}
+      data-settling={settling ? "true" : undefined}
+      className="flex h-dvh flex-col"
+    >
       {/* Tấm nguồn đang mở: phần còn lại của thẻ bị khoá (inert), Tab/Enter không lọt xuống dưới nền mờ ở mọi bề rộng */}
       <div inert={sourceOpen} className="contents">
         <TopBar title={`${topic.title} · thẻ ${number}`} closeHref="/" />
@@ -118,7 +147,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                       </p>
                     </>
                   ) : (
-                    <PickGame screen={screen} />
+                    <PickGame screen={screen} settling={settling} />
                   )}
                 </div>
               </div>
@@ -128,6 +157,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                   type="button"
                   aria-label="câu tiếp theo"
                   onClick={forward}
+                  onKeyDown={ignoreRepeat}
                   className="absolute inset-0 bg-transparent"
                 />
               )}
@@ -158,7 +188,8 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
             </button>
             <button
               type="button"
-              onClick={at === last ? () => router.push("/") : forward}
+              onClick={at === last ? done : forward}
+              onKeyDown={ignoreRepeat}
               className={`${BTN} border-accent text-accent-strong`}
             >
               {at === last ? "xong" : "tiếp →"}

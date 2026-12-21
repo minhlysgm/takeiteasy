@@ -24,15 +24,18 @@ const GOLD_COINS = [
   "M100 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
 ];
 
-export function PickGame({ screen }: { screen: PickScreen }) {
+/** `settling` = khung thẻ vừa tới màn này, đang lờ cú chạm (cú chạm dồn để sang màn không bật món). */
+export function PickGame({ screen, settling = false }: { screen: PickScreen; settling?: boolean }) {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
 
-  const toggle = (id: string) =>
+  const toggle = (id: string) => {
+    if (settling) return;
     setPicked((prev) => {
       const next = new Set(prev);
       if (!next.delete(id)) next.add(id);
       return next;
     });
+  };
 
   const total = screen.items.reduce((sum, it) => (picked.has(it.id) ? sum + it.tax : sum), 0);
   const taxedItems = screen.items.filter((it) => it.tax > 0);

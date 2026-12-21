@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TapCard } from "@/components/card/TapCard";
 import { getCardsDone } from "@/lib/cardsDone";
@@ -17,6 +17,13 @@ const at = () => root().getAttribute("data-screen");
 const tap = () => fireEvent.click(screen.getByRole("button", { name: "câu tiếp theo" }));
 const next = () => fireEvent.click(screen.getByRole("button", { name: /^(tiếp →|xong)$/ }));
 const back = () => fireEvent.click(screen.getByRole("button", { name: "← trước" }));
+/** Dựng lại thẻ với đồng hồ giả (khoảng lờ cú bấm 700ms ở màn cuối). */
+const freshWithFakeTimers = () => {
+  cleanup();
+  vi.useFakeTimers();
+  render(<TapCard topic={topic} card={card} number={1} />);
+};
+const settle = () => act(() => vi.advanceTimersByTime(700));
 const key = (k: string, extra: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...extra });
 
 describe("TapCard (thẻ 1)", () => {
@@ -25,7 +32,10 @@ describe("TapCard (thẻ 1)", () => {
     push.mockReset();
     render(<TapCard topic={topic} card={card} number={1} />);
   });
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it("màn 1: câu 1, 7 vạch với 1 vạch bật, câu hỏi chưa mờ", () => {
     expect(at()).toBe("1");
@@ -72,12 +82,51 @@ describe("TapCard (thẻ 1)", () => {
     key("ArrowRight");
     expect(at()).toBe("7");
     expect(push).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "xong" }));
+  });
+
+  it("màn 7: 'xong' và ô món lờ cú bấm trong 700ms đầu, sau đó mới nhận", () => {
+    freshWithFakeTimers();
+    for (let i = 0; i < 6; i++) next();
+    expect(at()).toBe("7");
+    expect(root().getAttribute("data-settling")).toBe("true");
+    const xong = screen.getByRole("button", { name: "xong" });
+    expect(xong.hasAttribute("disabled")).toBe(false); // không trông như bị khoá — chỉ lờ đi
+    fireEvent.click(xong);
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Ly cà phê/ }));
+    expect(screen.getByRole("button", { name: /Ly cà phê/ }).getAttribute("aria-pressed")).toBe("false");
+
+    settle();
+    expect(root().hasAttribute("data-settling")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: /Ly cà phê/ }));
+    expect(screen.getByRole("button", { name: /Ly cà phê/ }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(xong);
     expect(push).toHaveBeenCalledWith("/");
   });
 
-  it("rời màn 7 rồi quay lại → các món về chưa chọn", () => {
+  it("lùi khỏi màn 7 rồi tới lại → lại lờ cú bấm 700ms đầu", () => {
+    freshWithFakeTimers();
     for (let i = 0; i < 6; i++) next();
+    settle();
+    back();
+    next();
+    expect(root().getAttribute("data-settling")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "xong" }));
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("giữ Enter (keydown lặp) trên 'tiếp →' / lớp chạm: chặn, không bấm lại", () => {
+    const btn = screen.getByRole("button", { name: "tiếp →" });
+    expect(fireEvent.keyDown(btn, { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(btn, { key: "Enter" })).toBe(true);
+    const layer = screen.getByRole("button", { name: "câu tiếp theo" });
+    expect(fireEvent.keyDown(layer, { key: "Enter", repeat: true })).toBe(false);
+  });
+
+  it("rời màn 7 rồi quay lại → các món về chưa chọn", () => {
+    freshWithFakeTimers();
+    for (let i = 0; i < 6; i++) next();
+    settle();
     fireEvent.click(screen.getByRole("button", { name: /Ly cà phê/ }));
     expect(screen.getByRole("button", { name: /Ly cà phê/ }).getAttribute("aria-pressed")).toBe("true");
     back();
