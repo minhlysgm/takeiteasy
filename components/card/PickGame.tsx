@@ -118,7 +118,8 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
             </text>
           </svg>
         </div>
-        <div className="min-w-0">
+        {/* Vùng live có sẵn từ lúc mount: đổi tổng là trình đọc màn hình đọc lại cả câu */}
+        <div className="min-w-0" aria-live="polite" aria-atomic="true">
           <p className="text-[13px] text-muted">{screen.totalLabel}</p>
           <p data-testid="pick-total" className="text-[30px] font-semibold tabular-nums text-accent-strong">
             {formatVnd(total)}
@@ -131,11 +132,15 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
         </div>
       </div>
 
-      {notes.map((it) => (
-        <p key={it.id} data-testid="pick-note" className="text-[14px] leading-[1.65] text-text">
-          {it.note}
-        </p>
-      ))}
+      {/* Ghi chú: vùng live luôn có mặt (ẩn bằng display:none thì trình đọc không đọc khi chữ hiện ra);
+          -mt-4 bù khoảng gap của cột khi chưa có ghi chú nào */}
+      <div aria-live="polite" className="-mt-4">
+        {notes.map((it) => (
+          <p key={it.id} data-testid="pick-note" className="mt-4 text-[14px] leading-[1.65] text-text">
+            {it.note}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

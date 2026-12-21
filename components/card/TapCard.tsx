@@ -105,6 +105,10 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
       {/* Tấm nguồn đang mở: phần còn lại của thẻ bị khoá (inert), Tab/Enter không lọt xuống dưới nền mờ ở mọi bề rộng */}
       <div inert={sourceOpen} className="contents">
         <TopBar title={`${topic.title} · thẻ ${number}`} closeHref="/" />
+        {/* Vùng đọc cho trình đọc màn hình: đứng yên từ đầu, chỉ đổi chữ → mỗi màn mới được đọc kèm số màn */}
+        <p data-testid="card-live" aria-live="polite" className="sr-only">
+          màn {at}/{last}: {screen.kind === "say" ? screen.say : screen.title}
+        </p>
 
         <div className="relative min-h-0 flex-1">
           <div ref={bodyRef} data-testid="card-body" onScroll={checkMore} className="h-full overflow-y-auto">
@@ -131,7 +135,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                   </h1>
                 )}
 
-                <div aria-live="polite" key={at} className="flex flex-1 flex-col">
+                <div key={at} className="flex flex-1 flex-col">
                   {screen.kind === "say" ? (
                     <>
                       <Figure figure={screen.figure} />

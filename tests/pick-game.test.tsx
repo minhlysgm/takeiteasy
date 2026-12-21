@@ -80,6 +80,21 @@ describe("PickGame (màn 7 của thẻ 1)", () => {
     expect(coinsOn()).toBe(0);
   });
 
+  it("tổng tiền và ghi chú nằm trong vùng aria-live có sẵn từ lúc mount (đổi tổng là được đọc)", () => {
+    render(<PickGame screen={manh} />);
+    const before = [...document.querySelectorAll('[aria-live="polite"]')];
+    const totalLive = screen.getByTestId("pick-total").closest('[aria-live="polite"]');
+    expect(totalLive).not.toBeNull();
+    expect(before).toContain(totalLive);
+    fireEvent.click(btn("Ly cà phê"));
+    expect(screen.getByTestId("pick-total").closest('[aria-live="polite"]')).toBe(totalLive);
+    expect(totalLive!.textContent).toContain("3.000đ");
+    fireEvent.click(btn("Bó rau"));
+    const noteLive = screen.getByTestId("pick-note").closest('[aria-live="polite"]');
+    expect(noteLive).not.toBeNull();
+    expect(before).toContain(noteLive);
+  });
+
   it("hũ có nhãn và mô tả, rộng 124px", () => {
     render(<PickGame screen={manh} />);
     const jar = screen.getByTestId("pick-jar");

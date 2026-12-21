@@ -64,6 +64,21 @@ describe("TapCard (thẻ 1)", () => {
     expect(at()).toBe("1");
   });
 
+  it("trình đọc màn hình: một vùng live đứng yên đọc 'màn n/7: câu'; phần nhìn thấy không còn là vùng live", () => {
+    const live = screen.getByTestId("card-live");
+    expect(live.getAttribute("aria-live")).toBe("polite");
+    expect(live.textContent).toBe(`màn 1/7: ${says[0]}`);
+    expect(screen.getByTestId("card-say").closest("[aria-live]")).toBeNull();
+    tap();
+    expect(screen.getByTestId("card-live")).toBe(live);
+    expect(live.textContent).toContain("màn 2/7");
+    expect(live.textContent).toContain(says[1]);
+    for (let i = 0; i < 5; i++) next();
+    expect(at()).toBe("7");
+    expect(screen.getByTestId("card-live")).toBe(live);
+    expect(live.textContent).toBe("màn 7/7: Hôm nay bạn mua gì?");
+  });
+
   it("'← trước' ở màn 1 → về trang chủ", () => {
     back();
     expect(push).toHaveBeenCalledWith("/");
