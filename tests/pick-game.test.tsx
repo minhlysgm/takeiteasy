@@ -95,6 +95,32 @@ describe("PickGame (màn 7 của thẻ 1)", () => {
     expect(before).toContain(noteLive);
   });
 
+  it("ô chưa chọn nền surface viền line, chừa sẵn dòng thuế (ẩn, aria-hidden); chọn rồi viền accent/ink", () => {
+    render(<PickGame screen={manh} />);
+    const cafe = btn("Ly cà phê");
+    expect(cafe.className).toContain("bg-surface");
+    expect(cafe.className).toContain("border-line");
+    const slot = cafe.querySelector('[data-testid="pick-tax"]')!;
+    expect(slot.getAttribute("aria-hidden")).toBe("true");
+    expect(slot.className).toContain("invisible");
+    fireEvent.click(cafe);
+    expect(cafe.className).toContain("border-accent");
+    expect(cafe.className).not.toContain("border-line");
+    expect(slot.hasAttribute("aria-hidden")).toBe(false);
+    expect(slot.className).not.toContain("invisible");
+    fireEvent.click(btn("Bó rau"));
+    expect(btn("Bó rau").className).toContain("border-ink");
+  });
+
+  it("ô tổng dính đáy vùng cuộn, nền surface; nhãn tổng cân dòng", () => {
+    render(<PickGame screen={manh} />);
+    const box = screen.getByTestId("pick-total-box");
+    expect(box.className).toMatch(/\bsticky\b/);
+    expect(box.className).toContain("bottom-0");
+    expect(box.className).toContain("bg-surface");
+    expect(screen.getByText(manh.totalLabel).className).toContain("[text-wrap:balance]");
+  });
+
   it("hũ có nhãn và mô tả, rộng 124px", () => {
     render(<PickGame screen={manh} />);
     const jar = screen.getByTestId("pick-jar");

@@ -79,6 +79,38 @@ test("320×640 màn 3: vệt mờ báo còn chữ bên dưới, không chặn ch
   await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "4");
 });
 
+for (const [width, height] of [
+  [390, 844],
+  [320, 640],
+] as const) {
+  test(`màn 7 ${width}×${height}: ô món không cao lên khi chọn`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openCard(page);
+    await goToScreen(page, 7);
+    const tiles = page.locator("[aria-pressed]");
+    const heights = () => tiles.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    const before = await heights();
+    for (const name of ITEMS) await page.getByRole("button", { name: new RegExp(name) }).click();
+    await expect(page.locator('[aria-pressed="true"]')).toHaveCount(4);
+    expect(await heights()).toEqual(before);
+  });
+}
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 664],
+  [568, 320],
+] as const) {
+  test(`màn 7 ${width}×${height}: chọn món đầu tiên vẫn thấy tổng (ô tổng dính đáy)`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openCard(page);
+    await goToScreen(page, 7);
+    await page.getByRole("button", { name: /Ly cà phê/ }).click();
+    await expect(page.getByTestId("pick-total")).toHaveText("3.000đ");
+    expect(await totalInView(page)).toBe(true);
+  });
+}
+
 test("TC13 320×640: không màn nào tràn ngang", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openCard(page);

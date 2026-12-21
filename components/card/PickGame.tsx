@@ -50,28 +50,35 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
       <div className="grid grid-cols-2 gap-[10px]">
         {screen.items.map((it) => {
           const on = picked.has(it.id);
-          const border = !on ? "border-line bg-transparent" : it.tax > 0 ? "border-accent bg-surface" : "border-ink bg-surface";
+          const border = !on ? "border-line" : it.tax > 0 ? "border-accent" : "border-ink";
           return (
             <button
               key={it.id}
               type="button"
               aria-pressed={on}
               onClick={() => toggle(it.id)}
-              className={`flex min-h-[96px] flex-col items-start gap-[3px] border-[1.5px] px-3 py-[10px] text-left ${border}`}
+              className={`flex min-h-[96px] flex-col items-start gap-[3px] border-[1.5px] bg-surface px-3 py-[10px] text-left ${border}`}
             >
               <span className="text-[14.5px] leading-[1.4] text-bright">{it.name}</span>
               <span className="text-[13px] text-muted">{formatVnd(it.price)}</span>
-              {on && (
-                <span className={`text-[13px] font-semibold ${it.tax > 0 ? "text-accent-strong" : "text-ink"}`}>
-                  thuế {formatVnd(it.tax)}
-                </span>
-              )}
+              {/* Dòng thuế luôn giữ chỗ (ô không cao lên khi chọn); chưa chọn thì ẩn và trống chữ */}
+              <span
+                data-testid="pick-tax"
+                aria-hidden={on ? undefined : "true"}
+                className={`text-[13px] font-semibold ${it.tax > 0 ? "text-accent-strong" : "text-ink"} ${on ? "" : "invisible"}`}
+              >
+                {on ? `thuế ${formatVnd(it.tax)}` : "\u00a0"}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="flex items-center gap-4 border border-line bg-surface px-[14px] py-3">
+      {/* Ô tổng dính đáy vùng cuộn: màn thấp chạm món xong vẫn thấy tổng */}
+      <div
+        data-testid="pick-total-box"
+        className="sticky bottom-0 flex items-center gap-4 border border-line bg-surface px-[14px] py-3"
+      >
         <div className="w-[124px] flex-none">
           <svg
             viewBox="0 0 150 148"
@@ -121,7 +128,7 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
         </div>
         {/* Vùng live có sẵn từ lúc mount: đổi tổng là trình đọc màn hình đọc lại cả câu */}
         <div className="min-w-0" aria-live="polite" aria-atomic="true">
-          <p className="text-[13px] text-muted">{screen.totalLabel}</p>
+          <p className="text-[13px] text-muted [text-wrap:balance]">{screen.totalLabel}</p>
           <p data-testid="pick-total" className="text-[30px] font-semibold tabular-nums text-accent-strong">
             {formatVnd(total)}
           </p>
