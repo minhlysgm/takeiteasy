@@ -1,6 +1,6 @@
-import { BookShelf } from "@/components/shelf/BookShelf";
-import { books } from "@/lib/content";
+import { TopicHome } from "@/components/home/TopicHome";
+import { topics } from "@/lib/topics";
 
 export default function HomePage() {
-  return <BookShelf books={books} />;
+  return <TopicHome topics={topics} />;
 }
