@@ -1,0 +1,91 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TapCard } from "@/components/card/TapCard";
+import { getCardsDone } from "@/lib/cardsDone";
+import { topics } from "@/lib/topics";
+import type { SayScreen } from "@/content/topics/types";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+
+const topic = topics[0];
+const card = topic.cards[0];
+const says = card.screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
+
+const root = () => screen.getByTestId("tap-card");
+const at = () => root().getAttribute("data-screen");
+const tap = () => fireEvent.click(screen.getByRole("button", { name: "câu tiếp theo" }));
+const next = () => fireEvent.click(screen.getByRole("button", { name: /^(tiếp →|xong)$/ }));
+const back = () => fireEvent.click(screen.getByRole("button", { name: "← trước" }));
+const key = (k: string, extra: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...extra });
+
+describe("TapCard (thẻ 1)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    push.mockReset();
+    render(<TapCard topic={topic} card={card} number={1} />);
+  });
+  afterEach(cleanup);
+
+  it("màn 1: câu 1, 7 vạch với 1 vạch bật, câu hỏi chưa mờ", () => {
+    expect(at()).toBe("1");
+    expect(screen.getByTestId("card-say").textContent).toBe(says[0]);
+    const bars = screen.getByTestId("card-progress").children;
+    expect(bars).toHaveLength(7);
+    expect(screen.getByTestId("card-progress").querySelectorAll('[data-on="true"]')).toHaveLength(1);
+    expect(screen.getByTestId("card-question").hasAttribute("data-dim")).toBe(false);
+  });
+
+  it("chạm lớp 'câu tiếp theo' → màn 2, câu hỏi mờ", () => {
+    tap();
+    expect(at()).toBe("2");
+    expect(screen.getByTestId("card-say").textContent).toBe(says[1]);
+    expect(screen.getByTestId("card-question").getAttribute("data-dim")).toBe("true");
+  });
+
+  it("phím: → tới, giữ phím / Ctrl thì bỏ qua, ← lùi", () => {
+    key("ArrowRight");
+    expect(at()).toBe("2");
+    key("ArrowRight", { repeat: true });
+    expect(at()).toBe("2");
+    key("ArrowRight", { ctrlKey: true });
+    expect(at()).toBe("2");
+    key("ArrowLeft");
+    expect(at()).toBe("1");
+  });
+
+  it("'← trước' ở màn 1 → về trang chủ", () => {
+    back();
+    expect(push).toHaveBeenCalledWith("/");
+  });
+
+  it("tới màn cuối mới ghi đã xem; màn 7 là trò chơi, nút phải ghi 'xong'", () => {
+    for (let i = 0; i < 5; i++) next();
+    expect(at()).toBe("6");
+    expect(getCardsDone()).toEqual([]);
+    next();
+    expect(at()).toBe("7");
+    expect(getCardsDone()).toEqual(["thue-01"]);
+    expect(screen.queryByTestId("card-question")).toBeNull();
+    expect(screen.queryByRole("button", { name: "câu tiếp theo" })).toBeNull();
+    expect(screen.getByRole("button", { name: "xong" })).toBeTruthy();
+    key("ArrowRight");
+    expect(at()).toBe("7");
+    expect(push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "xong" }));
+    expect(push).toHaveBeenCalledWith("/");
+  });
+
+  it("rời màn 7 rồi quay lại → các món về chưa chọn", () => {
+    for (let i = 0; i < 6; i++) next();
+    fireEvent.click(screen.getByRole("button", { name: /Ly cà phê/ }));
+    expect(screen.getByRole("button", { name: /Ly cà phê/ }).getAttribute("aria-pressed")).toBe("true");
+    back();
+    expect(at()).toBe("6");
+    next();
+    expect(at()).toBe("7");
+    const items = document.querySelectorAll("[aria-pressed]");
+    expect(items).toHaveLength(4);
+    items.forEach((b) => expect(b.getAttribute("aria-pressed")).toBe("false"));
+  });
+});
