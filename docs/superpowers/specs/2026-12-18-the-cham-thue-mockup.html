@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thẻ chạm: thẻ 1 chủ đề Thuế (bản tĩnh để đối chiếu)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Patrick+Hand&display=swap">
+<style>body{margin:0;padding:24px;font-family:'IBM Plex Mono',Menlo,monospace;background:var(--bg);color:var(--text)}
+.dark{--bg:#0f1317;--surface:#141a21;--text:#d6dee6;--bright:#e6edf3;--muted:#8b949e;--line:#2a333d;--accent:#3fb950;--accent-strong:#3fb950;--ink:#e3b341;--ink-strong:#f0c667}
+.light{--bg:#f6f3ec;--surface:#efeadf;--text:#44403c;--bright:#1c1917;--muted:#6b645e;--line:#d8d1c0;--accent:#2f6f3e;--accent-strong:#166534;--ink:#a34a08;--ink-strong:#92400e}
+.row{display:flex;flex-wrap:wrap;gap:32px}.cap{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.scr{width:390px;height:844px;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg)}
+header{flex:none;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:13.5px;color:var(--bright)}header b{font-weight:400}
+.body{flex:1;display:flex;flex-direction:column;gap:16px;padding:16px 16px 24px;overflow:hidden}
+.segs{display:flex;gap:6px}.segs i{flex:1;height:4px}
+h1{margin:0;font-size:19px;line-height:1.45;font-weight:600}h2{margin:0;font-size:21px;line-height:1.4;font-weight:600;color:var(--bright)}
+.say{margin:8px 0 0;font-size:22px;line-height:1.6}.gp{margin:0;font-size:14px;line-height:1.65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:flex;flex-direction:column;gap:3px;min-height:96px;box-sizing:border-box;padding:10px 12px;border:1.5px solid;background:var(--surface);color:var(--bright)}
+.tile .n{font-size:14.5px;line-height:1.4}.tile .p{font-size:13px;color:var(--muted)}.tile .t{font-size:13px;font-weight:600}
+.sum{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px solid var(--line);background:var(--surface)}.sum p{margin:0}.m{font-size:13px;color:var(--muted)}.big{font-size:30px;font-weight:600;color:var(--accent-strong)}.y{font-size:13px}
+footer{flex:none;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);font-size:14px;color:var(--bright)}.go{border-color:var(--accent);color:var(--accent-strong)}.src{font-size:13px;color:var(--muted);text-decoration:underline}
+.pen{stroke-dasharray:1;animation:pen .7s ease-out backwards}.late{animation:late .4s ease-out backwards}.fillonly{stroke-dasharray:none}
+.out{animation:out .7s ease-out backwards}.fall{animation:fall .7s ease-in .5s backwards}
+@keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes late{from{opacity:0}to{opacity:1}}
+@keyframes out{from{transform:translate(-80px,22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fall{from{transform:translateY(-120px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pen,.late,.out,.fall{animation:none}}</style></head>
+<body class="dark">
+<p style="margin:0 0 20px;font-size:14px;line-height:1.7;max-width:70ch">Bảy màn đã duyệt (18/12/2026) đặt cạnh nhau: nguồn toạ độ hình, câu chữ và chuyển động cho người dựng. Tải lại trang để xem hình vẽ lại: mỗi nét có <code>animation-delay</code> riêng; lớp <code>pen</code> = nét chạy, <code>late</code> = mờ dần vào, <code>out</code> = nhãn trượt ra từ ly, <code>fall</code> = đồng xu rơi. Màu ở đây gõ cứng cho dễ xem; khi dựng thì lấy token trong <code>lib/theme.css</code>. Hình dùng hệ toạ độ 360×350; màu nét: <code>--text</code> (nét thường), <code>--ink</code> (nhấn vàng), <code>--accent</code> (tiền thuế). Màn 7 đang ở trạng thái chọn đủ bốn món. Bản bấm được nằm ở artifact ghi trong spec. <button onclick="document.body.className=document.body.className==='dark'?'light':'dark'">đổi nền</button></p>
+<div class="row">
+<section class="phone"><p class="cap">Màn 1</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--bright)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Ly trà sữa trân châu hoàng kim size S giá 55.000 đồng" style="display: block; width: 100%; height: auto">
+<path class="late fillonly" d="M83 160 L217 160 L200 320 L100 320 Z" fill="var(--ink)" stroke="none" opacity="0.2" style="animation-delay: 0.50s"></path>
+<path class="pen" pathLength="1" d="M80 130 L100 320 L200 320 L220 130 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.00s"></path>
+<path class="pen" pathLength="1" d="M70 130 L230 130" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.08s"></path>
+<path class="pen" pathLength="1" d="M86 129 C90 84 210 84 214 129" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.16s"></path>
+<path class="pen" pathLength="1" d="M162 97 L182 30" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.24s"></path>
+<path class="pen" pathLength="1" d="M83 160 L217 160" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.32s"></path>
+<path class="pen" pathLength="1" d="M112 304 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.40s"></path>
+<path class="pen" pathLength="1" d="M132 306 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.48s"></path>
+<path class="pen" pathLength="1" d="M154 304 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.56s"></path>
+<path class="pen" pathLength="1" d="M176 305 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.64s"></path>
+<path class="pen" pathLength="1" d="M122 287 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.72s"></path>
+<path class="pen" pathLength="1" d="M144 288 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M166 287 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.88s"></path>
+<text class="late" x="248" y="204" fill="var(--text)" font-size="24" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.90s">size S</text>
+<text class="late" x="246" y="236" fill="var(--ink)" font-size="32" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.90s">55.000đ</text>
+</svg></div><p class="say" style="color:var(--bright)">Chiều nay bạn vừa order 1 ly trà sữa trân châu hoàng kim ở KOI Thé, giá 55.000đ.</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 2</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--muted)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Ly trà sữa tách làm hai phần: quán giữ 50.000 đồng, một lớp 5.000 đồng là thuế" style="display: block; width: 100%; height: auto">
+<path class="late fillonly" d="M83 160 L217 160 L200 320 L100 320 Z" fill="var(--ink)" stroke="none" opacity="0.2" style="animation-delay: 0.00s"></path>
+<path class="late fillonly" d="M83.2 160 L216.8 160 L215.3 174.5 L84.7 174.5 Z" fill="var(--accent)" stroke="none" opacity="1" style="animation-delay: 0.10s"></path>
+<path d="M80 130 L100 320 L200 320 L220 130 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M70 130 L230 130" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M86 129 C90 84 210 84 214 129" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M162 97 L182 30" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M83 160 L217 160" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M112 304 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M132 306 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M154 304 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M176 305 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M122 287 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M144 288 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M166 287 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path class="pen" pathLength="1" d="M224 166 L240 154" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.50s"></path>
+<text class="late" x="248" y="120" fill="var(--accent)" font-size="24" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.80s">thuế</text>
+<text class="out" x="248" y="150" fill="var(--accent)" font-size="32" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.30s">5.000đ</text>
+<text class="late" x="248" y="232" fill="var(--text)" font-size="24" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.00s">quán giữ</text>
+<text class="late" x="248" y="262" fill="var(--text)" font-size="32" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.00s">50.000đ</text>
+</svg></div><p class="say" style="color:var(--bright)">Quán giữ 50.000đ. 5.000đ còn lại, quán đóng thuế cho nhà nước.</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 3</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--muted)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Hoá đơn: trà sữa 50.000 đồng, thuế 5.000 đồng có ổ khoá vì bắt buộc, bạn trả 55.000 đồng" style="display: block; width: 100%; height: auto">
+<path class="pen" pathLength="1" d="M40 36 L280 36 L280 290 L260 276 L240 290 L220 276 L200 290 L180 276 L160 290 L140 276 L120 290 L100 276 L80 290 L60 276 L40 290 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.00s"></path>
+<path class="late fillonly" d="M48 152 L272 152 L272 194 L48 194 Z" fill="var(--accent)" stroke="none" opacity="0.22" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M60 92 L260 92" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.20s"></path>
+<path class="pen" pathLength="1" d="M60 210 L260 210" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.40s"></path>
+<text class="late" x="122" y="72" fill="var(--text)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.20s">hoá đơn</text>
+<text class="late" x="62" y="136" fill="var(--text)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.40s">trà sữa</text>
+<text class="late" x="186" y="136" fill="var(--text)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.40s">50.000đ</text>
+<text class="late" x="62" y="182" fill="var(--accent)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.80s">thuế</text>
+<text class="late" x="198" y="182" fill="var(--accent)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.80s">5.000đ</text>
+<text class="late" x="62" y="252" fill="var(--ink)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.60s">bạn trả</text>
+<text class="late" x="186" y="252" fill="var(--ink)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.60s">55.000đ</text>
+<path class="pen" pathLength="1" d="M302 168 L346 168 L346 202 L302 202 Z" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.00s"></path>
+<path class="pen" pathLength="1" d="M311 168 L311 156 C311 138 337 138 337 156 L337 168" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.20s"></path>
+<path class="pen" pathLength="1" d="M324 181 L324 190" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.40s"></path>
+</svg></div><p class="say" style="color:var(--bright)">Thuế là khoản bắt buộc theo luật. Hầu hết khi mua bất cứ thứ gì, bạn cũng đã "đóng thuế" rồi đó, chỉ là trước giờ chưa ai nói cho bạn biết thôi.</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 4</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--muted)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Bạn hồi nhỏ đeo cặp đi tới trường công lập, học phí 0 đồng" style="display: block; width: 100%; height: auto">
+<path class="pen" pathLength="1" d="M10 300 L350 300" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.00s"></path>
+<path class="pen" pathLength="1" d="M 160.0 300.0 L 160.0 234.0 L 340.0 234.0 L 340.0 300.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.10s"></path>
+<path class="pen" pathLength="1" d="M 152.0 234.0 L 222.0 234.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.15s"></path>
+<path class="pen" pathLength="1" d="M 278.0 234.0 L 348.0 234.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.20s"></path>
+<path class="pen" pathLength="1" d="M 222.0 234.0 L 250.0 208.0 L 278.0 234.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.25s"></path>
+<path class="pen" pathLength="1" d="M 250.0 208.0 L 250.0 176.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.30s"></path>
+<path class="pen" pathLength="1" d="M 250.0 176.0 L 272.0 183.0 L 250.0 190.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.35s"></path>
+<path class="pen" pathLength="1" d="M 238.0 300.0 L 238.0 266.0 L 262.0 266.0 L 262.0 300.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.40s"></path>
+<path class="pen" pathLength="1" d="M 178.0 250.0 L 204.0 250.0 L 204.0 272.0 L 178.0 272.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.45s"></path>
+<path class="pen" pathLength="1" d="M 296.0 250.0 L 322.0 250.0 L 322.0 272.0 L 296.0 272.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.50s"></path>
+<path class="pen" pathLength="1" d="M61 244 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M 70.0 253.0 L 70.0 278.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M 62.0 300.0 L 70.0 278.0 L 78.0 300.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M 70.0 260.0 L 82.0 270.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M 67.0 255.0 L 57.0 255.0 L 57.0 273.0 L 67.0 273.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<text class="late" x="70" y="214" text-anchor="middle" fill="var(--text)" font-size="24" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.00s">bạn</text>
+<text class="late" x="24" y="166" fill="var(--text)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.60s">trường công lập</text>
+<text class="late" x="118" y="335" fill="var(--ink)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.40s">học phí: 0đ</text>
+</svg></div><p class="say" style="color:var(--bright)">Hồi tiểu học, bạn học trường công lập, ba mẹ không phải đóng học phí. Bạn có thắc mắc tại sao không?</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 5</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--line)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--muted)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Hũ quỹ chung chia tiền ra ba việc: xây trường, mua bàn ghế, trả lương thầy cô" style="display: block; width: 100%; height: auto">
+<path class="pen" pathLength="1" d="M 120.0 44.0 L 120.0 122.0 C 120.0 136.0 126.0 140.0 138.0 140.0 L 222.0 140.0 C 234.0 140.0 240.0 136.0 240.0 122.0 L 240.0 44.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.00s"></path>
+<path class="pen" pathLength="1" d="M 112.0 44.0 L 128.0 44.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.04s"></path>
+<path class="pen" pathLength="1" d="M 232.0 44.0 L 248.0 44.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.08s"></path>
+<path class="pen" pathLength="1" d="M127 126 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.12s"></path>
+<path class="pen" pathLength="1" d="M153 127 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.16s"></path>
+<path class="pen" pathLength="1" d="M179 126 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.20s"></path>
+<path class="pen" pathLength="1" d="M205 127 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.24s"></path>
+<path class="pen" pathLength="1" d="M140 106 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.28s"></path>
+<path class="pen" pathLength="1" d="M192 106 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.32s"></path>
+<text class="late" x="258" y="100" fill="var(--ink)" font-size="26" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.40s">quỹ chung</text>
+<path class="pen" pathLength="1" d="M150 150 C132 170 90 166 66 188" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.70s"></path>
+<path class="pen" pathLength="1" d="M80 184 L66 188 L70 173" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.90s"></path>
+<path class="pen" pathLength="1" d="M180 150 L180 190" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.90s"></path>
+<path class="pen" pathLength="1" d="M171 180 L180 191 L189 180" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.10s"></path>
+<path class="pen" pathLength="1" d="M210 150 C228 170 270 166 294 188" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.10s"></path>
+<path class="pen" pathLength="1" d="M280 184 L294 188 L290 173" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.30s"></path>
+<path class="pen" pathLength="1" d="M 15.0 268.0 L 15.0 235.0 L 105.0 235.0 L 105.0 268.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.00s"></path>
+<path class="pen" pathLength="1" d="M 11.0 235.0 L 46.0 235.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.03s"></path>
+<path class="pen" pathLength="1" d="M 74.0 235.0 L 109.0 235.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.06s"></path>
+<path class="pen" pathLength="1" d="M 46.0 235.0 L 60.0 222.0 L 74.0 235.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.09s"></path>
+<path class="pen" pathLength="1" d="M 60.0 222.0 L 60.0 206.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.12s"></path>
+<path class="pen" pathLength="1" d="M 60.0 206.0 L 71.0 209.5 L 60.0 213.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.15s"></path>
+<path class="pen" pathLength="1" d="M 54.0 268.0 L 54.0 251.0 L 66.0 251.0 L 66.0 268.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.18s"></path>
+<path class="pen" pathLength="1" d="M 24.0 243.0 L 37.0 243.0 L 37.0 254.0 L 24.0 254.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.21s"></path>
+<path class="pen" pathLength="1" d="M 83.0 243.0 L 96.0 243.0 L 96.0 254.0 L 83.0 254.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.24s"></path>
+<path class="pen" pathLength="1" d="M 144.0 238.0 L 216.0 238.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.30s"></path>
+<path class="pen" pathLength="1" d="M 150.0 238.0 L 150.0 268.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.33s"></path>
+<path class="pen" pathLength="1" d="M 210.0 238.0 L 210.0 268.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.36s"></path>
+<path class="pen" pathLength="1" d="M 168.0 238.0 L 168.0 230.0 L 192.0 230.0 L 192.0 238.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.39s"></path>
+<path class="pen" pathLength="1" d="M297 212 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.50s"></path>
+<path class="pen" pathLength="1" d="M 306.0 221.0 L 306.0 246.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.53s"></path>
+<path class="pen" pathLength="1" d="M 298.0 268.0 L 306.0 246.0 L 314.0 268.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.56s"></path>
+<path class="pen" pathLength="1" d="M 306.0 228.0 L 290.0 218.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.59s"></path>
+<path class="pen" pathLength="1" d="M 256.0 202.0 L 286.0 202.0 L 286.0 230.0 L 256.0 230.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.62s"></path>
+<path class="pen" pathLength="1" d="M 262.0 210.0 L 278.0 210.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.65s"></path>
+<path class="pen" pathLength="1" d="M 262.0 218.0 L 272.0 218.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.68s"></path>
+<text class="late" x="60" y="300" text-anchor="middle" fill="var(--text)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.20s">xây trường</text>
+<text class="late" x="180" y="300" text-anchor="middle" fill="var(--text)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.50s">bàn ghế</text>
+<text class="late" x="300" y="300" text-anchor="middle" fill="var(--text)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.80s">lương thầy cô</text>
+</svg></div><p class="say" style="color:var(--bright)">Vì đã có "quỹ chung" của nhà nước trả: xây trường, mua bàn ghế, lương thầy cô. Bạn nghĩ quỹ đó lấy tiền ở đâu ra?</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 6</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--line)"></i></div><h1 style="color:var(--muted)">Tháng này bạn có đóng thuế không?</h1><div><svg viewBox="0 0 360 350" role="img" aria-label="Ly trà sữa của bạn có 5.000 đồng thuế, tiền đó rơi vào quỹ chung rồi đi tới ngôi trường" style="display: block; width: 100%; height: auto">
+<path class="pen" pathLength="1" d="M6 270 L354 270" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.00s"></path>
+<path class="late fillonly" d="M 15.2 206.0 L 68.8 206.0 L 62.0 270.0 L 22.0 270.0 Z" fill="var(--ink)" stroke="none" opacity="0.2" style="animation-delay: 0.10s"></path>
+<path class="late fillonly" d="M 15.3 206.0 L 68.7 206.0 L 68.1 211.8 L 15.9 211.8 Z" fill="var(--accent)" stroke="none" opacity="1" style="animation-delay: 0.30s"></path>
+<path class="pen" pathLength="1" d="M 14.0 194.0 L 22.0 270.0 L 62.0 270.0 L 70.0 194.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.10s"></path>
+<path class="pen" pathLength="1" d="M 10.0 194.0 L 74.0 194.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.13s"></path>
+<path class="pen" pathLength="1" d="M 16.4 193.6 C 18.0 175.6 66.0 175.6 67.6 193.6" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.16s"></path>
+<path class="pen" pathLength="1" d="M 46.8 180.8 L 54.8 154.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.19s"></path>
+<path class="pen" pathLength="1" d="M 15.2 206.0 L 68.8 206.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.22s"></path>
+<path class="pen" pathLength="1" d="M30.4 262.0 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.25s"></path>
+<path class="pen" pathLength="1" d="M39.2 263.6 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.28s"></path>
+<path class="pen" pathLength="1" d="M48.0 262.0 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.31s"></path>
+<path class="pen" pathLength="1" d="M74 204 C88 150 150 146 166 188" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.60s"></path>
+<path class="pen" pathLength="1" d="M153 182 L166 191 L171 175" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<text class="late" x="92" y="136" fill="var(--accent)" font-size="28" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.60s">5.000đ</text>
+<path class="pen" pathLength="1" d="M 122.0 193.2 L 122.0 255.6 C 122.0 266.8 126.8 270.0 136.4 270.0 L 203.6 270.0 C 213.2 270.0 218.0 266.8 218.0 255.6 L 218.0 193.2" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.80s"></path>
+<path class="pen" pathLength="1" d="M 115.6 193.2 L 128.4 193.2" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.83s"></path>
+<path class="pen" pathLength="1" d="M 211.6 193.2 L 224.4 193.2" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.86s"></path>
+<path class="pen" pathLength="1" d="M127.6 258.8 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.89s"></path>
+<path class="pen" pathLength="1" d="M148.4 259.6 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.92s"></path>
+<path class="pen" pathLength="1" d="M169.2 258.8 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.95s"></path>
+<path class="pen" pathLength="1" d="M190.0 259.6 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 0.98s"></path>
+<path class="pen" pathLength="1" d="M138.0 242.8 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.01s"></path>
+<path class="pen" pathLength="1" d="M179.6 242.8 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.04s"></path>
+<g class="fall" style="animation-delay: 1s"><path d="M158.8 226.0 a8.8 8.8 0 1 0 17.6 0 a8.8 8.8 0 1 0 -17.6 0" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<path class="pen" pathLength="1" d="M224 186 C240 158 270 166 274 214" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.50s"></path>
+<path class="pen" pathLength="1" d="M264 203 L274 215 L284 204" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.70s"></path>
+<path class="late fillonly" d="M 316.0 258.0 L 332.0 258.0 L 332.0 265.0 L 316.0 265.0 Z" fill="var(--accent)" stroke="none" opacity="1" style="animation-delay: 2.10s"></path>
+<path class="pen" pathLength="1" d="M 256.0 270.0 L 256.0 237.0 L 346.0 237.0 L 346.0 270.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.80s"></path>
+<path class="pen" pathLength="1" d="M 252.0 237.0 L 287.0 237.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.83s"></path>
+<path class="pen" pathLength="1" d="M 315.0 237.0 L 350.0 237.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.86s"></path>
+<path class="pen" pathLength="1" d="M 287.0 237.0 L 301.0 224.0 L 315.0 237.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.89s"></path>
+<path class="pen" pathLength="1" d="M 301.0 224.0 L 301.0 208.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.92s"></path>
+<path class="pen" pathLength="1" d="M 301.0 208.0 L 312.0 211.5 L 301.0 215.0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.95s"></path>
+<path class="pen" pathLength="1" d="M 295.0 270.0 L 295.0 253.0 L 307.0 253.0 L 307.0 270.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 1.98s"></path>
+<path class="pen" pathLength="1" d="M 265.0 245.0 L 278.0 245.0 L 278.0 256.0 L 265.0 256.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 2.01s"></path>
+<path class="pen" pathLength="1" d="M 324.0 245.0 L 337.0 245.0 L 337.0 256.0 L 324.0 256.0 Z" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="animation-delay: 2.04s"></path>
+<text class="late" x="42" y="302" text-anchor="middle" fill="var(--text)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 0.30s">ly trà sữa</text>
+<text class="late" x="170" y="302" text-anchor="middle" fill="var(--ink)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 1.00s">quỹ chung</text>
+<text class="late" x="301" y="302" text-anchor="middle" fill="var(--text)" font-size="22" font-family="'Patrick Hand', 'Comic Sans MS', cursive" style="animation-delay: 2.00s">trường</text>
+</svg></div><p class="say" style="color:var(--accent-strong);font-weight:600">Phần lớn là từ thuế, trong đó có 5.000đ từ ly trà sữa của bạn. Bạn đã "âm thầm đóng thuế" từ lâu rồi đó.</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">tiếp →</span></footer></div></section>
+<section class="phone"><p class="cap">Màn 7</p>
+<div class="scr"><header><span>✕</span><b>Thuế · thẻ 1</b><span>◐</span></header>
+<div class="body"><div class="segs"><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent)"></i></div><h2>Hôm nay bạn mua gì?</h2><p class="gp">Chạm vào món bạn đã mua, coi bao nhiêu tiền thuế rơi vào quỹ chung.</p>
+<div class="grid"><div class="tile" style="border-color:var(--accent)"><span class="n">Ly cà phê ở chuỗi lớn</span><span class="p">33.000đ</span><span class="t" style="color:var(--accent-strong)">thuế 3.000đ</span></div><div class="tile" style="border-color:var(--accent)"><span class="n">Cuốc xe công nghệ</span><span class="p">44.000đ</span><span class="t" style="color:var(--accent-strong)">thuế 4.000đ</span></div><div class="tile" style="border-color:var(--accent)"><span class="n">Bữa trưa ở cửa hàng tiện lợi</span><span class="p">55.000đ</span><span class="t" style="color:var(--accent-strong)">thuế 5.000đ</span></div><div class="tile" style="border-color:var(--ink)"><span class="n">Bó rau ngoài chợ</span><span class="p">20.000đ</span><span class="t" style="color:var(--ink)">thuế 0đ</span></div></div>
+<div class="sum"><div style="flex:none;width:124px"><svg viewBox="0 0 150 142" role="img" aria-label="Hũ quỹ chung, mỗi món có thuế thả vào một đồng xu xanh" style="display:block;width:100%;height:auto">
+<path d="M 15.0 14.0 L 15.0 92.0 C 15.0 106.0 21.0 110.0 33.0 110.0 L 117.0 110.0 C 129.0 110.0 135.0 106.0 135.0 92.0 L 135.0 14.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M 7.0 14.0 L 23.0 14.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M 127.0 14.0 L 143.0 14.0" fill="none" stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M22 96 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M48 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M74 96 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M100 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="46" cy="76" r="11" fill="var(--accent)"></circle><circle cx="72" cy="77" r="11" fill="var(--accent)"></circle><circle cx="98" cy="76" r="11" fill="var(--accent)"></circle>
+<text class="" x="75" y="136" text-anchor="middle" fill="var(--ink)" font-size="20" font-family="'Patrick Hand', 'Comic Sans MS', cursive">quỹ chung</text>
+</svg></div><div><p class="m">hôm nay bạn đã âm thầm đóng</p><p class="big">12.000đ</p><p class="y">Ngày nào cũng vậy thì một năm là 4.380.000đ.</p></div></div>
+<p class="gp">Bó rau không có thuế, vì người trồng hay người bán nhỏ không phải nộp. Đó là lý do lúc nãy ghi "hầu hết".</p></div>
+<footer><span class="btn">← trước</span><span class="src">nguồn</span><span class="btn go">xong</span></footer></div></section>
+</div></body></html>

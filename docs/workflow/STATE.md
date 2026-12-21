@@ -5,7 +5,14 @@
 
 ## Đang làm
 
-_(trống)_
+**Thẻ chạm + thẻ 1 chủ đề Thuế** (cỡ L · UI) — bước đầu của việc chuyển hướng sang "kiến thức đời sống trường ít dạy".
+
+- **Trạm: ④ Plan — đang viết.** Spec Minh duyệt 2026-12-21. Nhánh `task/the-cham-thue`.
+- Spec: `docs/superpowers/specs/2026-12-18-the-cham-thue-design.md` · file mockup 7 màn (toạ độ hình + câu chữ + chuyển động): `2026-12-18-the-cham-thue-mockup.html` cùng thư mục.
+- Bản bấm thử Minh đã duyệt: https://claude.ai/artifact/6yDDdJWLa5WpCEcrbMph5J (hàng "Thẻ 1 đang chọn: trường công lập").
+- Đã chốt với Minh: thẻ chạm (mỗi chạm một hình + một câu), 7 màn thẻ 1 nguyên văn trong spec mục C, trò "Hôm nay bạn mua gì?", bản đầu chỉ cần thẻ 1.
+- Spec đã qua một lượt soát độc lập (3 câu hỏi, đều đã trả lời trong spec).
+- Việc treo: mức thuế 8%/10% phải tra lại trước khi lên Production (spec mục "Cổng nội dung"); Minh chưa nhìn hoá đơn KOI thật.
 
 _(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task đó sang "Đã xong", bỏ câu này.)_
 
