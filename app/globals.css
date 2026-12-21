@@ -36,6 +36,21 @@ body { background: var(--bg); color: var(--text); }
 [data-sketch-gate] .gate-full { display: none; }
 .sketch-art-idle { opacity: 0; }
 
+/* thẻ chạm: hình hiện dần — components/card/Figure dùng */
+@keyframes fig-pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fig-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fig-slide { from { transform: translate(-80px, 22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fig-fall { from { transform: translateY(-120px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+.fig-pen { stroke-dasharray: 1; animation: fig-pen 0.7s ease-out backwards; }
+.fig-fade { animation: fig-fade 0.4s ease-out backwards; }
+.fig-slide { animation: fig-slide 0.7s ease-out backwards; }
+.fig-fall { animation: fig-fall 0.7s ease-in backwards; }
+.fig-coin { transition: transform 0.45s cubic-bezier(0.5, 0, 0.9, 0.6), opacity 0.15s; }
+
+/* thẻ chạm: tấm "nguồn" trượt lên — components/card/SourceSheet dùng */
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-up { animation: sheet-up 0.25s ease-out backwards; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-sketch-gate] .gate-wait { display: none; }
   [data-sketch-gate] .gate-full { display: block; }
@@ -44,4 +59,7 @@ body { background: var(--bg); color: var(--text); }
   .arrow-draw { animation: none; stroke-dashoffset: 0; }
   .reveal, .reveal-1, .reveal-2, .reveal-3 { animation: none; opacity: 1; }
   .animate-passage-in { animation: none; }
+  .fig-pen, .fig-fade, .fig-slide, .fig-fall { animation: none; }
+  .fig-coin { transition: none; }
+  .sheet-up { animation: none; }
 }

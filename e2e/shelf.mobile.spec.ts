@@ -12,7 +12,7 @@ const lineCount = (page: Page, text: string) =>
 for (const width of [320, 390]) {
   test(`Kệ sách ${width}px: hai dòng cuối xếp dọc, không mồ côi chữ`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
+    await page.goto("/sach");
     const theme = page.getByRole("button", { name: /theme: .* — bấm để đổi/ });
     await expect(theme).toBeVisible();
     expect(await lineCount(page, "> chọn chương")).toBe(1);

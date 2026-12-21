@@ -1,7 +1,8 @@
 // Chụp màn hình để soi UI: mỗi route × (desktop, mobile) × (dark, light).
 // Dùng:  npm run ui:snap                       → các route mặc định
-//        npm run ui:snap -- / /read/x/ch01/2   → route tuỳ chọn
+//        npm run ui:snap -- / /sach            → route tuỳ chọn
 // Thêm "#explain" vào route reader để chụp cả lúc bật chế độ giải thích.
+// Thêm "#m<N>" vào route thẻ chạm (/chu-de/...) để chụp màn N: bấm "tiếp →" N − 1 lần; "#m7" bấm thêm cả 4 ô món.
 // Ảnh nằm ở .ui-snaps/<tên-route>__<viewport>__<theme>.png (đã gitignore).
 import { chromium } from "@playwright/test";
 import { spawn } from "node:child_process";
@@ -11,7 +12,15 @@ const BASE = process.env.UI_BASE_URL ?? "http://localhost:3000";
 const OUT = ".ui-snaps";
 const routes = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["/", "/read/the-subtle-art/ch01/1", "/read/the-subtle-art/ch01/1#explain"];
+  : [
+      "/",
+      "/chu-de/thue/1",
+      "/chu-de/thue/1#m6",
+      "/chu-de/thue/1#m7",
+      "/sach",
+      "/read/the-subtle-art/ch01/1",
+      "/read/the-subtle-art/ch01/1#explain",
+    ];
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const themes = ["dark", "light"];
 
@@ -51,6 +60,21 @@ try {
         if (await page.getByTestId("translation-col").count()) {
           await page.keyboard.press("Shift"); // phím bất kỳ = bỏ qua hiệu ứng gõ chữ
           if (flag === "explain") await page.keyboard.press("e");
+        }
+        const screenNo = /^m(\d+)$/.exec(flag ?? "")?.[1];
+        if (screenNo) {
+          await page.locator('[data-testid="tap-card"][data-ready="true"]').waitFor();
+          for (let at = 1; at < Number(screenNo); at++) {
+            await page.getByRole("button", { name: "tiếp →" }).click();
+            await page.locator(`[data-testid="tap-card"][data-screen="${at + 1}"]`).waitFor();
+          }
+          if (screenNo === "7") {
+            // màn cuối lờ cú bấm ~700ms đầu (data-settling) → chờ qua rồi mới chọn món
+            await page.locator('[data-testid="tap-card"]:not([data-settling])').waitFor();
+            for (const name of [/Ly cà phê/, /Cuốc xe/, /Bữa trưa/, /Bó rau/]) {
+              await page.getByRole("button", { name }).click();
+            }
+          }
         }
         await page.waitForTimeout(600);
         const file = `${OUT}/${slug}__${vpName}__${theme}.png`;

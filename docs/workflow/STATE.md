@@ -5,11 +5,22 @@
 
 ## Đang làm
 
-_(trống)_
+**Thẻ chạm + thẻ 1 chủ đề Thuế** (cỡ L · UI) — bước đầu của việc chuyển hướng sang "kiến thức đời sống trường ít dạy".
+
+- **Trạm: ⑦ Nghiệm thu — chờ Minh "ok" + chọn chuyện mức thuế.** Preview `a4fabd9`: https://takeiteasy-7xig6yot9-minhly-3677s-projects.vercel.app — smoke 11/11 xanh. `verify` xanh ở `e117176` (vitest 632 · e2e 320). Đã sửa A–G, K sau ⑥. Minh "ok" → merge `--no-ff` vào main, push, `deploy:wait --env production`, smoke prod, STATE "Đã xong", xoá nhánh. Trước khi merge: theo lựa chọn mức thuế của Minh (lên ngay giữ dòng nguồn 3 / chờ qua 01/01/2027).
+- Tiến độ task con: ✅ 1 (`907bdac`) · ✅ 2 (`090d121`) · ✅ 3 (`358e458`) · ✅ 4 (`d055627`) · ✅ 5 (`f0da2d4`) · ✅ 6 (`fcfa7e4`) · ✅ 7 (`a26b6d7`) · ✅ 8 (`8b8e3d2`). Sổ chi tiết (không commit): `.superpowers/sdd/2026-12-21-the-cham-thue/progress.md`.
+- Plan: `docs/superpowers/plans/2026-12-21-the-cham-thue.md` — 8 task con (1 `/sach` · 2 dữ liệu thẻ · 3 `Figure` · 4 `PickGame` · 5 `TapCard` + route · 6 tấm nguồn · 7 trang chủ · 8 smoke/ui:snap/CLAUDE.md + verify). Model ghi ở đầu từng task (task 5 opus, còn lại sonnet).
+- Cách làm ⑤: `superpowers:subagent-driven-development`, mỗi task một implementer (model ghi ở đầu task) + một review sonnet; đọc spec + plan trước. Minh bảo dựng luôn trong session viết plan (không đổi session).
+- Spec: `docs/superpowers/specs/2026-12-18-the-cham-thue-design.md` · file mockup 7 màn (toạ độ hình + câu chữ + chuyển động): `2026-12-18-the-cham-thue-mockup.html` cùng thư mục.
+- Bản bấm thử Minh đã duyệt: https://claude.ai/artifact/6yDDdJWLa5WpCEcrbMph5J (hàng "Thẻ 1 đang chọn: trường công lập").
+- Đã chốt với Minh: thẻ chạm (mỗi chạm một hình + một câu), 7 màn thẻ 1 nguyên văn trong spec mục C, trò "Hôm nay bạn mua gì?", bản đầu chỉ cần thẻ 1.
+- Spec đã qua một lượt soát độc lập (3 câu hỏi, đều đã trả lời trong spec).
+- Việc treo: mức thuế 8%/10% phải tra lại trước khi lên Production (spec mục "Cổng nội dung") — tra lại 2026-12-21: chưa có văn bản gia hạn 8% sang 2027; Minh chưa nhìn hoá đơn KOI thật.
 
 _(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task đó sang "Đã xong", bỏ câu này.)_
 
 ## Backlog
+0. **[S · UI] Vụn vặt thẻ chạm sau ⑥** (mức thấp): ở 1440 ✕/nút đổi nền xa cột 440px, thanh dưới cách chữ ~190px; tấm nguồn ở ≥900px trượt từ dưới thay vì từ phải, nền mờ không fade; token `--line` nhạt hơn mockup (vạch tiến độ, viền "← trước" mờ — đụng cả app); trang chủ mất nét "terminal"; hover có thể dính sau khi chạm trên máy cảm ứng (`@media (hover:hover)`); tiêu đề trò chơi có thể bị đọc hai lần (vùng live + focus); màn 7 rất thấp không có vệt mờ cho ghi chú dưới ô tổng; khung cắt hình chỉ có lề 8 đơn vị bảo vệ nét (test chỉ đo chữ); `aria-modal` bị bỏ ở ≥1024 (inert đã bù); test còn thiếu: redirect chương không có đoạn, tên test "rộng 124px", TC12 chỉ chứng minh "none"; chưa thử Safari/iPhone thật.
 1. **[S] Giọng đọc: còn lại** — iOS có thể chặn giọng máy (dự phòng khi file lỗi) vì gọi ngoài cú chạm → cần thử iPhone thật; ~1,6 MB audio/thẻ → tính Git LFS/kho ngoài trước ~50 thẻ.
 2. **[M] Affiliate link mua sách** (sau khi có user): ghi rõ là link affiliate; có thu tiền = thương mại → cần gói ElevenLabs trả phí; ảnh bìa lấy từ chương trình affiliate.
 3. **[M] Giọng đọc: phần hoãn từ task giọng AI** — highlight chữ đang đọc (cần dịch vụ trả thời điểm từng chữ), chỉnh tốc độ, giọng AI cho chữ bôi đen + từ tra (gọi lúc dùng, cần trần chi phí như lookup).
