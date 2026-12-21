@@ -88,4 +88,18 @@ describe("TapCard (thẻ 1)", () => {
     expect(items).toHaveLength(4);
     items.forEach((b) => expect(b.getAttribute("aria-pressed")).toBe("false"));
   });
+
+  it("bấm 'nguồn' → hiện tấm; → không đổi màn; Escape đóng và focus về nút 'nguồn'", () => {
+    const btn = screen.getByRole("button", { name: "nguồn" });
+    fireEvent.click(btn);
+    expect(screen.getByRole("dialog", { name: "Số và luật lấy ở đâu?" })).toBeTruthy();
+    key("ArrowRight");
+    key("ArrowLeft");
+    expect(at()).toBe("1");
+    expect(push).not.toHaveBeenCalled();
+    key("Escape");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+    expect(at()).toBe("1");
+  });
 });

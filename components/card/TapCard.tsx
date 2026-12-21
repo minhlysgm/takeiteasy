@@ -5,6 +5,7 @@ import type { Card, Topic } from "@/content/topics/types";
 import { markCardDone } from "@/lib/cardsDone";
 import { Figure } from "./Figure";
 import { PickGame } from "./PickGame";
+import { SourceSheet } from "./SourceSheet";
 import { TopBar } from "./TopBar";
 
 const BTN =
@@ -18,7 +19,9 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
   const router = useRouter();
   const [at, setAt] = useState(1); // số màn, đếm từ 1
   const [ready, setReady] = useState(false);
+  const [sourceOpen, setSourceOpen] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const sourceBtnRef = useRef<HTMLButtonElement>(null);
   const last = card.screens.length;
   const screen = card.screens[at - 1];
 
@@ -36,6 +39,11 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (sourceOpen) {
+        // Tấm nguồn đang mở: chỉ Escape có tác dụng, phím mũi tên không đổi màn
+        if (e.key === "Escape") setSourceOpen(false);
+        return;
+      }
       if (e.key === "ArrowRight" && screen.kind === "say") setAt((s) => Math.min(s + 1, last));
       else if (e.key === "ArrowLeft") {
         if (at === 1) router.push("/");
@@ -44,7 +52,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [at, last, screen.kind, router]);
+  }, [at, last, screen.kind, router, sourceOpen]);
 
   return (
     <div data-testid="tap-card" data-screen={at} data-ready={ready} className="flex h-dvh flex-col">
@@ -105,18 +113,36 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
         </div>
       </div>
 
-      <footer className="flex h-16 flex-none items-center justify-between border-t border-line px-4">
-        <button type="button" onClick={back} className={`${BTN} border-line text-bright`}>
-          ← trước
-        </button>
-        <button
-          type="button"
-          onClick={at === last ? () => router.push("/") : forward}
-          className={`${BTN} border-accent text-accent-strong`}
-        >
-          {at === last ? "xong" : "tiếp →"}
-        </button>
+      <footer className="h-16 flex-none border-t border-line">
+        <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
+          <button type="button" onClick={back} className={`${BTN} border-line text-bright`}>
+            ← trước
+          </button>
+          <button
+            ref={sourceBtnRef}
+            type="button"
+            onClick={() => setSourceOpen(true)}
+            className="min-h-[44px] bg-transparent px-3 text-[13px] text-muted underline underline-offset-4"
+          >
+            nguồn
+          </button>
+          <button
+            type="button"
+            onClick={at === last ? () => router.push("/") : forward}
+            className={`${BTN} border-accent text-accent-strong`}
+          >
+            {at === last ? "xong" : "tiếp →"}
+          </button>
+        </div>
       </footer>
+
+      {sourceOpen && (
+        <SourceSheet
+          card={card}
+          onClose={() => setSourceOpen(false)}
+          returnFocus={() => sourceBtnRef.current}
+        />
+      )}
     </div>
   );
 }
