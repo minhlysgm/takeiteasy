@@ -5,21 +5,13 @@
 
 ## Đang làm
 
-**Thẻ chạm + thẻ 1 chủ đề Thuế** (cỡ L · UI) — bước đầu của việc chuyển hướng sang "kiến thức đời sống trường ít dạy".
+_(trống)_
 
-- **Trạm: ⑦ Nghiệm thu — chờ Minh "ok" + chọn chuyện mức thuế.** Preview `a4fabd9`: https://takeiteasy-7xig6yot9-minhly-3677s-projects.vercel.app — smoke 11/11 xanh. `verify` xanh ở `e117176` (vitest 632 · e2e 320). Đã sửa A–G, K sau ⑥. Minh "ok" → merge `--no-ff` vào main, push, `deploy:wait --env production`, smoke prod, STATE "Đã xong", xoá nhánh. Trước khi merge: theo lựa chọn mức thuế của Minh (lên ngay giữ dòng nguồn 3 / chờ qua 01/01/2027).
-- Tiến độ task con: ✅ 1 (`907bdac`) · ✅ 2 (`090d121`) · ✅ 3 (`358e458`) · ✅ 4 (`d055627`) · ✅ 5 (`f0da2d4`) · ✅ 6 (`fcfa7e4`) · ✅ 7 (`a26b6d7`) · ✅ 8 (`8b8e3d2`). Sổ chi tiết (không commit): `.superpowers/sdd/2026-12-21-the-cham-thue/progress.md`.
-- Plan: `docs/superpowers/plans/2026-12-21-the-cham-thue.md` — 8 task con (1 `/sach` · 2 dữ liệu thẻ · 3 `Figure` · 4 `PickGame` · 5 `TapCard` + route · 6 tấm nguồn · 7 trang chủ · 8 smoke/ui:snap/CLAUDE.md + verify). Model ghi ở đầu từng task (task 5 opus, còn lại sonnet).
-- Cách làm ⑤: `superpowers:subagent-driven-development`, mỗi task một implementer (model ghi ở đầu task) + một review sonnet; đọc spec + plan trước. Minh bảo dựng luôn trong session viết plan (không đổi session).
-- Spec: `docs/superpowers/specs/2026-12-18-the-cham-thue-design.md` · file mockup 7 màn (toạ độ hình + câu chữ + chuyển động): `2026-12-18-the-cham-thue-mockup.html` cùng thư mục.
-- Bản bấm thử Minh đã duyệt: https://claude.ai/artifact/6yDDdJWLa5WpCEcrbMph5J (hàng "Thẻ 1 đang chọn: trường công lập").
-- Đã chốt với Minh: thẻ chạm (mỗi chạm một hình + một câu), 7 màn thẻ 1 nguyên văn trong spec mục C, trò "Hôm nay bạn mua gì?", bản đầu chỉ cần thẻ 1.
-- Spec đã qua một lượt soát độc lập (3 câu hỏi, đều đã trả lời trong spec).
-- Việc treo: mức thuế 8%/10% phải tra lại trước khi lên Production (spec mục "Cổng nội dung") — tra lại 2026-12-21: chưa có văn bản gia hạn 8% sang 2027; Minh chưa nhìn hoá đơn KOI thật.
-
-_(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đây là phép thử tiêu chí 9 của workflow v2: chỉ nghe "tiếp"/"ok" mà tự đi hết đường; vấp chỗ nào thì sửa skill `workflow` ngay trong task đó. Khi chuyển task đó sang "Đã xong", bỏ câu này.)_
+_(đề xuất kế: **[L] Thẻ 2 chủ đề Thuế** — Minh chọn ý cho thẻ 2 rồi đi như thẻ 1: bàn câu chữ + bản bấm thử → spec ngắn → thêm file trong `content/topics/thue/` (khung thẻ đã sẵn, test nội dung tự chạy trên thẻ mới). **Nhớ:** sau 01/01/2027 tra lại mức thuế GTGT — backlog mục 0a.)_
 
 ## Backlog
+0a. **[S] Tra lại mức thuế GTGT sau 01/01/2027** — thẻ thuế 1 dạy 10%; tới 21/12/2026 chưa có văn bản gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026). Nếu có gia hạn: hỏi Minh đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000) và câu chữ; nếu không: chỉ cập nhật `checkedOn` + dòng nguồn 3 trong `content/topics/thue/card-01.ts`. Kèm việc của Minh: nhìn hoá đơn KOI thật, bấm thử thẻ trên iPhone thật.
+0b. **[L] Thẻ 2–5 chủ đề Thuế** và **[M] gỡ phần tiếng Anh** (kệ sách `/sach`, màn đọc, tra nghĩa, giọng đọc) — theo hướng mới; các mục 1–12 dưới đây thuộc phần tiếng Anh, có thể bỏ khi gỡ.
 0. **[S · UI] Vụn vặt thẻ chạm sau ⑥** (mức thấp): ở 1440 ✕/nút đổi nền xa cột 440px, thanh dưới cách chữ ~190px; tấm nguồn ở ≥900px trượt từ dưới thay vì từ phải, nền mờ không fade; token `--line` nhạt hơn mockup (vạch tiến độ, viền "← trước" mờ — đụng cả app); trang chủ mất nét "terminal"; hover có thể dính sau khi chạm trên máy cảm ứng (`@media (hover:hover)`); tiêu đề trò chơi có thể bị đọc hai lần (vùng live + focus); màn 7 rất thấp không có vệt mờ cho ghi chú dưới ô tổng; khung cắt hình chỉ có lề 8 đơn vị bảo vệ nét (test chỉ đo chữ); `aria-modal` bị bỏ ở ≥1024 (inert đã bù); test còn thiếu: redirect chương không có đoạn, tên test "rộng 124px", TC12 chỉ chứng minh "none"; chưa thử Safari/iPhone thật.
 1. **[S] Giọng đọc: còn lại** — iOS có thể chặn giọng máy (dự phòng khi file lỗi) vì gọi ngoài cú chạm → cần thử iPhone thật; ~1,6 MB audio/thẻ → tính Git LFS/kho ngoài trước ~50 thẻ.
 2. **[M] Affiliate link mua sách** (sau khi có user): ghi rõ là link affiliate; có thu tiền = thương mại → cần gói ElevenLabs trả phí; ảnh bìa lấy từ chương trình affiliate.
@@ -37,7 +29,7 @@ _(đề xuất kế: "[S] Tra nghĩa: vụn vặt hoãn từ ⑥ task B" — đ�
 
 ## Đã xong
 
+- 2026-12-21 · Thẻ chạm + thẻ 1 chủ đề Thuế (cỡ L · UI) — bước đầu chuyển hướng sang "kiến thức đời sống trường ít dạy": trang chủ theo chủ đề, thẻ chạm 7 màn (mỗi chạm một hình + một câu, màn cuối trò "Hôm nay bạn mua gì?"), tấm nguồn, "đã xem ✓" (`tie:cards-done`), kệ sách cũ dời sang `/sach`. Spec `2026-12-18-the-cham-thue-design.md` + mockup, plan `2026-12-21-the-cham-thue.md`, bản bấm thử https://claude.ai/artifact/6yDDdJWLa5WpCEcrbMph5J. ⑥ sửa A–G, K (hình co theo chiều cao màn + vệt mờ, bấm nhanh không văng khỏi thẻ, vùng đọc cho trình đọc màn hình, test nội dung chạy mọi thẻ, ô món không nhảy + tổng dính đáy, hover…). Lên ngay dù mức thật tới 31/12/2026 là 8% (tấm nguồn có ghi; ngày kiểm 21/12/2026). vitest 632 / e2e 320, smoke 11. Merge `00dd24b`, smoke prod `https://takeiteasy-navy.vercel.app` 11/11 xanh. **Chưa thử Safari/iPhone thật.**
 - 2026-12-04 · AI workflow v2: phân tầng model + deploy tự kiểm (cỡ M) — bảng model trong skill `workflow` (haiku đọc · sonnet code/review · opus review nhánh), ⑥ push nhánh → `deploy:wait` → smoke Preview, ⑦ "ok" một lần → merge + push main → smoke prod; `npm run deploy:wait`, `npm run smoke` (9 kịch bản, tra nghĩa cụm ngẫu nhiên), `verify` có `next build`, `.claude/settings.json` (hook nạp STATE, chặn force-push/add -A/reset --hard), STATE gọn + `DA-XONG.md`. Tắt Vercel Authentication (Preview công khai). Spec `2026-12-04-ai-workflow-v2-design.md`, plan `2026-12-04-ai-workflow-v2.md`. vitest 561 / e2e 268. Merge `eefa9df`, smoke prod `https://takeiteasy-navy.vercel.app` 9/9 xanh.
 - 2026-11-07 · Giọng đọc: vụn vặt từ ⑥ (cỡ S · UI): viền focus cả dòng giọng, ←/→, Safari focus khi bấm, nhớ giọng khi localStorage chặn, hook `useCloseOnFocusOut` dùng chung, `npm run audio` báo đúng lỗi `.env.local` + thử lại 429, gia cố test (không Web Speech, mẫu dừng, ✕, Shift+Tab). Giữ nút "thử" trong radiogroup. vitest 525 / e2e 268
-- 2026-11-07 · Header mobile dính, ẩn khi cuộn xuống / hiện khi cuộn lên (cỡ S · UI) — mockup B https://claude.ai/artifact/MQCiiRy7KPJkK38nsARH9i; `lib/useHideOnScroll.ts` (≤ 44px luôn hiện, ngưỡng 8px, focus vào header đang ẩn → hiện + giữ chỗ đang đọc), chỉ mobile, 200ms ease-out + motion-reduce. Test `e2e/header-autohide(.mobile).spec.ts`, `tests/hide-on-scroll.test.ts`. vitest 517 / e2e 261. **Chưa thử máy thật** (iOS bounce cuối trang có thể làm header hiện thoáng)
 - Cũ hơn: `docs/workflow/DA-XONG.md`
