@@ -55,7 +55,7 @@ Quy tắc nội dung thẻ chạm:
 6. Con số luật nào cũng có dòng nguồn (điều, luật) và ngày kiểm lại; nguồn nằm trong tấm "nguồn", không nằm trong câu chính.
 7. Tên thương hiệu chỉ dùng để gọi tên món và giá công khai; không dùng logo, không vẽ nhái nhận diện.
 
-Thêm thẻ = thêm file trong `content/topics/`; test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên thẻ mới.
+Thêm thẻ = thêm file trong `content/topics/<chủ đề>/` **và đăng ký thẻ vào `cards` của chủ đề trong `content/topics/index.ts`** (chưa đăng ký thì thẻ không hiện, test cũng không thấy); test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên thẻ đã đăng ký.
 
 ## Quy ước
 

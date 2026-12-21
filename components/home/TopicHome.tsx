@@ -19,7 +19,7 @@ export function TopicHome({ topics }: { topics: Topic[] }) {
           <h1 className="text-[27px] font-semibold leading-[1.4] text-bright [text-wrap:balance]">
             Những thứ ai cũng cần mà trường ít dạy
           </h1>
-          <p className="text-[15.5px] leading-[1.85] text-text">
+          <p className="text-[15.5px] leading-[1.85] text-text [text-wrap:pretty]">
             Mỗi thẻ vài lần chạm, có hình vẽ, có con số thật.
           </p>
         </div>
@@ -36,10 +36,18 @@ export function TopicHome({ topics }: { topics: Topic[] }) {
                   data-testid="card-link"
                   className="mb-3 flex flex-col gap-2.5 border border-accent bg-surface px-4 py-5"
                 >
-                  <span className="text-[19px] font-semibold leading-[1.5] text-bright">{card.question}</span>
+                  <span className="text-[19px] font-semibold leading-[1.5] text-bright [text-wrap:balance]">
+                    {card.question}
+                  </span>
                   <span className="flex justify-between gap-3 text-[13px]">
                     <span className="text-muted">
-                      {card.screens.length} lần chạm · khoảng {card.minutes} phút{seen ? " · đã xem ✓" : ""}
+                      {card.screens.length} lần chạm · khoảng {card.minutes} phút
+                      {seen && (
+                        <>
+                          {" "}
+                          <span className="whitespace-nowrap">· đã xem ✓</span>
+                        </>
+                      )}
                     </span>
                     <span className="flex-none text-accent-strong">{seen ? "xem lại →" : "bắt đầu →"}</span>
                   </span>

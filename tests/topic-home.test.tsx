@@ -22,10 +22,20 @@ describe("TopicHome", () => {
     expect(screen.queryByText(/sắp viết/)).toBeNull();
   });
 
-  it("thẻ đã xem: thêm 'đã xem ✓' và đổi thành 'xem lại →'", async () => {
+  it("chữ không mồ côi: h1 và câu hỏi cân dòng, dòng phụ 'pretty'", () => {
+    render(<TopicHome topics={topics} />);
+    expect(screen.getByRole("heading", { level: 1 }).className).toContain("[text-wrap:balance]");
+    expect(screen.getByText("Tháng này bạn có đóng thuế không?").className).toContain("[text-wrap:balance]");
+    expect(screen.getByText("Mỗi thẻ vài lần chạm, có hình vẽ, có con số thật.").className).toContain(
+      "[text-wrap:pretty]",
+    );
+  });
+
+  it("thẻ đã xem: thêm 'đã xem ✓' (không bị bẻ dòng giữa chừng) và đổi thành 'xem lại →'", async () => {
     markCardDone("thue-01");
     render(<TopicHome topics={topics} />);
-    expect(await screen.findByText(/đã xem ✓/)).toBeTruthy();
+    const seen = await screen.findByText("· đã xem ✓");
+    expect(seen.className).toContain("whitespace-nowrap");
     expect(screen.getByText("xem lại →")).toBeTruthy();
     expect(screen.queryByText("bắt đầu →")).toBeNull();
   });

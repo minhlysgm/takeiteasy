@@ -79,6 +79,40 @@ describe("TapCard (thẻ 1)", () => {
     expect(live.textContent).toBe("màn 7/7: Hôm nay bạn mua gì?");
   });
 
+  it("lớp chạm: con trỏ tay, chạm nhanh không chờ double-tap, viền focus vẽ vào trong; nút thanh dưới chạm nhanh", () => {
+    const layer = screen.getByRole("button", { name: "câu tiếp theo" });
+    for (const c of ["cursor-pointer", "touch-manipulation", "focus-visible:outline-offset-[-4px]"]) {
+      expect(layer.className).toContain(c);
+    }
+    for (const name of ["← trước", "nguồn", "tiếp →"]) {
+      expect(screen.getByRole("button", { name }).className).toContain("touch-manipulation");
+    }
+  });
+
+  it("chữ không mồ côi: câu hỏi cân dòng, câu chính 'pretty'", () => {
+    expect(screen.getByTestId("card-question").className).toContain("[text-wrap:balance]");
+    expect(screen.getByTestId("card-say").className).toContain("[text-wrap:pretty]");
+  });
+
+  it("vào màn trò chơi khi focus đang ở body → focus tiêu đề trò chơi (h1, tabIndex -1)", () => {
+    for (let i = 0; i < 5; i++) next();
+    (document.activeElement as HTMLElement | null)?.blur();
+    tap();
+    expect(at()).toBe("7");
+    const title = screen.getByRole("heading", { level: 1, name: "Hôm nay bạn mua gì?" });
+    expect(title.getAttribute("tabindex")).toBe("-1");
+    expect(document.activeElement).toBe(title);
+  });
+
+  it("vào màn trò chơi khi focus đang ở nút 'tiếp →' → focus giữ nguyên ở nút", () => {
+    for (let i = 0; i < 5; i++) next();
+    const btn = screen.getByRole("button", { name: "tiếp →" });
+    btn.focus();
+    fireEvent.click(btn);
+    expect(at()).toBe("7");
+    expect(document.activeElement).toBe(btn);
+  });
+
   it("'← trước' ở màn 1 → về trang chủ", () => {
     back();
     expect(push).toHaveBeenCalledWith("/");
@@ -157,6 +191,7 @@ describe("TapCard (thẻ 1)", () => {
     const btn = screen.getByRole("button", { name: "nguồn" });
     fireEvent.click(btn);
     const dialog = screen.getByRole("dialog", { name: "Số và luật lấy ở đâu?" });
+    expect(screen.getByText("// nguồn").getAttribute("aria-hidden")).toBe("true");
     expect(dialog.contains(document.activeElement)).toBe(true);
     key("ArrowRight");
     key("ArrowLeft");

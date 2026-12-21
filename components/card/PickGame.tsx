@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import type { PickScreen } from "@/content/topics/types";
 import { formatVnd } from "@/lib/topics";
 
@@ -25,8 +25,19 @@ const GOLD_COINS = [
   "M100 97 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
 ];
 
-/** `settling` = khung thẻ vừa tới màn này, đang lờ cú chạm (cú chạm dồn để sang màn không bật món). */
-export function PickGame({ screen, settling = false }: { screen: PickScreen; settling?: boolean }) {
+/**
+ * `settling` = khung thẻ vừa tới màn này, đang lờ cú chạm (cú chạm dồn để sang màn không bật món).
+ * `titleRef` = tiêu đề (h1, tabIndex -1) để khung thẻ đưa focus vào khi focus rơi về body.
+ */
+export function PickGame({
+  screen,
+  settling = false,
+  titleRef,
+}: {
+  screen: PickScreen;
+  settling?: boolean;
+  titleRef?: Ref<HTMLHeadingElement>;
+}) {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
 
   const toggle = (id: string) => {
@@ -45,7 +56,13 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
   return (
     <div className="flex flex-col gap-4">
       {/* màn trò chơi không có câu hỏi của thẻ → tiêu đề trò chơi là h1 của màn */}
-      <h1 className="text-[21px] font-semibold leading-[1.4] text-bright">{screen.title}</h1>
+      <h1
+        ref={titleRef}
+        tabIndex={-1}
+        className="text-[21px] font-semibold leading-[1.4] text-bright [text-wrap:balance] focus:outline-none"
+      >
+        {screen.title}
+      </h1>
       <p className="text-[14px] leading-[1.65] text-text">{screen.hint}</p>
 
       <div className="grid grid-cols-2 gap-[10px]">
@@ -58,7 +75,7 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
               type="button"
               aria-pressed={on}
               onClick={() => toggle(it.id)}
-              className={`flex min-h-[96px] flex-col items-start gap-[3px] border-[1.5px] bg-surface px-3 py-[10px] text-left ${border}`}
+              className={`flex min-h-[96px] flex-col items-start gap-[3px] touch-manipulation border-[1.5px] bg-surface px-3 py-[10px] text-left ${border}`}
             >
               <span className="text-[14.5px] leading-[1.4] text-bright">{it.name}</span>
               <span className="text-[13px] text-muted">{formatVnd(it.price)}</span>

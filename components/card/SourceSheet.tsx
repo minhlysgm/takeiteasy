@@ -38,7 +38,9 @@ export function SourceSheet({
         className="sheet-up fixed inset-x-0 bottom-0 z-50 flex max-h-[85%] flex-col gap-[18px] overflow-y-auto border-t border-line bg-surface px-5 pb-7 pt-2 outline-none min-[900px]:left-auto min-[900px]:top-0 min-[900px]:max-h-none min-[900px]:w-[460px] min-[900px]:border-l"
       >
         <div className="flex items-center justify-between">
-          <span className="text-[13px] text-muted">{"// nguồn"}</span>
+          <span aria-hidden="true" className="text-[13px] text-muted">
+            {"// nguồn"}
+          </span>
           <button
             type="button"
             aria-label="đóng"

@@ -187,6 +187,19 @@ test("nút 'nguồn' không nhích khi 'tiếp →' đổi thành 'xong' (màn 6
   expect(Math.abs(x7 - x6)).toBeLessThanOrEqual(1);
 });
 
+test("bàn phím: Tab tới lớp chạm ở màn 6, Enter → sang màn 7, focus ở tiêu đề trò chơi", async ({ page }) => {
+  await openCard(page);
+  await goToScreen(page, 6);
+  const layer = page.getByRole("button", { name: "câu tiếp theo" });
+  for (let i = 0; i < 10 && !(await layer.evaluate((el) => el === document.activeElement)); i++) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(layer).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(card(page)).toHaveAttribute("data-screen", "7");
+  await expect(page.getByRole("heading", { level: 1, name: "Hôm nay bạn mua gì?" })).toBeFocused();
+});
+
 test("RF1 bấm chuột dồn 10 lần vào cùng chỗ nút 'tiếp →' (cách ~120ms): dừng ở màn 7, không văng khỏi thẻ", async ({ page }) => {
   await openCard(page);
   const b = (await page.getByRole("button", { name: "tiếp →" }).boundingBox())!;

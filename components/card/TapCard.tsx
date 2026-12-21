@@ -9,7 +9,7 @@ import { SourceSheet } from "./SourceSheet";
 import { TopBar } from "./TopBar";
 
 const BTN =
-  "inline-flex min-h-[44px] min-w-[64px] items-center justify-center border bg-transparent px-[14px] text-[14px]";
+  "inline-flex min-h-[44px] min-w-[64px] touch-manipulation items-center justify-center border bg-transparent px-[14px] text-[14px]";
 
 /** Khoảng đầu ở màn cuối mà "xong" và ô món lờ cú bấm — cú chạm dồn để sang màn không lọt vào đó. */
 export const SETTLE_MS = 700;
@@ -30,6 +30,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
   const [sourceOpen, setSourceOpen] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
   const sourceBtnRef = useRef<HTMLButtonElement>(null);
+  const gameTitleRef = useRef<HTMLHeadingElement>(null);
   const last = card.screens.length;
   const screen = card.screens[at - 1];
 
@@ -47,6 +48,13 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
     checkMore();
     if (at === last) markCardDone(card.id);
   }, [at, last, card.id, checkMore]);
+
+  // Vào màn trò chơi mà focus rơi về body (vd. Enter trên lớp chạm, lớp đó bị gỡ) → đưa focus vào tiêu đề trò chơi.
+  useEffect(() => {
+    if (screen.kind !== "pick") return;
+    const a = document.activeElement;
+    if (!a || a === document.body) gameTitleRef.current?.focus({ preventScroll: true });
+  }, [screen.kind]);
 
   // Đổi cỡ màn / chữ tải xong làm nội dung cao lên → tính lại vệt mờ.
   useEffect(() => {
@@ -129,7 +137,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                   <h1
                     data-testid="card-question"
                     data-dim={at > 1 ? "true" : undefined}
-                    className={`text-[19px] font-semibold leading-[1.45] ${at > 1 ? "text-muted" : "text-bright"}`}
+                    className={`text-[19px] font-semibold leading-[1.45] [text-wrap:balance] ${at > 1 ? "text-muted" : "text-bright"}`}
                   >
                     {card.question}
                   </h1>
@@ -142,7 +150,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                       <p
                         data-testid="card-say"
                         data-strong={screen.strong ? "true" : undefined}
-                        className={`fig-fade mt-6 text-[22px] leading-[1.6] ${
+                        className={`fig-fade mt-6 text-[22px] leading-[1.6] [text-wrap:pretty] ${
                           screen.strong ? "font-semibold text-accent-strong" : "text-bright"
                         }`}
                         style={{ animationDelay: "0.15s" }}
@@ -151,7 +159,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                       </p>
                     </>
                   ) : (
-                    <PickGame screen={screen} settling={settling} />
+                    <PickGame screen={screen} settling={settling} titleRef={gameTitleRef} />
                   )}
                 </div>
               </div>
@@ -162,7 +170,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
                   aria-label="câu tiếp theo"
                   onClick={forward}
                   onKeyDown={ignoreRepeat}
-                  className="absolute inset-0 bg-transparent"
+                  className="absolute inset-0 cursor-pointer touch-manipulation bg-transparent focus-visible:outline-offset-[-4px]"
                 />
               )}
             </div>
@@ -186,7 +194,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
               ref={sourceBtnRef}
               type="button"
               onClick={() => setSourceOpen(true)}
-              className="min-h-[44px] bg-transparent px-3 text-[13px] text-muted underline underline-offset-4"
+              className="min-h-[44px] touch-manipulation bg-transparent px-3 text-[13px] text-muted underline underline-offset-4"
             >
               nguồn
             </button>
