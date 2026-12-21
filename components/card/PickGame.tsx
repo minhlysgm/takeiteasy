@@ -40,8 +40,8 @@ export function PickGame({ screen }: { screen: PickScreen }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-lg font-bold text-bright">{screen.title}</h2>
-      <p className="text-[14px] leading-relaxed text-muted">{screen.hint}</p>
+      <h2 className="text-[21px] font-semibold leading-[1.4] text-bright">{screen.title}</h2>
+      <p className="text-[14px] leading-[1.65] text-text">{screen.hint}</p>
 
       <div className="grid grid-cols-2 gap-[10px]">
         {screen.items.map((it) => {
@@ -53,12 +53,12 @@ export function PickGame({ screen }: { screen: PickScreen }) {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(it.id)}
-              className={`flex min-h-[96px] flex-col items-start gap-1 rounded-lg border-[1.5px] px-3 py-[10px] text-left ${border}`}
+              className={`flex min-h-[96px] flex-col items-start gap-[3px] border-[1.5px] px-3 py-[10px] text-left ${border}`}
             >
-              <span className="text-[14.5px] font-bold text-bright">{it.name}</span>
+              <span className="text-[14.5px] leading-[1.4] text-bright">{it.name}</span>
               <span className="text-[13px] text-muted">{formatVnd(it.price)}</span>
               {on && (
-                <span className={`text-[13px] font-bold ${it.tax > 0 ? "text-accent-strong" : "text-ink"}`}>
+                <span className={`text-[13px] font-semibold ${it.tax > 0 ? "text-accent-strong" : "text-ink"}`}>
                   thuế {formatVnd(it.tax)}
                 </span>
               )}
@@ -67,7 +67,7 @@ export function PickGame({ screen }: { screen: PickScreen }) {
         })}
       </div>
 
-      <div className="flex items-center gap-4 rounded-lg border border-line bg-surface p-3">
+      <div className="flex items-center gap-4 border border-line bg-surface px-[14px] py-3">
         <div className="w-[124px] flex-none">
           <svg
             viewBox="0 0 150 148"
@@ -116,12 +116,12 @@ export function PickGame({ screen }: { screen: PickScreen }) {
           </svg>
         </div>
         <div className="min-w-0">
-          <p className="text-[14px] text-muted">{screen.totalLabel}</p>
-          <p data-testid="pick-total" className="text-[30px] font-bold tabular-nums text-accent-strong">
+          <p className="text-[13px] text-muted">{screen.totalLabel}</p>
+          <p data-testid="pick-total" className="text-[30px] font-semibold tabular-nums text-accent-strong">
             {formatVnd(total)}
           </p>
           {total > 0 && (
-            <p data-testid="pick-year" className="text-[14px] leading-relaxed text-bright">
+            <p data-testid="pick-year" className="text-[13px] text-text">
               {screen.yearLine.replace("{year}", formatVnd(total * 365))}
             </p>
           )}
@@ -129,7 +129,7 @@ export function PickGame({ screen }: { screen: PickScreen }) {
       </div>
 
       {notes.map((it) => (
-        <p key={it.id} data-testid="pick-note" className="text-[14px] leading-relaxed text-muted">
+        <p key={it.id} data-testid="pick-note" className="text-[14px] leading-[1.65] text-text">
           {it.note}
         </p>
       ))}
