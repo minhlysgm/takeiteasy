@@ -11,7 +11,7 @@ const url = (n: number) => new RegExp(`/${CH}/${n}$`);
 const PASSAGE_1 = getPassage(BOOK, CH, 1)!;
 
 test("kệ sách mở được", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/sach");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("The Subtle Art");
   await page.getByRole("link", { name: /Don't Try/ }).click();
   await expect(page).toHaveURL(url(1));
@@ -66,7 +66,7 @@ test("không có lỗi đỏ qua kệ sách → thẻ 1 → thẻ 2", async ({ p
   });
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 
-  await page.goto("/");
+  await page.goto("/sach");
   await page.getByRole("link", { name: /Don't Try/ }).click();
   await expect(page).toHaveURL(url(1));
   await expect(page.getByTestId("caption-col")).toBeVisible();

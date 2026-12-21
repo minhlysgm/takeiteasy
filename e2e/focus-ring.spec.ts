@@ -69,7 +69,7 @@ for (const theme of ["dark", "light"] as const) {
     });
 
     test("Khi đi bằng Tab ở kệ sách thì mọi nút/link có viền 2px màu focus", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/sach");
       expectAccentRing(await tabThrough(page, 6));
     });
 
@@ -83,7 +83,7 @@ for (const theme of ["dark", "light"] as const) {
 }
 
 test("Khi bấm chuột vào nút thì không hiện viền focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/sach");
   const btn = page.locator("button").first();
   await btn.click();
   await expect(btn).toBeFocused();
@@ -101,7 +101,7 @@ test("Khi bật giải thích (hình phác thảo bị làm mờ) mà Tab tới 
 for (const width of [320, 390]) {
   test(`Khi mở kệ sách ở ${width}px thì không có gì tràn ra ngoài (không cuộn ngang, viền focus bao trọn hàng chương)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
+    await page.goto("/sach");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const overflow = await page.evaluate(() =>
       [...document.querySelectorAll("li > a")].flatMap((a) => {

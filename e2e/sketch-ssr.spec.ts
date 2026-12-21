@@ -83,7 +83,7 @@ test("tải lại thẻ đã xem: không khung hình nào hiện chỗ chờ, kh
 test("từ kệ sách bấm vào chương (thẻ đã xem): không khung hình nào hiện chỗ chờ", async ({ page }) => {
   await markCardsSeen(page, ["ch01-p01"]);
   await watchWaitingFrames(page);
-  await page.goto("/");
+  await page.goto("/sach");
   await page.getByRole("link", { name: /Don't Try/ }).click();
   await expect(page).toHaveURL(/\/ch01\/1$/);
   await expect(page.getByTestId("credit")).toBeVisible();

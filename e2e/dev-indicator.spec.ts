@@ -18,7 +18,7 @@ for (const [w, h] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.keyboard.press("e");
     await expect(page.locator("header")).toContainText("explain"); // đã hydrate
     await expectNoDevButton(page);
-    await page.goto("/");
+    await page.goto("/sach");
     await expectNoDevButton(page);
   });
 }

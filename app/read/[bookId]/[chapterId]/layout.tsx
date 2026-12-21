@@ -15,11 +15,11 @@ interface Props {
 export default async function ChapterLayout({ children, params }: Props) {
   const { bookId, chapterId } = await params;
   const book = getBook(bookId);
-  if (!book) redirect("/");
+  if (!book) redirect("/sach");
   const chapter = book.chapters.find((c) => c.id === chapterId);
   if (!chapter) redirect(`/read/${book.id}/${book.chapters[0].id}/1`);
   const passages = getPassages(book.id, chapter.id) ?? [];
-  if (passages.length === 0) redirect("/");
+  if (passages.length === 0) redirect("/sach");
   return (
     <>
       <ChapterReader book={book} chapterId={chapter.id} passages={passages} />

@@ -17,7 +17,7 @@ async function finishTyping(page: Page) {
 
 test.describe("kệ sách → đọc", () => {
   test("mở chương từ kệ sách và vào đoạn 1", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/sach");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("The Subtle Art");
     await page.getByRole("link", { name: /Don't Try/ }).click();
     await expect(page).toHaveURL(new RegExp(`/read/${BOOK}/${CH}/1$`));
@@ -54,7 +54,7 @@ test.describe("điều hướng đoạn", () => {
   test("kệ sách hiện nút đọc tiếp sau khi đã đọc", async ({ page }) => {
     await page.goto(`/read/${BOOK}/${CH}/2`);
     await expect(page.getByTestId("caption-col")).toBeVisible();
-    await page.goto("/");
+    await page.goto("/sach");
     await expect(page.getByRole("link", { name: /đọc tiếp/ })).toHaveAttribute("href", `/read/${BOOK}/${CH}/2`);
   });
 });
