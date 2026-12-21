@@ -1,6 +1,7 @@
 import type { Card } from "../types";
 
 // Hình lấy từ docs/superpowers/specs/2026-12-18-the-cham-thue-mockup.html (khung 0 0 360 350).
+// `crop` = hộp bao thật của mọi nét + chữ ở vị trí cuối (đồng xu rơi đã nằm yên), chừa ~8 đơn vị mỗi phía.
 // Câu chữ là nguyên văn đã duyệt ở spec mục C; không sửa khi chưa có duyệt.
 export const card01: Card = {
   id: "thue-01",
@@ -12,6 +13,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Ly trà sữa trân châu hoàng kim size S giá 55.000 đồng",
+        crop: { y: 22, h: 306 },
         parts: [
       { kind: "fill", d: "M83 160 L217 160 L200 320 L100 320 Z", tone: "ink", opacity: 0.2, at: 0.5 },
       { kind: "path", d: "M80 130 L100 320 L200 320 L220 130 Z", tone: "text", at: 0 },
@@ -36,6 +38,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Ly trà sữa tách làm hai phần: quán giữ 50.000 đồng, một lớp 5.000 đồng là thuế",
+        crop: { y: 22, h: 306 },
         parts: [
       { kind: "fill", d: "M83 160 L217 160 L200 320 L100 320 Z", tone: "ink", opacity: 0.2, at: 0 },
       { kind: "fill", d: "M83.2 160 L216.8 160 L215.3 174.5 L84.7 174.5 Z", tone: "accent", opacity: 1, at: 0.1 },
@@ -64,6 +67,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Hoá đơn: trà sữa 50.000 đồng, thuế 5.000 đồng có ổ khoá vì bắt buộc, bạn trả 55.000 đồng",
+        crop: { y: 28, h: 270 },
         parts: [
       { kind: "path", d: "M40 36 L280 36 L280 290 L260 276 L240 290 L220 276 L200 290 L180 276 L160 290 L140 276 L120 290 L100 276 L80 290 L60 276 L40 290 Z", tone: "text", at: 0 },
       { kind: "fill", d: "M48 152 L272 152 L272 194 L48 194 Z", tone: "accent", opacity: 0.22, at: 0.8 },
@@ -87,6 +91,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Bạn hồi nhỏ đeo cặp đi tới trường công lập, học phí 0 đồng",
+        crop: { y: 130, h: 222 },
         parts: [
       { kind: "path", d: "M10 300 L350 300", tone: "text", at: 0 },
       { kind: "path", d: "M 160.0 300.0 L 160.0 234.0 L 340.0 234.0 L 340.0 300.0", tone: "text", at: 0.1 },
@@ -114,6 +119,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Hũ quỹ chung chia tiền ra ba việc: xây trường, mua bàn ghế, trả lương thầy cô",
+        crop: { y: 36, h: 279 },
         parts: [
       { kind: "path", d: "M 120.0 44.0 L 120.0 122.0 C 120.0 136.0 126.0 140.0 138.0 140.0 L 222.0 140.0 C 234.0 140.0 240.0 136.0 240.0 122.0 L 240.0 44.0", tone: "text", at: 0 },
       { kind: "path", d: "M 112.0 44.0 L 128.0 44.0", tone: "text", at: 0.04 },
@@ -162,6 +168,7 @@ export const card01: Card = {
       kind: "say",
       figure: {
         alt: "Ly trà sữa của bạn có 5.000 đồng thuế, tiền đó rơi vào quỹ chung rồi đi tới ngôi trường",
+        crop: { y: 98, h: 219 },
         parts: [
       { kind: "path", d: "M6 270 L354 270", tone: "text", at: 0 },
       { kind: "fill", d: "M 15.2 206.0 L 68.8 206.0 L 62.0 270.0 L 22.0 270.0 Z", tone: "ink", opacity: 0.2, at: 0.1 },

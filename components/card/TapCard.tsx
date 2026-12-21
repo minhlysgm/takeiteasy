@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Card, Topic } from "@/content/topics/types";
 import { markCardDone } from "@/lib/cardsDone";
@@ -25,13 +25,30 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
   const last = card.screens.length;
   const screen = card.screens[at - 1];
 
+  const [more, setMore] = useState(false); // phần giữa còn nội dung bên dưới chưa cuộn tới
+  const checkMore = useCallback(() => {
+    const el = bodyRef.current;
+    if (el) setMore(el.scrollHeight - el.clientHeight - el.scrollTop > 1);
+  }, []);
+
   useEffect(() => setReady(true), []);
 
   // Sang màn mới: phần giữa cuộn về đầu; vừa tới màn cuối thì ghi đã xem.
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    checkMore();
     if (at === last) markCardDone(card.id);
-  }, [at, last, card.id]);
+  }, [at, last, card.id, checkMore]);
+
+  // Đổi cỡ màn / chữ tải xong làm nội dung cao lên → tính lại vệt mờ.
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(checkMore);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, [checkMore]);
 
   const forward = () => setAt((s) => Math.min(s + 1, last));
   const back = () => (at === 1 ? router.push("/") : setAt(at - 1));
@@ -60,59 +77,70 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
       <div inert={sourceOpen} className="contents">
         <TopBar title={`${topic.title} · thẻ ${number}`} closeHref="/" />
 
-        <div ref={bodyRef} data-testid="card-body" className="relative flex-1 overflow-y-auto">
-          <div className="relative min-h-full">
-            <div className="mx-auto flex max-w-[440px] flex-col gap-4 px-4 pb-6 pt-4">
-              <div data-testid="card-progress" aria-hidden="true" className="flex gap-[6px]">
-                {card.screens.map((_, i) => (
-                  <span
-                    key={i}
-                    data-on={i < at}
-                    className={`h-1 flex-1 ${i < at ? "bg-accent" : "bg-line"}`}
-                  />
-                ))}
+        <div className="relative min-h-0 flex-1">
+          <div ref={bodyRef} data-testid="card-body" onScroll={checkMore} className="h-full overflow-y-auto">
+            <div className="relative flex min-h-full flex-col">
+              {/* Cột là khung `cqw` cho hộp hình; hình lấy phần cao còn lại nên màn thấp vẫn đọc hết không phải cuộn */}
+              <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col gap-4 px-4 pb-6 pt-4 [container-type:inline-size]">
+                <div data-testid="card-progress" aria-hidden="true" className="flex gap-[6px]">
+                  {card.screens.map((_, i) => (
+                    <span
+                      key={i}
+                      data-on={i < at}
+                      className={`h-1 flex-1 ${i < at ? "bg-accent" : "bg-line"}`}
+                    />
+                  ))}
+                </div>
+
+                {screen.kind === "say" && (
+                  <h1
+                    data-testid="card-question"
+                    data-dim={at > 1 ? "true" : undefined}
+                    className={`text-[19px] font-semibold leading-[1.45] ${at > 1 ? "text-muted" : "text-bright"}`}
+                  >
+                    {card.question}
+                  </h1>
+                )}
+
+                <div aria-live="polite" key={at} className="flex flex-1 flex-col">
+                  {screen.kind === "say" ? (
+                    <>
+                      <Figure figure={screen.figure} />
+                      <p
+                        data-testid="card-say"
+                        data-strong={screen.strong ? "true" : undefined}
+                        className={`fig-fade mt-6 text-[22px] leading-[1.6] ${
+                          screen.strong ? "font-semibold text-accent-strong" : "text-bright"
+                        }`}
+                        style={{ animationDelay: "0.15s" }}
+                      >
+                        {screen.say}
+                      </p>
+                    </>
+                  ) : (
+                    <PickGame screen={screen} />
+                  )}
+                </div>
               </div>
 
               {screen.kind === "say" && (
-                <h1
-                  data-testid="card-question"
-                  data-dim={at > 1 ? "true" : undefined}
-                  className={`text-[19px] font-semibold leading-[1.45] ${at > 1 ? "text-muted" : "text-bright"}`}
-                >
-                  {card.question}
-                </h1>
+                <button
+                  type="button"
+                  aria-label="câu tiếp theo"
+                  onClick={forward}
+                  className="absolute inset-0 bg-transparent"
+                />
               )}
-
-              <div aria-live="polite" key={at}>
-                {screen.kind === "say" ? (
-                  <>
-                    <Figure figure={screen.figure} />
-                    <p
-                      data-testid="card-say"
-                      data-strong={screen.strong ? "true" : undefined}
-                      className={`fig-fade mt-6 text-[22px] leading-[1.6] ${
-                        screen.strong ? "font-semibold text-accent-strong" : "text-bright"
-                      }`}
-                      style={{ animationDelay: "0.15s" }}
-                    >
-                      {screen.say}
-                    </p>
-                  </>
-                ) : (
-                  <PickGame screen={screen} />
-                )}
-              </div>
             </div>
-
-            {screen.kind === "say" && (
-              <button
-                type="button"
-                aria-label="câu tiếp theo"
-                onClick={forward}
-                className="absolute inset-0 bg-transparent"
-              />
-            )}
           </div>
+          {/* Vệt mờ: còn chữ bên dưới chưa cuộn tới; không bắt chạm để lớp "câu tiếp theo" vẫn nhận */}
+          {more && screen.kind === "say" && (
+            <div
+              data-testid="card-fade"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg to-transparent"
+            />
+          )}
         </div>
 
         <footer className="h-16 flex-none border-t border-line">

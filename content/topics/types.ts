@@ -20,6 +20,7 @@ export type FigurePart =
 export interface Figure {
   alt: string;
   parts: FigurePart[];
+  crop?: { y: number; h: number }; // khung nhìn cắt dọc: viewBox "0 y 360 h"; không có = "0 0 360 350"
 }
 
 export interface SayScreen {

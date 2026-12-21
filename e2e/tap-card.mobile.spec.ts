@@ -25,12 +25,58 @@ test("TC13 390×844: không màn nào phải cuộn dọc hay tràn ngang", asyn
     const o = await overflow(page);
     expect(o.dọc, `màn ${n} cuộn dọc`).toBeLessThanOrEqual(0);
     expect(o.ngang, `màn ${n} tràn ngang`).toBeLessThanOrEqual(0);
+    await expect(page.getByTestId("card-fade"), `màn ${n} không cuộn thì không có vệt mờ`).toHaveCount(0);
   }
   for (const name of ITEMS) await page.getByRole("button", { name: new RegExp(name) }).click();
   await expect(page.getByTestId("pick-note")).toBeVisible();
   const o = await overflow(page);
   expect(o.dọc, "màn 7 chọn đủ 4 món cuộn dọc").toBeLessThanOrEqual(0);
   expect(o.ngang, "màn 7 chọn đủ 4 món tràn ngang").toBeLessThanOrEqual(0);
+});
+
+/** `pick-total` nằm trọn trong vùng nhìn thấy của `card-body`. */
+async function totalInView(page: Page) {
+  return page.evaluate(() => {
+    const a = document.querySelector('[data-testid="card-body"]')!.getBoundingClientRect();
+    const t = document.querySelector('[data-testid="pick-total"]')!.getBoundingClientRect();
+    return t.top >= a.top && t.bottom <= a.bottom;
+  });
+}
+
+test("TC13 390×664 (Safari còn thanh địa chỉ): màn 1–6 không cuộn dọc; màn 7 chọn đủ 4 món vẫn thấy tổng", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openCard(page);
+  for (let n = 1; n <= 6; n++) {
+    await goToScreen(page, n);
+    const o = await overflow(page);
+    expect(o.dọc, `màn ${n} cuộn dọc`).toBeLessThanOrEqual(0);
+    expect(o.ngang, `màn ${n} tràn ngang`).toBeLessThanOrEqual(0);
+  }
+  await goToScreen(page, 7);
+  for (const name of ITEMS) await page.getByRole("button", { name: new RegExp(name) }).click();
+  await expect(page.getByTestId("pick-note")).toBeVisible();
+  expect((await overflow(page)).ngang, "màn 7 tràn ngang").toBeLessThanOrEqual(0);
+  expect(await totalInView(page), "màn 7: thấy tổng").toBe(true);
+});
+
+test("320×640 màn 3: vệt mờ báo còn chữ bên dưới, không chặn chạm, cuộn tới đáy thì mất", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openCard(page);
+  await goToScreen(page, 3);
+  const body = page.getByTestId("card-body");
+  const fade = page.getByTestId("card-fade");
+  await expect(fade).toBeVisible();
+
+  await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await expect(fade).toBeHidden();
+  await body.evaluate((el) => (el.scrollTop = 0));
+  await expect(fade).toBeVisible();
+
+  // chạm ngay trên vệt mờ → lớp "câu tiếp theo" vẫn nhận
+  const b = (await body.boundingBox())!;
+  const f = (await fade.boundingBox())!;
+  await page.touchscreen.tap(b.x + b.width / 2, f.y + f.height / 2);
+  await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "4");
 });
 
 test("TC13 320×640: không màn nào tràn ngang", async ({ page }) => {
@@ -68,11 +114,13 @@ test("RF4 360×640 màn 3: nút tiếp trong khung, cuộn tới đáy thấy tr
   await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "4");
   await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
 
-  // màn 4 cũng cuộn được ở khổ này: cuộn tới đáy rồi bấm "tiếp →" → về đầu
+  // lùi về màn 3 (hình co theo màn nên màn 4 không còn phải cuộn ở khổ này): cuộn tới đáy rồi bấm "tiếp →" → về đầu
+  await page.getByRole("button", { name: "← trước" }).click();
+  await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "3");
   await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
   await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.getByRole("button", { name: "tiếp →" }).click();
-  await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "5");
+  await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", "4");
   await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBe(0);
 });
 

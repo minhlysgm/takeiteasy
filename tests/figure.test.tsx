@@ -26,6 +26,11 @@ describe("Figure", () => {
     expect(svg.getAttribute("data-testid")).toBe("figure");
   });
 
+  it("có khung cắt → viewBox chỉ đổi y và chiều cao, x vẫn 0..360", () => {
+    render(<Figure figure={{ ...mau, crop: { y: 22, h: 306 } }} />);
+    expect(screen.getByRole("img", { name: "hình mẫu" }).getAttribute("viewBox")).toBe("0 22 360 306");
+  });
+
   it("path có at → fig-pen, pathLength, animationDelay; không at → đứng yên", () => {
     const { container } = render(<Figure figure={mau} />);
     const paths = container.querySelectorAll<SVGPathElement>('[data-part="path"]');

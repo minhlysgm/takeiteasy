@@ -117,6 +117,14 @@ describe("dữ liệu thẻ 1 — chủ đề Thuế", () => {
     }
   });
 
+  it("mỗi hình có khung cắt dọc thấp hơn khung gốc 350 (chữ trong khung soát ở e2e/card-figures)", () => {
+    for (const s of says) {
+      expect(s.figure.crop, s.figure.alt).toBeDefined();
+      expect(s.figure.crop!.h).toBeGreaterThan(0);
+      expect(s.figure.crop!.h).toBeLessThan(350);
+    }
+  });
+
   it("mọi chữ trong hình có cỡ ≥ 20", () => {
     for (const s of says) {
       for (const p of flat(s.figure.parts)) {

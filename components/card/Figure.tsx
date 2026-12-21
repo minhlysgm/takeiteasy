@@ -61,12 +61,25 @@ function Part({ part }: { part: FigurePart }) {
   }
 }
 
+/**
+ * Hình của một màn. Hộp hình là phần tử co giãn trong cột flex của khung thẻ: lấy phần cao còn lại sau chữ,
+ * không cao hơn cỡ tự nhiên (bề rộng cột × h/360, `cqw` theo cột) và không thấp hơn 140px; hình căn giữa trong hộp.
+ */
 export function Figure({ figure }: { figure: FigureData }) {
+  const { y, h } = figure.crop ?? { y: 0, h: 350 };
   return (
-    <svg viewBox="0 0 360 350" role="img" aria-label={figure.alt} data-testid="figure" className="block h-auto w-full">
-      {figure.parts.map((p, i) => (
-        <Part key={i} part={p} />
-      ))}
-    </svg>
+    <div className="relative min-h-[140px] flex-1" style={{ maxHeight: `calc(100cqw * ${h} / 360)` }}>
+      <svg
+        viewBox={`0 ${y} 360 ${h}`}
+        role="img"
+        aria-label={figure.alt}
+        data-testid="figure"
+        className="absolute inset-0 block h-full w-full"
+      >
+        {figure.parts.map((p, i) => (
+          <Part key={i} part={p} />
+        ))}
+      </svg>
+    </div>
   );
 }
