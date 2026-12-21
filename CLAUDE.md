@@ -25,20 +25,37 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 | `npm run lint` | ESLint (flat config `eslint.config.mjs`), cảnh báo cũng tính là hỏng |
 | `npm run verify` | type-check + lint + unit + build + e2e — **bắt buộc xanh trước khi báo "xong"** |
 | `npm run deploy:wait` | Chờ Vercel deploy xong commit hiện tại, in URL — `-- --env preview\|production` |
-| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 9 kịch bản, có một lượt tra nghĩa thật (Production: `https://takeiteasy-navy.vercel.app`) |
+| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 11 kịch bản, có một lượt tra nghĩa thật (Production: `https://takeiteasy-navy.vercel.app`) |
 | `npm run ui:snap` | Chụp màn hình desktop/mobile × sáng/tối vào `.ui-snaps/` |
 | `npm run content -- status` | Sổ thẻ: đã biên tập tới đâu, thẻ nào dở (thêm `check [id]`, `preview <id>`, `ledger`) |
 | `npm run audio` | Tạo file giọng ElevenLabs còn thiếu vào `public/audio/` (`--dry-run` xem trước số ký tự, `--prune` xoá file thừa) |
 
 ## Cấu trúc
 
-- `app/` — route: `/` (kệ sách), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
+- `app/` — route: `/` (trang chủ theo chủ đề), `/chu-de/[topicId]/[cardIndex]` (thẻ chạm), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
+- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/home/` — TopicHome · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
 - `components/reader/` — PassageView (màn đọc, phím tắt), AnnotationLayer, ChunkDrawer, SelectionPopup / SelectionDock
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)
 - `docs/content/<book>/` — biên tập thẻ: `SO-THE.md` (sổ thẻ) + `cards/<id>.md|.sketch.json` · `scripts/content/cards.ts` — công cụ soát
 - `scripts/deploy/` — `deploy:wait`, `smoke` · `e2e/smoke/*.smoke.ts` — bộ smoke (config riêng `playwright.smoke.config.ts`, `npm run e2e` không nhặt)
 - `docs/superpowers/specs|plans/` — spec & plan đã duyệt · `docs/workflow/STATE.md` — trạng thái + backlog (cũ: `DA-XONG.md`)
+
+## Thẻ chạm (kiến thức đời sống)
+
+Hướng mới từ 2026-12-17: kiến thức đời sống bằng tiếng Việt (chủ đề đầu là Thuế), mỗi thẻ là chuỗi màn "hình + một câu", chạm là sang màn kế, màn cuối là một trò chơi nhỏ. Phần đọc sách tiếng Anh vẫn giữ tới khi có task gỡ.
+
+Quy tắc nội dung thẻ chạm:
+
+1. Mỗi màn một hình + một câu, tối đa 35 tiếng. Một màn một ý.
+2. Ví dụ có tên quán/tên món/giá thật; số chẵn để cộng trừ nhẩm được.
+3. Khái niệm mới phải trả lời: là gì, có bắt buộc không, tiền đi đâu.
+4. Câu hỏi đặt ở cuối màn trước, chạm rồi mới có câu trả lời.
+5. Màn cuối là một trò áp vào đời người đọc, không phải câu hỏi bốn đáp án.
+6. Con số luật nào cũng có dòng nguồn (điều, luật) và ngày kiểm lại; nguồn nằm trong tấm "nguồn", không nằm trong câu chính.
+7. Tên thương hiệu chỉ dùng để gọi tên món và giá công khai; không dùng logo, không vẽ nhái nhận diện.
+
+Thêm thẻ = thêm file trong `content/topics/`; test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên thẻ mới.
 
 ## Quy ước
 
