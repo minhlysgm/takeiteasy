@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import type { FigurePart, PickScreen, SayScreen } from "@/content/topics/types";
+import { COIN_SPOTS } from "@/components/card/PickGame";
+import type { Card, FigurePart, PickScreen, SayScreen } from "@/content/topics/types";
 import {
   countSyllables,
   formatDate,
@@ -166,11 +167,61 @@ describe("trò chơi 'Hôm nay bạn mua gì?'", () => {
       if (i.tax > 0) expect(i.tax).toBe(taxIncluded(i.price, card.rate));
       else expect(i.note).toBeTruthy();
     }
-    expect(pick.items.filter((i) => i.tax > 0).length).toBeLessThanOrEqual(3);
+    expect(pick.items.filter((i) => i.tax > 0).length).toBeLessThanOrEqual(COIN_SPOTS.length);
     expect(pick.items[3].note).toBe(
       'Bó rau không có thuế, vì người trồng hay người bán nhỏ không phải nộp. Đó là lý do lúc nãy ghi "hầu hết".',
     );
     expect(taxIncluded(55000, 10)).toBe(5000);
+  });
+});
+
+/** Luật nội dung (spec mục F) cho một thẻ; trả danh sách lỗi, [] = đạt. */
+function cardProblems(c: Card): string[] {
+  const out: string[] = [];
+  c.screens.forEach((s, i) => {
+    const at = `${c.id} màn ${i + 1}`;
+    if (s.kind === "say") {
+      const n = countSyllables(s.say);
+      if (n > 35) out.push(`${at}: câu ${n} tiếng > 35`);
+      return;
+    }
+    for (const it of s.items) {
+      if (it.tax > 0) {
+        if (it.tax !== taxIncluded(it.price, c.rate)) out.push(`${at}: ${it.id} thuế ${it.tax} sai công thức`);
+        if (it.tax % 1000 !== 0) out.push(`${at}: ${it.id} thuế ${it.tax} không tròn nghìn`);
+      } else if (!it.note) out.push(`${at}: ${it.id} thuế 0đ mà không có ghi chú`);
+    }
+    const taxed = s.items.filter((it) => it.tax > 0).length;
+    if (taxed > COIN_SPOTS.length) out.push(`${at}: ${taxed} món có thuế > ${COIN_SPOTS.length} chỗ xu trong hũ`);
+    // PickGame thay "{year}" bằng String.replace (chỉ chỗ đầu tiên) → phải có đúng một chỗ
+    if (s.yearLine.split("{year}").length !== 2) out.push(`${at}: yearLine phải chứa đúng một {year}`);
+  });
+  return out;
+}
+
+describe("luật nội dung chạy trên mọi chủ đề → mọi thẻ → mọi màn", () => {
+  for (const t of topics) {
+    for (const c of t.cards) {
+      it(`${t.id} / ${c.id} đạt`, () => expect(cardProblems(c)).toEqual([]));
+    }
+  }
+
+  it("hàm kiểm bắt được thẻ sai (bản sao, không đụng dữ liệu thật)", () => {
+    const bad: Card = structuredClone(card);
+    (bad.screens[0] as SayScreen).say = Array(36).fill("tiếng").join(" ");
+    const pick = bad.screens[6] as PickScreen;
+    pick.items[0].tax = 3500;
+    pick.items[3].note = undefined;
+    pick.items.push({ id: "them", name: "Món thêm", price: 11000, tax: 1000 });
+    pick.yearLine = "Một năm là bao nhiêu?";
+    expect(cardProblems(bad)).toEqual([
+      "thue-01 màn 1: câu 36 tiếng > 35",
+      "thue-01 màn 7: ca-phe thuế 3500 sai công thức",
+      "thue-01 màn 7: ca-phe thuế 3500 không tròn nghìn",
+      "thue-01 màn 7: rau thuế 0đ mà không có ghi chú",
+      "thue-01 màn 7: 4 món có thuế > 3 chỗ xu trong hũ",
+      "thue-01 màn 7: yearLine phải chứa đúng một {year}",
+    ]);
   });
 });
 

@@ -13,7 +13,7 @@ export type FigurePart =
       tone: Tone;
       anchor?: "middle";
       at?: number;
-      enter?: "slide";
+      enter?: "slide"; // chỉ có tác dụng khi có `at`; không có `at` thì đứng yên
     }
   | { kind: "group"; enter: "fall"; at: number; parts: FigurePart[] };
 

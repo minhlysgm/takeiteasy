@@ -4,8 +4,9 @@ import { useState } from "react";
 import type { PickScreen } from "@/content/topics/types";
 import { formatVnd } from "@/lib/topics";
 
-// Chỗ ba đồng xu xanh trong hũ, theo thứ tự các món có thuế.
-const COIN_SPOTS = [
+// Chỗ ba đồng xu xanh trong hũ, theo thứ tự các món có thuế. Số chỗ = số món có thuế tối đa của một màn
+// (tests/topics.test.ts kiểm mọi thẻ theo hằng số này).
+export const COIN_SPOTS = [
   { cx: 46, cy: 76 },
   { cx: 72, cy: 77 },
   { cx: 98, cy: 76 },
