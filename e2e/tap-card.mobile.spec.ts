@@ -111,6 +111,15 @@ for (const [width, height] of [
   });
 }
 
+test("nút 'nguồn' không nhích khi 'tiếp →' đổi thành 'xong' (màn 6 → 7)", async ({ page }) => {
+  await openCard(page);
+  await goToScreen(page, 6);
+  const x6 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
+  await goToScreen(page, 7);
+  const x7 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
+  expect(Math.abs(x7 - x6)).toBeLessThanOrEqual(1);
+});
+
 test("TC13 320×640: không màn nào tràn ngang", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openCard(page);

@@ -44,7 +44,8 @@ export function PickGame({ screen, settling = false }: { screen: PickScreen; set
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-[21px] font-semibold leading-[1.4] text-bright">{screen.title}</h2>
+      {/* màn trò chơi không có câu hỏi của thẻ → tiêu đề trò chơi là h1 của màn */}
+      <h1 className="text-[21px] font-semibold leading-[1.4] text-bright">{screen.title}</h1>
       <p className="text-[14px] leading-[1.65] text-text">{screen.hint}</p>
 
       <div className="grid grid-cols-2 gap-[10px]">

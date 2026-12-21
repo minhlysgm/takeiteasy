@@ -22,6 +22,8 @@ describe("PickGame (màn 7 của thẻ 1)", () => {
     expect(screen.queryByTestId("pick-year")).toBeNull();
     buttons.forEach((b) => expect(b.textContent).not.toMatch(/thuế/));
     expect(coinsOn()).toBe(0);
+    // màn 7 không có câu hỏi (h1 của thẻ) → tiêu đề trò chơi là h1
+    expect(screen.getByRole("heading", { level: 1, name: manh.title })).toBeTruthy();
   });
 
   it("chọn cà phê → xe → bữa trưa: 3.000đ → 7.000đ → 12.000đ", () => {

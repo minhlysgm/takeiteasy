@@ -125,7 +125,7 @@ for (const path of ["/chu-de/abc/1", "/chu-de/thue/9", "/chu-de/thue/x", "/chu-d
 test("TC15 tới màn 7: trò chơi chọn món, chạm chỗ trống không rời màn", async ({ page }) => {
   await openCard(page);
   await goToScreen(page, 7);
-  await expect(page.getByRole("heading", { name: "Hôm nay bạn mua gì?" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Hôm nay bạn mua gì?" })).toBeVisible();
   const items = page.locator("[aria-pressed]");
   await expect(items).toHaveCount(4);
   for (const b of await items.all()) await expect(b).toHaveAttribute("aria-pressed", "false");
@@ -176,6 +176,15 @@ test("TC19 rời màn 7 rồi quay lại: các món về chưa chọn", async ({
   await expect(items).toHaveCount(4);
   for (const b of await items.all()) await expect(b).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByTestId("pick-total")).toHaveText("0đ");
+});
+
+test("nút 'nguồn' không nhích khi 'tiếp →' đổi thành 'xong' (màn 6 → 7)", async ({ page }) => {
+  await openCard(page);
+  await goToScreen(page, 6);
+  const x6 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
+  await goToScreen(page, 7);
+  const x7 = (await page.getByRole("button", { name: "nguồn" }).boundingBox())!.x;
+  expect(Math.abs(x7 - x6)).toBeLessThanOrEqual(1);
 });
 
 test("RF1 bấm chuột dồn 10 lần vào cùng chỗ nút 'tiếp →' (cách ~120ms): dừng ở màn 7, không văng khỏi thẻ", async ({ page }) => {

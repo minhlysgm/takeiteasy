@@ -190,11 +190,12 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
             >
               nguồn
             </button>
+            {/* "tiếp →" và "xong" cùng bề rộng → nút "nguồn" ở giữa không nhích khi tới màn cuối */}
             <button
               type="button"
               onClick={at === last ? done : forward}
               onKeyDown={ignoreRepeat}
-              className={`${BTN} border-accent text-accent-strong`}
+              className={`${BTN} w-[88px] border-accent text-accent-strong`}
             >
               {at === last ? "xong" : "tiếp →"}
             </button>
