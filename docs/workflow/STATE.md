@@ -8,7 +8,7 @@
 **Thẻ chạm + thẻ 1 chủ đề Thuế** (cỡ L · UI) — bước đầu của việc chuyển hướng sang "kiến thức đời sống trường ít dạy".
 
 - **Trạm: ⑤ Build — đang làm.** Spec + plan Minh duyệt 2026-12-21. Nhánh `task/the-cham-thue`.
-- Tiến độ task con: ✅ 1 (`907bdac`) · đang làm 2. Sổ chi tiết (không commit): `.superpowers/sdd/2026-12-21-the-cham-thue/progress.md`.
+- Tiến độ task con: ✅ 1 (`907bdac`) · ✅ 2 (`090d121`) · đang làm 3. Sổ chi tiết (không commit): `.superpowers/sdd/2026-12-21-the-cham-thue/progress.md`.
 - Plan: `docs/superpowers/plans/2026-12-21-the-cham-thue.md` — 8 task con (1 `/sach` · 2 dữ liệu thẻ · 3 `Figure` · 4 `PickGame` · 5 `TapCard` + route · 6 tấm nguồn · 7 trang chủ · 8 smoke/ui:snap/CLAUDE.md + verify). Model ghi ở đầu từng task (task 5 opus, còn lại sonnet).
 - Cách làm ⑤: `superpowers:subagent-driven-development`, mỗi task một implementer (model ghi ở đầu task) + một review sonnet; đọc spec + plan trước. Minh bảo dựng luôn trong session viết plan (không đổi session).
 - Spec: `docs/superpowers/specs/2026-12-18-the-cham-thue-design.md` · file mockup 7 màn (toạ độ hình + câu chữ + chuyển động): `2026-12-18-the-cham-thue-mockup.html` cùng thư mục.
