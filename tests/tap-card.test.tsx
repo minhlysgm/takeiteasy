@@ -92,7 +92,8 @@ describe("TapCard (thẻ 1)", () => {
   it("bấm 'nguồn' → hiện tấm; → không đổi màn; Escape đóng và focus về nút 'nguồn'", () => {
     const btn = screen.getByRole("button", { name: "nguồn" });
     fireEvent.click(btn);
-    expect(screen.getByRole("dialog", { name: "Số và luật lấy ở đâu?" })).toBeTruthy();
+    const dialog = screen.getByRole("dialog", { name: "Số và luật lấy ở đâu?" });
+    expect(dialog.contains(document.activeElement)).toBe(true);
     key("ArrowRight");
     key("ArrowLeft");
     expect(at()).toBe("1");

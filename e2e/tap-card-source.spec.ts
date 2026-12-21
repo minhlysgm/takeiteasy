@@ -14,6 +14,7 @@ test("TC20 bấm 'nguồn': đủ dòng nguồn, ngày kiểm lại; bấm nền
   await openCard(page);
   await sourceBtn(page).click();
   await expect(dialog(page)).toBeVisible();
+  await expect(dialog(page)).toBeFocused();
   await expect(page.getByTestId("source-line")).toHaveCount(card1.sources.length);
   expect(await page.getByTestId("source-line").allTextContents()).toEqual(card1.sources);
   await expect(page.getByTestId("source-checked")).toHaveText(`Kiểm lại: ${formatDate(card1.checkedOn)}`);
@@ -68,4 +69,33 @@ test("khổ 1440: '← trước' và nút phải của chân trang nằm trong c
   const next = (await page.getByRole("button", { name: "tiếp →" }).boundingBox())!;
   expect(prev.x).toBeGreaterThanOrEqual(say.x - 16);
   expect(next.x + next.width).toBeLessThanOrEqual(say.x + say.width + 16);
+});
+
+test("tấm mở: Shift+Tab rồi Enter nhiều lần không đổi màn, không rời thẻ, focus không lọt ra ngoài tấm", async ({ page }) => {
+  await openCard(page);
+  await page.getByRole("button", { name: "tiếp →" }).click();
+  await expect(screenAt(page)).toHaveAttribute("data-screen", "2");
+  const url = page.url();
+  await sourceBtn(page).click();
+  await expect(dialog(page)).toBeVisible();
+  const where = () =>
+    page.evaluate(() => {
+      const a = document.activeElement;
+      return a === document.body || !!a?.closest('[role="dialog"]') ? "ok" : (a?.textContent ?? "?");
+    });
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("Shift+Tab");
+    // Enter chỉ thử khi focus không nằm trên nút ✕ của tấm (Enter lên ✕ là đóng tấm, đúng ý)
+    if ((await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))) === false) {
+      await page.keyboard.press("Enter");
+    }
+    expect(await where()).toBe("ok");
+    await expect(dialog(page)).toBeVisible();
+    await expect(screenAt(page)).toHaveAttribute("data-screen", "2");
+    expect(page.url()).toBe(url);
+  }
+  // đóng bằng Escape: focus phải quay về nút "nguồn" dù trước đó focus đã lang thang
+  await page.keyboard.press("Escape");
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(sourceBtn(page)).toBeFocused();
 });
