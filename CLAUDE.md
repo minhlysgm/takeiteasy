@@ -25,7 +25,7 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 | `npm run lint` | ESLint (flat config `eslint.config.mjs`), cảnh báo cũng tính là hỏng |
 | `npm run verify` | type-check + lint + unit + build + e2e — **bắt buộc xanh trước khi báo "xong"** |
 | `npm run deploy:wait` | Chờ Vercel deploy xong commit hiện tại, in URL — `-- --env preview\|production` |
-| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 11 kịch bản, có một lượt tra nghĩa thật (Production: `https://takeiteasy-navy.vercel.app`) |
+| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 12 kịch bản, có một lượt tra nghĩa thật (Production: `https://takeiteasy-navy.vercel.app`) |
 | `npm run ui:snap` | Chụp màn hình desktop/mobile × sáng/tối vào `.ui-snaps/` |
 | `npm run content -- status` | Sổ thẻ: đã biên tập tới đâu, thẻ nào dở (thêm `check [id]`, `preview <id>`, `ledger`) |
 | `npm run audio` | Tạo file giọng ElevenLabs còn thiếu vào `public/audio/` (`--dry-run` xem trước số ký tự, `--prune` xoá file thừa) |
@@ -56,6 +56,8 @@ Quy tắc nội dung thẻ chạm:
 7. Tên thương hiệu chỉ dùng để gọi tên món và giá công khai; không dùng logo, không vẽ nhái nhận diện.
 
 Thêm bài = thêm file nội dung trong `content/topics/<chủ đề>/` **và đăng ký vào `levels[n].lessons` của chủ đề trong `content/topics/index.ts`** (chưa đăng ký thì bài không hiện, test cũng không thấy). Bài chưa có nội dung thì bỏ trống `card`, web hiện "đang viết". Test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên bài đã đăng ký.
+
+Thêm chủ đề = thêm một `Topic` có đúng 3 bậc (`levels`) vào `groups[n].topics` của `content/topics/index.ts`; chủ đề đang viết tối đa 5; bài không có `card` hiện "đang viết".
 
 Từ ngữ (trên web ↔ code):
 
