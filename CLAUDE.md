@@ -33,7 +33,7 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 ## Cấu trúc
 
 - `app/` — route: `/` (trang chủ theo chủ đề), `/chu-de/[topicId]/[cardIndex]` (thẻ chạm), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
-- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/home/` — TopicHome · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
+- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/home/` — Library (thư viện + ô tìm) · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
 - `components/reader/` — PassageView (màn đọc, phím tắt), AnnotationLayer, ChunkDrawer, SelectionPopup / SelectionDock
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)

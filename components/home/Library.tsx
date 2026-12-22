@@ -1,0 +1,213 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { TopBar } from "@/components/card/TopBar";
+import { TopicRow } from "@/components/topic/TopicRow";
+import type { Group, Topic } from "@/content/topics/types";
+import { getCardsDone } from "@/lib/cardsDone";
+import { search, type SearchHit } from "@/lib/search";
+import { LEVEL_NAMES, isOpen, levelsDone } from "@/lib/topics";
+
+const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
+const DASHED_BOX = "flex flex-col gap-[6px] border-[1.5px] border-dashed px-[14px]";
+
+/** Dòng một bài trong kết quả tìm: hình chủ đề, "Thuế · bậc 3 · …", tên bài. */
+function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
+  const { topic, lesson, level, number } = hit;
+  const label = `${topic.title} · bậc ${level} · ${LEVEL_NAMES[level - 1].toLowerCase()}`;
+  const icon = (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className="h-10 w-10 flex-none fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.2]"
+    >
+      <path d={topic.icon} />
+    </svg>
+  );
+
+  if (!lesson.card) {
+    return (
+      <div
+        data-testid="lesson-hit"
+        data-lesson={lesson.id}
+        data-state="draft"
+        className={`${FRAME} border-dashed border-muted text-muted`}
+      >
+        {icon}
+        <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+          <span className="flex justify-between gap-2 text-[12px] text-muted">
+            <span>{label}</span>
+            <span className="flex-none">đang viết</span>
+          </span>
+          <span className="text-[16.5px] font-semibold leading-[1.45] text-text [overflow-wrap:anywhere]">
+            {lesson.title}
+          </span>
+        </span>
+      </div>
+    );
+  }
+  return (
+    <Link
+      href={`/chu-de/${topic.id}/${number}`}
+      data-testid="lesson-hit"
+      data-lesson={lesson.id}
+      data-state="open"
+      className={`${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft`}
+    >
+      {icon}
+      <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+        <span className="text-[12px] text-muted">{label}</span>
+        <span className="text-[16.5px] font-semibold leading-[1.45] text-bright [overflow-wrap:anywhere]">
+          {lesson.title}
+        </span>
+      </span>
+      <span aria-hidden="true" className="self-center text-[16px] text-accent-strong">
+        →
+      </span>
+    </Link>
+  );
+}
+
+/** Trang chủ: thư viện chủ đề, có ô tìm theo chủ đề và bài. */
+export function Library({ groups, suggestions }: { groups: Group[]; suggestions: string[] }) {
+  // Lần render đầu coi như chưa xem, chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
+  const [done, setDone] = useState<string[]>([]);
+  const [q, setQ] = useState("");
+  const [ready, setReady] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setDone(getCardsDone());
+    setQ(new URLSearchParams(location.search).get("q") ?? "");
+    setReady(true);
+  }, []);
+
+  // Chỉ ghi URL sau khi đã đọc ?q= lúc mount, kẻo "/" ghi đè "/?q=…" trước khi kịp đọc.
+  useEffect(() => {
+    if (!ready) return;
+    history.replaceState(null, "", q.trim() ? "/?q=" + encodeURIComponent(q) : "/");
+  }, [q, ready]);
+
+  const trimmed = q.trim();
+  const searching = trimmed !== "";
+  const hits = searching ? search(q, groups) : [];
+
+  const row = (topic: Topic, group: Group) => (
+    <TopicRow
+      key={topic.id}
+      topic={topic}
+      label={group.title}
+      done={isOpen(topic) ? levelsDone(topic, done) : undefined}
+    />
+  );
+  const route = groups
+    .flatMap((g) => g.topics)
+    .map((t, i) => `${i + 1} ${t.title}`)
+    .join(" → ");
+
+  return (
+    <>
+      <TopBar title="Người thú vị" />
+      <div className="mx-auto flex max-w-[440px] flex-col gap-[14px] px-4 pb-8 pt-4">
+        <div className="flex flex-col gap-[6px]">
+          <span className="text-[12.5px] text-muted">Ai cũng “biết”, nhưng ít người “hiểu”</span>
+          <h1 className="text-[24px] font-semibold leading-[1.4] text-bright [text-wrap:balance]">
+            Hôm nay bạn muốn hiểu chuyện gì?
+          </h1>
+        </div>
+
+        <div className="relative">
+          <svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[14px] top-[16px] fill-none stroke-muted [stroke-linecap:round] [stroke-width:2]"
+          >
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13 L18 18" />
+          </svg>
+          <input
+            ref={inputRef}
+            type="search"
+            aria-label="tìm chủ đề hoặc câu hỏi"
+            placeholder="gõ: thuế, sao lương bị trừ…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            className="h-[50px] w-full appearance-none rounded-none border-[1.5px] border-text bg-surface pl-[42px] pr-[44px] text-[15px] text-bright placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+          />
+          {q !== "" && (
+            <button
+              type="button"
+              aria-label="xoá ô tìm"
+              onClick={() => {
+                setQ("");
+                inputRef.current?.focus();
+              }}
+              className="absolute right-[3px] top-[3px] flex h-11 w-11 items-center justify-center text-text transition-colors duration-150 motion-reduce:transition-none hover:text-bright"
+            >
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                <path
+                  d="M3 3 L13 13 M13 3 L3 13"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          )}
+        </div>
+
+        {!searching && (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-hand text-[18px] text-ink">thử gõ:</span>
+              {suggestions.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setQ(s)}
+                  className="min-h-9 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+
+            <div data-testid="route-box" className={`${DASHED_BOX} border-ink py-3`}>
+              <span className="font-hand text-[20px] leading-[1.2] text-ink">
+                Mới vào? Đi theo thứ tự này cho dễ
+              </span>
+              <span className="text-[13.5px] leading-[1.8] text-bright">{route}</span>
+              <span className="text-[12.5px] leading-[1.6] text-muted">
+                Trong mỗi chủ đề cũng đi từ dễ tới khó: bậc 1, bậc 2, bậc 3. Không bắt buộc, thích cái nào vào
+                cái đó.
+              </span>
+            </div>
+
+            {groups.flatMap((g) => g.topics.map((t) => row(t, g)))}
+          </>
+        )}
+
+        {searching && hits.length > 0 && (
+          <>
+            <span data-testid="search-count" className="text-[13px] text-muted">
+              {hits.length} kết quả cho “{trimmed}”
+            </span>
+            {hits.map((hit) =>
+              hit.kind === "topic" ? row(hit.topic, hit.group) : <LessonHit key={hit.lesson.id} hit={hit} />,
+            )}
+          </>
+        )}
+
+        {searching && hits.length === 0 && (
+          <div data-testid="search-empty" className={`${DASHED_BOX} border-muted py-4`}>
+            <span className="text-[15px] leading-[1.6] text-bright">Chưa có bài nào khớp.</span>
+            <span className="font-hand text-[19px] leading-[1.3] text-ink">Thử gõ ngắn hơn, ví dụ “thuế”.</span>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

@@ -16,8 +16,8 @@ const hand = Patrick_Hand({
 });
 
 export const metadata: Metadata = {
-  title: "takeiteasy — những thứ trường ít dạy",
-  description: "Kiến thức đời sống qua thẻ có hình vẽ, mỗi lần chạm một ý.",
+  title: "Người thú vị — ai cũng biết, ít người hiểu",
+  description: "Những khái niệm ai cũng nghe mà ít người hiểu, giải thích bằng hình vẽ và con số thật.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
