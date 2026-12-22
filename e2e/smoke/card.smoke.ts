@@ -55,8 +55,13 @@ test("thư viện → chủ đề → bài 1 → màn 7 → xong → về trang 
 
 test("thư viện → gõ tìm → bài", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "tìm chủ đề hoặc câu hỏi" }).fill("trà sữa");
-  await page.locator('[data-lesson="thue-01"]').click();
+  const hit = page.locator('[data-lesson="thue-01"]');
+  // fill có thể rơi trước lúc hydrate (React xoá chữ) → thử lại tới khi kết quả hiện
+  await expect(async () => {
+    await page.getByRole("searchbox", { name: "tìm chủ đề hoặc câu hỏi" }).fill("trà sữa");
+    await expect(hit).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await hit.click();
   await expect(page).toHaveURL(LESSON_1);
 });
 

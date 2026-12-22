@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
 import { TopicRow } from "@/components/topic/TopicRow";
 import type { Group, Topic } from "@/content/topics/types";
@@ -35,12 +35,12 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
       >
         {icon}
         <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-          <span className="flex justify-between gap-2 text-[12px] text-muted">
-            <span>{label}</span>
-            <span className="flex-none">đang viết</span>
-          </span>
-          <span className="text-[16.5px] font-semibold leading-[1.45] text-text [overflow-wrap:anywhere]">
-            {lesson.title}
+          <span className="text-[12px] text-muted">{label}</span>
+          <span className="flex items-start justify-between gap-2">
+            <span className="min-w-0 text-[16.5px] font-semibold leading-[1.45] text-text [overflow-wrap:anywhere]">
+              {lesson.title}
+            </span>
+            <span className="flex-none whitespace-nowrap pt-[3px] text-[12px] text-muted">đang viết</span>
           </span>
         </span>
       </div>
@@ -57,7 +57,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="text-[12px] text-muted">{label}</span>
-        <span className="text-[16.5px] font-semibold leading-[1.45] text-bright [overflow-wrap:anywhere]">
+        <span className="text-[16.5px] font-semibold leading-[1.45] text-text [overflow-wrap:anywhere]">
           {lesson.title}
         </span>
       </span>
@@ -76,17 +76,44 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
   const [ready, setReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  const pendingQ = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // useLayoutEffect: đọc ?q= trước khi trình duyệt vẽ, để quay lại / chuyển trang không nháy ra thư viện chưa tìm.
+  // Chữ đã gõ trước khi trang hydrate (ô còn trống trong state) thì giữ lại.
+  useLayoutEffect(() => {
     setDone(getCardsDone());
-    setQ(new URLSearchParams(location.search).get("q") ?? "");
+    setQ(new URLSearchParams(location.search).get("q") ?? inputRef.current?.value ?? "");
     setReady(true);
   }, []);
 
-  // Chỉ ghi URL sau khi đã đọc ?q= lúc mount, kẻo "/" ghi đè "/?q=…" trước khi kịp đọc.
+  // Ghi ngay ?q= đang chờ vào URL (nếu có). Không ghi thì bỏ qua khi URL đã đúng, và nuốt lỗi
+  // (Safari ném SecurityError nếu replaceState quá 100 lần / 10 giây).
+  const flushUrl = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    const value = pendingQ.current;
+    pendingQ.current = null;
+    if (value === null) return;
+    const search = value.trim() ? "?q=" + encodeURIComponent(value) : "";
+    if (location.search === search) return;
+    try {
+      history.replaceState(null, "", "/" + search);
+    } catch {
+      // bỏ qua: URL không cập nhật thì ô tìm vẫn chạy bình thường
+    }
+  }, []);
+
+  // Chỉ ghi URL sau khi đã đọc ?q= lúc mount (kẻo "/" ghi đè "/?q=…"), và chờ gõ xong rồi mới ghi.
   useEffect(() => {
     if (!ready) return;
-    history.replaceState(null, "", q.trim() ? "/?q=" + encodeURIComponent(q) : "/");
-  }, [q, ready]);
+    pendingQ.current = q;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(flushUrl, 400);
+  }, [q, ready, flushUrl]);
+
+  // Rời trang thì chỉ huỷ hẹn giờ, không ghi: ghi lúc đó sẽ đè vào mục lịch sử của trang kế.
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const trimmed = q.trim();
   const searching = trimmed !== "";
@@ -100,10 +127,7 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
       done={isOpen(topic) ? levelsDone(topic, done) : undefined}
     />
   );
-  const route = groups
-    .flatMap((g) => g.topics)
-    .map((t, i) => `${i + 1} ${t.title}`)
-    .join(" → ");
+  const route = groups.flatMap((g) => g.topics).map((t, i) => `${i + 1} ${t.title}`);
 
   return (
     <>
@@ -134,7 +158,7 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
             placeholder="gõ: thuế, sao lương bị trừ…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="h-[50px] w-full appearance-none rounded-none border-[1.5px] border-text bg-surface pl-[42px] pr-[44px] text-[15px] text-bright placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+            className="h-[50px] w-full appearance-none rounded-none border-[1.5px] border-text bg-surface pl-[42px] pr-[44px] text-[16px] text-bright placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
           />
           {q !== "" && (
             <button
@@ -167,7 +191,10 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
                 <button
                   key={s}
                   type="button"
-                  onClick={() => setQ(s)}
+                  onClick={() => {
+                    setQ(s);
+                    inputRef.current?.focus();
+                  }}
                   className="min-h-9 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
                 >
                   {s}
@@ -179,7 +206,17 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
               <span className="font-hand text-[20px] leading-[1.2] text-ink">
                 Mới vào? Đi theo thứ tự này cho dễ
               </span>
-              <span className="text-[13.5px] leading-[1.8] text-bright">{route}</span>
+              <span className="text-[13.5px] leading-[1.8] text-bright">
+                {route.map((step, i) => (
+                  <Fragment key={step}>
+                    {i > 0 && " "}
+                    <span className="inline-block whitespace-nowrap">
+                      {step}
+                      {i < route.length - 1 && " →"}
+                    </span>
+                  </Fragment>
+                ))}
+              </span>
               <span className="text-[12.5px] leading-[1.6] text-muted">
                 Trong mỗi chủ đề cũng đi từ dễ tới khó: bậc 1, bậc 2, bậc 3. Không bắt buộc, thích cái nào vào
                 cái đó.
@@ -190,21 +227,27 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
           </>
         )}
 
-        {searching && hits.length > 0 && (
-          <>
+        {/* Vùng báo cho đọc màn hình: luôn có mặt để thay đổi nội dung bên trong mới được đọc. */}
+        <div aria-live="polite" className="flex flex-col empty:-mt-[14px]">
+          {searching && hits.length > 0 && (
             <span data-testid="search-count" className="text-[13px] text-muted">
               {hits.length} kết quả cho “{trimmed}”
             </span>
+          )}
+          {searching && hits.length === 0 && (
+            <div data-testid="search-empty" className={`${DASHED_BOX} border-muted py-4`}>
+              <span className="text-[15px] leading-[1.6] text-bright">Chưa có bài nào khớp.</span>
+              <span className="font-hand text-[19px] leading-[1.3] text-ink">Thử gõ ngắn hơn, ví dụ “thuế”.</span>
+            </div>
+          )}
+        </div>
+
+        {searching && hits.length > 0 && (
+          // Bấm kết quả: ghi ?q= ngay trước khi chuyển trang, để quay lại còn nguyên ô tìm.
+          <div onClickCapture={flushUrl} className="flex flex-col gap-[14px]">
             {hits.map((hit) =>
               hit.kind === "topic" ? row(hit.topic, hit.group) : <LessonHit key={hit.lesson.id} hit={hit} />,
             )}
-          </>
-        )}
-
-        {searching && hits.length === 0 && (
-          <div data-testid="search-empty" className={`${DASHED_BOX} border-muted py-4`}>
-            <span className="text-[15px] leading-[1.6] text-bright">Chưa có bài nào khớp.</span>
-            <span className="font-hand text-[19px] leading-[1.3] text-ink">Thử gõ ngắn hơn, ví dụ “thuế”.</span>
           </div>
         )}
       </div>

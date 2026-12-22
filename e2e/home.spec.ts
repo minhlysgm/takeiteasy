@@ -93,6 +93,7 @@ test("TC8 mỗi gợi ý 'thử gõ' điền đúng chữ và ra kết quả có
     await page.goto("/");
     await page.getByRole("button", { name: s, exact: true }).click();
     await expect(box(page)).toHaveValue(s);
+    await expect(box(page)).toBeFocused();
     await expect(page.locator('[data-testid="lesson-hit"][data-state="open"]').first()).toBeVisible();
   }
 });
@@ -123,4 +124,40 @@ test("nút đổi nền ở thư viện đổi data-theme", async ({ page }) => 
   const before = await html.getAttribute("data-theme");
   await page.getByRole("button", { name: "đổi nền sáng tối" }).click();
   await expect(html).not.toHaveAttribute("data-theme", before ?? "");
+});
+
+test("RF5 gõ nhanh nhiều chữ: URL chỉ ghi vài lần (Safari chặn >100 lần/10 giây), cuối cùng là ?q=", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __rs: number };
+    w.__rs = 0;
+    const orig = History.prototype.replaceState;
+    History.prototype.replaceState = function (...args: Parameters<History["replaceState"]>) {
+      w.__rs++;
+      return orig.apply(this, args);
+    };
+  });
+  await page.goto("/");
+  await expect(page.getByTestId("route-box")).toBeVisible();
+  await page.waitForTimeout(600); // chờ trang hydrate xong, các lần ghi lúc tải trang không tính
+  const before = await page.evaluate(() => (window as unknown as { __rs: number }).__rs);
+  const text = "sao luong bi tru cho bao hiem xa hoi";
+  await box(page).click();
+  await box(page).pressSequentially(text, { delay: 15 });
+  const during = await page.evaluate(() => (window as unknown as { __rs: number }).__rs);
+  expect(during - before).toBeLessThanOrEqual(5);
+  await expect(page).toHaveURL("/?q=" + encodeURIComponent(text));
+  const after = await page.evaluate(() => (window as unknown as { __rs: number }).__rs);
+  expect(after - before).toBeLessThanOrEqual(5);
+});
+
+test("RF6 gõ rồi bấm kết quả ngay (chưa kịp ghi URL) → quay lại vẫn còn ô tìm", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("route-box")).toBeVisible();
+  await page.waitForTimeout(600); // chờ hydrate
+  await box(page).fill("trà sữa");
+  await page.locator('[data-lesson="thue-01"]').click(); // không chờ URL: phải ghi ngay lúc bấm
+  await expect(page).toHaveURL(/\/chu-de\/thue\/1$/);
+  await page.goBack();
+  await expect(box(page)).toHaveValue("trà sữa");
+  await expect(page).toHaveURL(/\?q=tr%C3%A0%20s%E1%BB%AFa$/);
 });
