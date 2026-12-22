@@ -14,7 +14,7 @@ export interface TopBarNav {
 export function TopBar({ title, nav }: { title: string; nav?: TopBarNav }) {
   const { toggle } = useTheme();
   return (
-    <header className="flex h-12 flex-none items-center justify-between border-b border-line bg-surface">
+    <header className="sticky top-0 z-10 flex h-12 flex-none items-center justify-between border-b border-line bg-surface">
       {nav ? (
         <Link href={nav.href} aria-label={nav.label} className={HIT}>
           {nav.icon === "close" ? (
