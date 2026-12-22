@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thư viện và chủ đề Thuế</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+body{margin:0}
+:root{--bg:#f6f3ec;--surface:#efeadf;--text:#44403c;--bright:#1c1917;--muted:#6f6862;--line:#e2dccd;--accent:#2f6f3e;--accent-soft:#e0e0d2;--accent-strong:#166534;--ink:#a34a08}
+.toi{--bg:#0f1317;--surface:#141a21;--text:#d6dee6;--bright:#e6edf3;--muted:#7d8590;--line:#1f262e;--accent:#3fb950;--accent-soft:#182a26;--accent-strong:#3fb950;--ink:#e3b341}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--bright);outline-offset:-2px}
+button{font:inherit;color:inherit;margin:0;cursor:pointer}
+.tv-tay{font-family:'Patrick Hand','Comic Sans MS',cursive}
+.tv-cuon{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:16px 16px 28px}
+.tv-o{width:100%;height:50px;box-sizing:border-box;padding:0 44px 0 42px;border:1.5px solid var(--text);border-radius:0;background:var(--surface);color:var(--bright);font:inherit;font-size:15px;-webkit-appearance:none;appearance:none}
+.tv-o::placeholder{color:var(--muted)}
+.tv-o::-webkit-search-cancel-button{display:none}
+.tv-chip{min-height:36px;padding:0 12px;border:1px solid var(--muted);background:transparent;font-size:13px;color:var(--text);white-space:nowrap}
+.tv-chip:hover{background:var(--accent-soft)}
+.tv-chip.tv-on{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--bright)}
+.tv-dong{display:flex;gap:12px;align-items:flex-start;width:100%;box-sizing:border-box;padding:14px 12px 14px 14px;border:1.5px solid var(--text);background:var(--surface);text-align:left;color:var(--text)}
+button.tv-dong:hover{background:var(--accent-soft)}
+.tv-dong.cho{border-style:dashed;border-color:var(--muted);background:transparent}
+.tv-ic{width:40px;height:40px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tv-o1{width:9px;height:9px;border:1.5px solid var(--muted);box-sizing:border-box;display:inline-block}
+.tv-o1.xong{border-color:var(--accent);background:var(--accent)}
+.tv-nut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;box-sizing:border-box;border:1.5px solid var(--accent);color:var(--accent-strong);background:var(--bg);font-size:14px;font-weight:600}
+.tv-nut:hover{background:var(--accent-soft)}
+.tv-nut.phu{border-color:var(--muted);color:var(--text);font-weight:400}
+.tv-so{width:34px;height:34px;flex:none;box-sizing:border-box;border:1.5px solid var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--bright);background:var(--bg)}
+.tv-so.xong{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'IBM Plex Mono', 'SF Mono', Menlo, monospace">
+  <sc-if value="{{laTrang}}" hint-placeholder-val="{{ true }}">
+    <div class="{{toi}}" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--text)">
+      <header style="height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: var(--surface)">
+        <sc-if value="{{laThuVien}}" hint-placeholder-val="{{ true }}">
+          <span style="width: 44px"></span>
+        </sc-if>
+        <sc-if value="{{laChuDe}}" hint-placeholder-val="{{ false }}">
+          <button type="button" aria-label="về thư viện" onClick="{{veThuVien}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </sc-if>
+        <span style="font-size: 13.5px; color: var(--bright)">Người thú vị</span>
+        <button type="button" aria-label="đổi nền sáng tối" onClick="{{doiNen}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center">
+          <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"></path></svg>
+        </button>
+      </header>
+
+      <sc-if value="{{laThuVien}}" hint-placeholder-val="{{ true }}">
+        <div class="tv-cuon">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <span style="font-size: 12.5px; color: var(--muted)">Ai cũng “biết”, nhưng ít người “hiểu”</span>
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; color: var(--bright); text-wrap: balance">Hôm nay bạn muốn hiểu chuyện gì?</h1>
+          </div>
+
+          <div style="position: relative">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="position: absolute; left: 14px; top: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13 L18 18"></path></svg>
+            <input class="tv-o" type="search" aria-label="tìm chủ đề hoặc câu hỏi" placeholder="gõ: thuế, sao lương bị trừ…" value="{{q}}" onChange="{{goTim}}">
+            <sc-if value="{{coQ}}" hint-placeholder-val="{{ false }}">
+              <button type="button" aria-label="xoá ô tìm" onClick="{{xoaTim}}" style="position: absolute; right: 3px; top: 3px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center">
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{khongQ}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <span class="tv-tay" style="font-size: 18px; color: var(--ink)">thử gõ:</span>
+              <sc-for list="{{goiY}}" as="g" hint-placeholder-count="3">
+                <button type="button" class="tv-chip" onClick="{{g.chon}}">{{g.chu}}</button>
+              </sc-for>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1.5px dashed var(--ink)">
+              <span class="tv-tay" style="font-size: 20px; line-height: 1.2; color: var(--ink)">Mới vào? Đi theo thứ tự này cho dễ</span>
+              <span style="font-size: 13.5px; line-height: 1.8; color: var(--bright)">1 Thuế → 2 BHXH → 3 BHYT → 4 Lương hưu → 5 Gross/Net</span>
+              <span style="font-size: 12.5px; line-height: 1.6; color: var(--muted)">Trong mỗi chủ đề cũng đi từ dễ tới khó: bậc 1, bậc 2, bậc 3. Không bắt buộc, thích cái nào vào cái đó.</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{nhom}}" as="n" hint-placeholder-count="3">
+                <button type="button" class="tv-chip {{n.cls}}" aria-pressed="{{n.on}}" onClick="{{n.chon}}">{{n.chu}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{coQ}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 13px; color: var(--muted)">{{demKq}}</span>
+          </sc-if>
+
+          <sc-for list="{{dong}}" as="c" hint-placeholder-count="4">
+            <sc-if value="{{c.moDuoc}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="tv-dong" onClick="{{c.mo}}">
+                <svg class="tv-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="{{c.hinh}}"></path></svg>
+                <span style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-size: 12px; color: var(--muted)">{{c.tren}}</span>
+                  <span style="font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--bright)">{{c.ten}}</span>
+                  <span class="tv-tay" style="font-size: 19px; line-height: 1.3; color: var(--ink)">{{c.hoi}}</span>
+                  <sc-if value="{{c.coBac}}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12px; color: var(--muted)">
+                      <span class="tv-o1 {{c.o1}}"></span><span class="tv-o1 {{c.o2}}"></span><span class="tv-o1 {{c.o3}}"></span>
+                      <span style="margin-left: 4px">{{c.duoi}}</span>
+                    </span>
+                  </sc-if>
+                </span>
+                <span aria-hidden="true" style="align-self: center; font-size: 16px; color: var(--accent-strong)">→</span>
+              </button>
+            </sc-if>
+            <sc-if value="{{c.chuaCo}}" hint-placeholder-val="{{ false }}">
+              <div class="tv-dong cho">
+                <svg class="tv-ic" viewBox="0 0 40 40" aria-hidden="true" style="color: var(--muted)"><path d="{{c.hinh}}"></path></svg>
+                <span style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px">
+                  <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted)"><span>{{c.tren}}</span><span>{{c.nhan}}</span></span>
+                  <span style="font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--text)">{{c.ten}}</span>
+                  <span class="tv-tay" style="font-size: 19px; line-height: 1.3; color: var(--muted)">{{c.hoi}}</span>
+                </span>
+              </div>
+            </sc-if>
+          </sc-for>
+
+          <sc-if value="{{khongKq}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 14px; border: 1.5px dashed var(--muted)">
+              <span style="font-size: 15px; line-height: 1.6; color: var(--bright)">Chưa có bài nào khớp.</span>
+              <span class="tv-tay" style="font-size: 19px; line-height: 1.3; color: var(--ink)">Minh ghi câu này lại để viết sau nhé.</span>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{laChuDe}}" hint-placeholder-val="{{ false }}">
+        <div class="tv-cuon">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 12.5px; color: var(--muted)">Tiền &amp; công việc · chủ đề 1/5</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <h1 style="margin: 0; font-size: 36px; font-weight: 600; line-height: 1.2; color: var(--bright)">Thuế</h1>
+              <button type="button" class="tv-chip {{luuCls}}" aria-pressed="{{luuOn}}" onClick="{{doiLuu}}" style="min-height: 44px">{{luuChu}}</button>
+            </div>
+            <span class="tv-tay" style="font-size: 23px; line-height: 1.25; color: var(--ink); transform: rotate(-1deg); transform-origin: left center">Làm thêm 10 triệu, sao về có 9?</span>
+          </div>
+
+          <span style="font-size: 13px; color: var(--text)">đã hiểu <span style="color: var(--bright); font-weight: 600">{{soXong}}</span>/3 bậc</span>
+
+          <sc-for list="{{bac}}" as="b" hint-placeholder-count="3">
+            <div style="display: flex; gap: 12px; align-items: stretch">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                <span class="tv-so {{b.soCls}}">{{b.so}}</span>
+                <span style="flex: 1; width: 0; border-left: 1.5px dashed var(--muted)"></span>
+              </div>
+              <div style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; margin-bottom: 4px; border: 1.5px solid var(--text); background: var(--surface)">
+                <span style="font-size: 12px; color: var(--muted)">{{b.nhan}}</span>
+                <span style="font-size: 16.5px; font-weight: 600; line-height: 1.45; color: var(--bright)">{{b.ten}}</span>
+                <span style="font-size: 12.5px; color: var(--muted)">{{b.meta}}</span>
+                <sc-if value="{{b.nhac}}" hint-placeholder-val="{{ false }}">
+                  <span class="tv-tay" style="font-size: 17px; line-height: 1.3; color: var(--muted)">{{b.nhac}}</span>
+                </sc-if>
+                <button type="button" class="tv-nut {{b.nutCls}}" onClick="{{b.mo}}" style="align-self: flex-start; margin-top: 4px">{{b.nut}}</button>
+              </div>
+            </div>
+          </sc-for>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+            <span style="font-size: 12.5px; color: var(--muted)">Khái niệm sẽ gặp trong chủ đề này</span>
+            <span style="font-size: 13.5px; line-height: 1.9; color: var(--text)">quỹ chung · thuế thu nhập cá nhân · khấu trừ thuế · tạm tính · quyết toán thuế · hoàn thuế</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12.5px; color: var(--muted)">Học tiếp</span>
+            <div class="tv-dong cho">
+              <svg class="tv-ic" viewBox="0 0 40 40" aria-hidden="true" style="color: var(--muted)"><path d="M6 20 Q20 2 34 20 Z M20 20 V32 Q20 35 17 35"></path></svg>
+              <span style="min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px">
+                <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted)"><span>chủ đề 2/5</span><span>đang viết</span></span>
+                <span style="font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--text)">BHXH</span>
+                <span class="tv-tay" style="font-size: 19px; line-height: 1.3; color: var(--muted)">Lương 7 triệu, sao về tài khoản ít hơn?</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{laBai}}" hint-placeholder-val="{{ false }}">
+    <dc-import name="TinhHuongThue" bat-dau="{{bd}}" bo-qua="{{bq}}" dung="{{dg}}" phu-de="{{pd}}" khi-xong="{{khiXong}}" khi-dong="{{khiDong}}" nen-toi="{{toiBool}}" hint-size="390px,844px"></dc-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nenToi":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  gon(s) {
+    // bỏ dấu, viết thường, để gõ không dấu vẫn tìm ra
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+  renderVals() {
+    const st = this.state || {};
+    const toi = st.toi != null ? st.toi : !!this.props.nenToi;
+    const man = st.man || 'tv';
+    const q = st.q || '';
+    const nhomChon = st.nhom || 'all';
+    const xong = st.xong || {};
+    const soXong = [1, 2, 3].filter((i) => xong[i]).length;
+    const moBai = (i) => () => this.setState({ man: 'bai', bai: i });
+    const BAI = [
+      { so: 1, nhan: 'Bậc 1 · Nó là gì', ten: 'Thuế là gì, sao tui phải đóng?', meta: '6 màn · chừng 2 phút', khoa: 'thuế là gì sao phải đóng quỹ chung tiền thuế đi đâu bắt buộc xây trường bệnh viện', bd: 't0', bq: '', dg: 'k1' },
+      { so: 2, nhan: 'Bậc 2 · Nó đụng tới mình thế nào', ten: 'Làm thêm 10 triệu, sao về có 9?', meta: '9 màn · chừng 3 phút', khoa: 'làm thêm job ngoài freelance bị trừ 10% khấu trừ thuế tạm tính 9 triệu chuyển thiếu tiền đặt cọc', bd: 's0', bq: 't0,t1,tq,cq,g1,t2', dg: 'q0' },
+      { so: 3, nhan: 'Bậc 3 · Mình tự xử lý được', ten: 'Cuối năm: uỷ quyền hay tự quyết toán?', meta: '8 màn · chừng 3 phút', khoa: 'quyết toán thuế uỷ quyền ủy quyền tự làm hoàn thuế lấy lại tiền etax mobile chứng từ khấu trừ', bd: 'q0', bq: '', dg: '' },
+    ];
+    const CD = [
+      { id: 'thue', nhom: 'tien', ten: 'Thuế', hoi: 'Làm thêm 10 triệu, sao về có 9?', khoa: 'thuế thu nhập cá nhân tncn đóng thuế', hinh: 'M9 10 H31 M12 10 V27 Q12 33 18 33 H22 Q28 33 28 27 V10 M17 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0', co: true },
+      { id: 'bhxh', nhom: 'tien', ten: 'BHXH', hoi: 'Lương 7 triệu, sao về tài khoản ít hơn?', khoa: 'bảo hiểm xã hội lương bị trừ đóng bảo hiểm', hinh: 'M6 20 Q20 2 34 20 Z M20 20 V32 Q20 35 17 35', nhan: 'đang viết' },
+      { id: 'bhyt', nhom: 'tien', ten: 'BHYT', hoi: 'Đi khám, thẻ bảo hiểm trả cho mình bao nhiêu?', khoa: 'bảo hiểm y tế thẻ đi khám viện phí bệnh viện', hinh: 'M15 6 H25 V15 H34 V25 H25 V34 H15 V25 H6 V15 H15 Z', nhan: 'đang viết' },
+      { id: 'huu', nhom: 'tien', ten: 'Lương hưu', hoi: '30 năm sau bạn nhận được gì?', khoa: 'lương hưu nghỉ hưu về già rút bảo hiểm một lần', hinh: 'M11 6 H29 M11 34 H29 M13 6 Q13 16 20 20 Q27 24 27 34 M27 6 Q27 16 20 20 Q13 24 13 34', nhan: 'đang viết' },
+      { id: 'gross', nhom: 'tien', ten: 'Gross / Net', hoi: 'Deal lương 20 triệu, là 20 triệu nào?', khoa: 'gross net lương bị trừ thực nhận deal lương', hinh: 'M6 16 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M19 26 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0', nhan: 'đang viết' },
+      { id: 'coc', nhom: 'nha', ten: 'Tiền cọc', hoi: 'Trả phòng, chủ nhà trừ cọc tiền sơn: đòi được không?', khoa: 'tiền cọc đặt cọc thuê nhà trả phòng chủ nhà hợp đồng', hinh: 'M6 14 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M18 19 L33 34 M28 29 L32 25 M24 25 L27 22', nhan: 'sắp có' },
+    ];
+    const TEN_NHOM = { tien: 'Tiền & công việc', nha: 'Nhà cửa' };
+    const dongCd = (c, i) => ({
+      moDuoc: !!c.co, chuaCo: !c.co, hinh: c.hinh, ten: c.ten, hoi: c.hoi, nhan: c.nhan || '',
+      tren: TEN_NHOM[c.nhom], coBac: !!c.co,
+      o1: xong[1] ? 'xong' : '', o2: xong[2] ? 'xong' : '', o3: xong[3] ? 'xong' : '',
+      duoi: '3 bậc · đã hiểu ' + soXong + '/3',
+      mo: () => this.setState({ man: 'cd' }),
+    });
+    const dongBai = (b) => ({
+      moDuoc: true, chuaCo: false, hinh: CD[0].hinh, ten: b.ten, hoi: '', nhan: '',
+      tren: 'Thuế · ' + b.nhan.toLowerCase(), coBac: false, mo: moBai(b.so),
+    });
+    // tìm: mọi chữ gõ vào (trừ mấy chữ đệm) đều phải có trong tên, câu hỏi hoặc từ khoá
+    const BO = { sao: 1, la: 1, gi: 1, thi: 1, co: 1, khong: 1, cua: 1, tui: 1, toi: 1, the: 1, nao: 1, vay: 1, ma: 1 };
+    const tu = this.gon(q).split(/\s+/).filter((w) => w && !BO[w]);
+    const khop = (chu) => { const h = this.gon(chu); return tu.every((w) => h.indexOf(w) >= 0); };
+    let dong = [];
+    const coQ = q.trim() !== '';
+    if (coQ && tu.length) {
+      CD.forEach((c) => {
+        if (khop(c.ten + ' ' + c.hoi + ' ' + c.khoa)) dong.push(dongCd(c));
+        if (c.id === 'thue') BAI.forEach((b) => { if (khop(b.ten + ' ' + b.khoa)) dong.push(dongBai(b)); });
+      });
+    } else if (!coQ) {
+      dong = CD.filter((c) => nhomChon === 'all' || c.nhom === nhomChon).map(dongCd);
+    }
+    const B = BAI[(st.bai || 1) - 1];
+    const veCd = () => this.setState({ man: 'cd' });
+    return {
+      toi: toi ? 'toi' : '', toiBool: toi,
+      doiNen: () => this.setState({ toi: !toi }),
+      laTrang: man !== 'bai', laThuVien: man === 'tv', laChuDe: man === 'cd', laBai: man === 'bai',
+      veThuVien: () => this.setState({ man: 'tv' }),
+      q: q, coQ: coQ, khongQ: !coQ,
+      goTim: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      xoaTim: () => this.setState({ q: '' }),
+      goiY: ['sao lương bị trừ', 'hoàn thuế', 'quyết toán'].map((g) => ({ chu: g, chon: () => this.setState({ q: g }) })),
+      nhom: [['all', 'Tất cả'], ['tien', 'Tiền & công việc'], ['nha', 'Nhà cửa']].map((n) => ({ chu: n[1], cls: nhomChon === n[0] ? 'tv-on' : '', on: nhomChon === n[0] ? 'true' : 'false', chon: () => this.setState({ nhom: n[0] }) })),
+      demKq: dong.length ? dong.length + ' kết quả cho “' + q.trim() + '”' : '',
+      dong: dong, khongKq: coQ && !dong.length,
+      soXong: soXong,
+      luuCls: st.luu ? 'tv-on' : '', luuOn: st.luu ? 'true' : 'false', luuChu: st.luu ? '♥ đã lưu' : '♡ lưu',
+      doiLuu: () => this.setState({ luu: !st.luu }),
+      bac: BAI.map((b) => ({
+        so: xong[b.so] ? '✓' : b.so, soCls: xong[b.so] ? 'xong' : '',
+        nhan: b.nhan, ten: b.ten, meta: b.meta,
+        nhac: !xong[b.so] && b.so > 1 && !xong[b.so - 1] ? 'nên xong bậc ' + (b.so - 1) + ' trước, nhưng vào luôn cũng được' : '',
+        nut: xong[b.so] ? 'đọc lại' : 'bắt đầu →', nutCls: xong[b.so] ? 'phu' : '',
+        mo: moBai(b.so),
+      })),
+      bd: B.bd, bq: B.bq, dg: B.dg, pd: 'Thuế · ' + B.nhan.toLowerCase(),
+      khiXong: () => { const x = Object.assign({}, xong); x[B.so] = true; this.setState({ man: 'cd', xong: x }); },
+      khiDong: veCd,
+    };
+  }
+}
+</script>
+</body>
+</html>

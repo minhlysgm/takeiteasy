@@ -4,14 +4,33 @@ import { useTheme } from "@/lib/useTheme";
 
 const HIT = "flex h-11 w-11 flex-none items-center justify-center text-text transition-colors duration-150 motion-reduce:transition-none hover:text-bright";
 
-/** Thanh trên của thẻ chạm (48px): ✕ về trang chủ · tiêu đề · nút đổi nền. */
-export function TopBar({ title, closeHref }: { title: string; closeHref?: string }) {
+export interface TopBarNav {
+  href: string;
+  label: string;
+  icon: "close" | "back";
+}
+
+/** Thanh trên (48px): nút điều hướng (✕ đóng hoặc ‹ quay lại) · tiêu đề · nút đổi nền. */
+export function TopBar({ title, nav }: { title: string; nav?: TopBarNav }) {
   const { toggle } = useTheme();
   return (
-    <header className="flex h-12 flex-none items-center justify-between border-b border-line bg-surface">
-      {closeHref ? (
-        <Link href={closeHref} aria-label="về trang chủ" className={HIT}>
-          ✕
+    <header className="sticky top-0 z-10 flex h-12 flex-none items-center justify-between border-b border-line bg-surface">
+      {nav ? (
+        <Link href={nav.href} aria-label={nav.label} className={HIT}>
+          {nav.icon === "close" ? (
+            "✕"
+          ) : (
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path
+                d="M10 3 L5 8 L10 13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
         </Link>
       ) : (
         <span className="w-11 flex-none" aria-hidden="true" />

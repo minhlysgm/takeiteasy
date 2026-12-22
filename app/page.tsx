@@ -1,6 +1,6 @@
-import { TopicHome } from "@/components/home/TopicHome";
-import { topics } from "@/lib/topics";
+import { Library } from "@/components/home/Library";
+import { groups, suggestions } from "@/content/topics";
 
 export default function HomePage() {
-  return <TopicHome topics={topics} />;
+  return <Library groups={groups} suggestions={suggestions} />;
 }

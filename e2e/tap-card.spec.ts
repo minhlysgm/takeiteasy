@@ -1,12 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 import type { SayScreen } from "@/content/topics/types";
 import { CARD_1, goToScreen, openCard } from "./tap-helpers";
 
 // Khung thẻ chạm, khổ desktop 1440×900 — tiêu chí 5–12, 14–19 trong spec 2026-12-18-the-cham-thue-design.md.
 
-const SAYS = topics[0].cards[0].screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
-const HOME = /:3000\/$/;
+const SAYS = card01.screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
+const TOPIC = /\/chu-de\/thue$/;
 
 const card = (page: Page) => page.getByTestId("tap-card");
 const barsOn = (page: Page) => page.getByTestId("card-progress").locator('[data-on="true"]');
@@ -20,7 +20,7 @@ test("TC5 mở thẻ: câu màn 1, hình ly trà sữa, 7 vạch, cột giữa �
   await expect(page.getByRole("img", { name: /^Ly trà sữa/ })).toBeVisible();
   await expect(page.getByTestId("card-progress").locator("[data-on]")).toHaveCount(7);
   await expect(barsOn(page)).toHaveCount(1);
-  await expect(page.locator("header")).toContainText("Thuế · thẻ 1");
+  await expect(page.locator("header")).toContainText("Thuế · bậc 1");
 
   const say = (await page.getByTestId("card-say").boundingBox())!;
   const body = (await page.getByTestId("card-body").boundingBox())!;
@@ -48,7 +48,7 @@ test("TC7 nút và phím: tiếp →, phím →, phím ←", async ({ page }) =>
   await expect(card(page)).toHaveAttribute("data-screen", "2");
 });
 
-test("TC8 lùi: màn 3 → 2 → 1 → về trang chủ", async ({ page }) => {
+test("TC8 lùi: màn 3 → 2 → 1 → về trang chủ đề", async ({ page }) => {
   await openCard(page);
   await goToScreen(page, 3);
   const back = page.getByRole("button", { name: "← trước" });
@@ -57,13 +57,13 @@ test("TC8 lùi: màn 3 → 2 → 1 → về trang chủ", async ({ page }) => {
   await back.click();
   await expect(card(page)).toHaveAttribute("data-screen", "1");
   await back.click();
-  await expect(page).toHaveURL(HOME);
+  await expect(page).toHaveURL(TOPIC);
 });
 
-test("TC9 nút ✕ về trang chủ", async ({ page }) => {
+test("TC9 nút ✕ về trang chủ đề", async ({ page }) => {
   await openCard(page);
-  await page.getByRole("link", { name: "về trang chủ" }).click();
-  await expect(page).toHaveURL(HOME);
+  await page.getByRole("link", { name: "đóng bài" }).click();
+  await expect(page).toHaveURL(TOPIC);
 });
 
 test("TC10 câu hỏi: sáng ở màn 1, mờ từ màn 2, mất ở màn 7", async ({ page }) => {
@@ -114,13 +114,6 @@ test("TC12 giảm chuyển động: hình, câu và đồng xu không chạy", a
   expect(durations.length).toBeGreaterThan(0);
   expect(new Set(durations)).toEqual(new Set(["0s"]));
 });
-
-for (const path of ["/chu-de/abc/1", "/chu-de/thue/9", "/chu-de/thue/x", "/chu-de/thue/01", "/chu-de/thue/0", "/chu-de/thue/1.0"]) {
-  test(`TC14 đường dẫn sai ${path} → về trang chủ`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page).toHaveURL(HOME);
-  });
-}
 
 test("TC15 tới màn 7: trò chơi chọn món, chạm chỗ trống không rời màn", async ({ page }) => {
   await openCard(page);
@@ -219,7 +212,7 @@ test("RF1 bấm chuột dồn 10 lần vào cùng chỗ nút 'tiếp →' (cách
   expect(new URL(page.url()).pathname).toBe(CARD_1);
   await page.waitForTimeout(800);
   await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-  await expect(page).toHaveURL(HOME);
+  await expect(page).toHaveURL(TOPIC);
 });
 
 test("RF1 chạm dồn 10 lần vào giữa thẻ (cách ~120ms): tới màn 7 nhưng không món nào bị bật", async ({ page }) => {

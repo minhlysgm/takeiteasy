@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Card, Topic } from "@/content/topics/types";
+import type { LevelNo } from "@/lib/topics";
 import { markCardDone } from "@/lib/cardsDone";
 import { Figure } from "./Figure";
 import { PickGame } from "./PickGame";
@@ -23,8 +24,9 @@ const ignoreRepeat = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
  * Khung thẻ chạm: mỗi lần chạm phần giữa (hoặc "tiếp →", phím →) là sang màn kế.
  * Màn đang xem không nằm trong URL, không lưu; chỉ ghi "đã xem" khi tới màn cuối.
  */
-export function TapCard({ topic, card, number }: { topic: Topic; card: Card; number: number }) {
+export function TapCard({ topic, card, level }: { topic: Topic; card: Card; level: LevelNo }) {
   const router = useRouter();
+  const topicHref = `/chu-de/${topic.id}`;
   const [at, setAt] = useState(1); // số màn, đếm từ 1
   const [ready, setReady] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -80,9 +82,9 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
 
   const forward = () => setAt((s) => Math.min(s + 1, last));
   const done = () => {
-    if (!settling) router.push("/");
+    if (!settling) router.push(topicHref);
   };
-  const back = () => (at === 1 ? router.push("/") : setAt(at - 1));
+  const back = () => (at === 1 ? router.push(topicHref) : setAt(at - 1));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -94,13 +96,13 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
       }
       if (e.key === "ArrowRight" && screen.kind === "say") setAt((s) => Math.min(s + 1, last));
       else if (e.key === "ArrowLeft") {
-        if (at === 1) router.push("/");
+        if (at === 1) router.push(topicHref);
         else setAt(at - 1);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [at, last, screen.kind, router, sourceOpen]);
+  }, [at, last, screen.kind, router, sourceOpen, topicHref]);
 
   return (
     <div
@@ -112,7 +114,7 @@ export function TapCard({ topic, card, number }: { topic: Topic; card: Card; num
     >
       {/* Tấm nguồn đang mở: phần còn lại của thẻ bị khoá (inert), Tab/Enter không lọt xuống dưới nền mờ ở mọi bề rộng */}
       <div inert={sourceOpen} className="contents">
-        <TopBar title={`${topic.title} · thẻ ${number}`} closeHref="/" />
+        <TopBar title={`${topic.title} · bậc ${level}`} nav={{ href: topicHref, label: "đóng bài", icon: "close" }} />
         {/* Vùng đọc cho trình đọc màn hình: đứng yên từ đầu, chỉ đổi chữ → mỗi màn mới được đọc kèm số màn */}
         <p data-testid="card-live" aria-live="polite" className="sr-only">
           màn {at}/{last}: {screen.kind === "say" ? screen.say : screen.title}

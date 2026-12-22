@@ -1,10 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
-import { formatDate, topics } from "@/lib/topics";
+import { formatDate } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 import { goToScreen, openCard } from "./tap-helpers";
 
 // Tấm "nguồn" của thẻ chạm — tiêu chí 20, 21 trong spec 2026-12-18-the-cham-thue-design.md.
 
-const card1 = topics[0].cards[0];
+const card1 = card01;
 
 const dialog = (page: Page) => page.getByRole("dialog", { name: card1.sourceTitle });
 const sourceBtn = (page: Page) => page.getByRole("button", { name: "nguồn" });

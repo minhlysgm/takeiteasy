@@ -2,14 +2,15 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TapCard } from "@/components/card/TapCard";
 import { getCardsDone } from "@/lib/cardsDone";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
+import { getTopic } from "@/lib/topics";
 import type { SayScreen } from "@/content/topics/types";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
-const topic = topics[0];
-const card = topic.cards[0];
+const topic = getTopic("thue")!;
+const card = card01;
 const says = card.screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
 
 const root = () => screen.getByTestId("tap-card");
@@ -21,7 +22,7 @@ const back = () => fireEvent.click(screen.getByRole("button", { name: "← trư�
 const freshWithFakeTimers = () => {
   cleanup();
   vi.useFakeTimers();
-  render(<TapCard topic={topic} card={card} number={1} />);
+  render(<TapCard topic={topic} card={card} level={1} />);
 };
 const settle = () => act(() => vi.advanceTimersByTime(700));
 const key = (k: string, extra: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...extra });
@@ -30,7 +31,7 @@ describe("TapCard (thẻ 1)", () => {
   beforeEach(() => {
     localStorage.clear();
     push.mockReset();
-    render(<TapCard topic={topic} card={card} number={1} />);
+    render(<TapCard topic={topic} card={card} level={1} />);
   });
   afterEach(() => {
     cleanup();
@@ -113,9 +114,9 @@ describe("TapCard (thẻ 1)", () => {
     expect(document.activeElement).toBe(btn);
   });
 
-  it("'← trước' ở màn 1 → về trang chủ", () => {
+  it("'← trước' ở màn 1 → về trang chủ đề", () => {
     back();
-    expect(push).toHaveBeenCalledWith("/");
+    expect(push).toHaveBeenCalledWith("/chu-de/thue");
   });
 
   it("tới màn cuối mới ghi đã xem; màn 7 là trò chơi, nút phải ghi 'xong'", () => {
@@ -150,7 +151,7 @@ describe("TapCard (thẻ 1)", () => {
     fireEvent.click(screen.getByRole("button", { name: /Ly cà phê/ }));
     expect(screen.getByRole("button", { name: /Ly cà phê/ }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(xong);
-    expect(push).toHaveBeenCalledWith("/");
+    expect(push).toHaveBeenCalledWith("/chu-de/thue");
   });
 
   it("lùi khỏi màn 7 rồi tới lại → lại lờ cú bấm 700ms đầu", () => {

@@ -63,9 +63,30 @@ export interface Card {
   checkedOn: string; // ISO "2026-12-18"
 }
 
+export interface Lesson {
+  id: string;
+  title: string;
+  minutes: number;
+  keywords: string;
+  card?: Card; // không có card = đang viết
+}
+
+export interface Level {
+  lessons: Lesson[];
+}
+
 export interface Topic {
   id: string;
   title: string;
-  cards: Card[];
-  nextNote: string;
+  hook: string;
+  keywords: string;
+  terms: string[];
+  icon: string; // một chuỗi `d` của <path>, khung 0 0 40 40
+  levels: [Level, Level, Level];
+}
+
+export interface Group {
+  id: string;
+  title: string;
+  topics: Topic[]; // thứ tự = lộ trình gợi ý
 }
