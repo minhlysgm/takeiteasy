@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 import { openCard } from "./tap-helpers";
 
 // Tấm "nguồn" trên điện thoại (project mobile, 390×844): nằm sát đáy, không cao quá 85% màn.
 test.use({ reducedMotion: "reduce" });
 
-const card1 = topics[0].cards[0];
+const card1 = card01;
 
 test("khổ 390×844: tấm sát đáy, rộng kín màn, không cao quá 85% màn", async ({ page }) => {
   await openCard(page);

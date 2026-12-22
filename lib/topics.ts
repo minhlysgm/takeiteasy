@@ -1,22 +1,79 @@
-import { topics } from "@/content/topics";
-import type { Card, Topic } from "@/content/topics/types";
+import { groups } from "@/content/topics";
+import type { Card, Group, Lesson, Topic } from "@/content/topics/types";
 
-export { topics };
+export { groups };
+
+export const LEVEL_NAMES = ["Nó là gì", "Nó đụng tới mình thế nào", "Mình tự xử lý được"] as const;
+export type LevelNo = 1 | 2 | 3;
+/** number đếm từ 1, xuyên ba bậc. */
+export interface LessonRef {
+  lesson: Lesson;
+  level: LevelNo;
+  number: number;
+}
+
+/** Phẳng, theo thứ tự lộ trình. */
+export const topics: Topic[] = groups.flatMap((g) => g.topics);
 
 export function getTopic(id: string): Topic | undefined {
   return topics.find((t) => t.id === id);
 }
 
-/** index là chuỗi lấy từ URL; chỉ nhận dạng /^[1-9]\d*$/ và phải có thẻ đó. */
-export function getCard(
-  topicId: string,
-  index: string,
-): { topic: Topic; card: Card; number: number } | undefined {
+export function groupOf(topicId: string): Group | undefined {
+  return groups.find((g) => g.topics.some((t) => t.id === topicId));
+}
+
+export function lessonsOf(topic: Topic): LessonRef[] {
+  let number = 0;
+  return topic.levels.flatMap((level, i) =>
+    level.lessons.map((lesson) => ({ lesson, level: (i + 1) as LevelNo, number: ++number })),
+  );
+}
+
+/** Có ít nhất một bài có card. */
+export function isOpen(topic: Topic): boolean {
+  return lessonsOf(topic).some((r) => r.lesson.card);
+}
+
+/** index là chuỗi lấy từ URL; chỉ nhận dạng /^[1-9]\d*$/; trả cả bài đang viết. */
+export function getLesson(topicId: string, index: string): ({ topic: Topic } & LessonRef) | undefined {
   if (!/^[1-9]\d*$/.test(index)) return undefined;
   const topic = getTopic(topicId);
-  const number = Number(index);
-  const card = topic?.cards[number - 1];
-  return topic && card ? { topic, card, number } : undefined;
+  if (!topic) return undefined;
+  const ref = lessonsOf(topic)[Number(index) - 1];
+  return ref ? { topic, ...ref } : undefined;
+}
+
+export function allCards(): { topic: Topic; card: Card; number: number }[] {
+  return topics.flatMap((topic) =>
+    lessonsOf(topic).flatMap((r) => (r.lesson.card ? [{ topic, card: r.lesson.card, number: r.number }] : [])),
+  );
+}
+
+/** Bậc xong khi mọi bài đã đăng của bậc đều xong; bậc chưa có bài đăng thì chưa xong. */
+export function levelsDone(topic: Topic, done: string[]): [boolean, boolean, boolean] {
+  const f = (i: number) => {
+    const open = topic.levels[i].lessons.filter((l) => l.card);
+    return open.length > 0 && open.every((l) => done.includes(l.id));
+  };
+  return [f(0), f(1), f(2)];
+}
+
+/** Dòng nhắc ở bậc có bài mở được, chưa xong, khi bậc trước chưa xong. */
+export function levelHints(topic: Topic, done: string[]): [null, string | null, string | null] {
+  const d = levelsDone(topic, done);
+  const hint = (i: 1 | 2) =>
+    topic.levels[i].lessons.some((l) => l.card) && !d[i] && !d[i - 1]
+      ? `nên xong bậc ${i} trước, nhưng vào luôn cũng được`
+      : null;
+  return [null, hint(1), hint(2)];
+}
+
+/** Chủ đề kế trong cùng nhóm. */
+export function nextTopic(topicId: string): Topic | undefined {
+  const list = groupOf(topicId)?.topics ?? [];
+  const i = list.findIndex((t) => t.id === topicId);
+  return i >= 0 ? list[i + 1] : undefined;
 }
 
 /** 12000 → "12.000đ" (tự chèn dấu chấm, không phụ thuộc locale). */

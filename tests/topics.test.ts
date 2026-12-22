@@ -2,18 +2,26 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { COIN_SPOTS } from "@/components/card/PickGame";
-import type { Card, FigurePart, PickScreen, SayScreen } from "@/content/topics/types";
+import { card01 } from "@/content/topics/thue/card-01";
+import type { Card, FigurePart, Lesson, PickScreen, SayScreen, Topic } from "@/content/topics/types";
 import {
+  allCards,
   countSyllables,
   formatDate,
   formatVnd,
-  getCard,
+  getLesson,
   getTopic,
+  groups,
+  isOpen,
+  levelHints,
+  levelsDone,
+  lessonsOf,
+  nextTopic,
   taxIncluded,
   topics,
 } from "@/lib/topics";
 
-const card = topics[0].cards[0];
+const card = card01;
 const says = card.screens.filter((s): s is SayScreen => s.kind === "say");
 const labels = (s: SayScreen) => s.figure.parts.flatMap((p) => (p.kind === "text" ? [p.text] : []));
 /** Đếm phần ở tầng ngoài: [path, fill, text, group]. */
@@ -31,7 +39,6 @@ describe("dữ liệu thẻ 1 — chủ đề Thuế", () => {
     const topic = getTopic("thue");
     expect(topic?.id).toBe("thue");
     expect(topic?.title).toBe("Thuế");
-    expect(topic?.nextNote).toBe("Thẻ tiếp theo của chủ đề Thuế đang viết.");
     expect(card.id).toBe("thue-01");
     expect(card.question).toBe("Tháng này bạn có đóng thuế không?");
     expect(card.minutes).toBe(1);
@@ -200,10 +207,8 @@ function cardProblems(c: Card): string[] {
 }
 
 describe("luật nội dung chạy trên mọi chủ đề → mọi thẻ → mọi màn", () => {
-  for (const t of topics) {
-    for (const c of t.cards) {
-      it(`${t.id} / ${c.id} đạt`, () => expect(cardProblems(c)).toEqual([]));
-    }
+  for (const { topic: t, card: c } of allCards()) {
+    it(`${t.id} / ${c.id} đạt`, () => expect(cardProblems(c)).toEqual([]));
   }
 
   it("hàm kiểm bắt được thẻ sai (bản sao, không đụng dữ liệu thật)", () => {
@@ -241,11 +246,9 @@ describe("nguồn và kiểm tra chung mọi thẻ", () => {
   });
 
   it("mọi thẻ của mọi chủ đề có ≥ 1 nguồn và checkedOn dạng YYYY-MM-DD", () => {
-    for (const t of topics) {
-      for (const c of t.cards) {
-        expect(c.sources.length).toBeGreaterThanOrEqual(1);
-        expect(c.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      }
+    for (const { card: c } of allCards()) {
+      expect(c.sources.length).toBeGreaterThanOrEqual(1);
+      expect(c.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 
@@ -276,13 +279,78 @@ describe("hàm tiện ích", () => {
     expect(countSyllables('Quán giữ 50.000đ. 5.000đ còn lại, "đóng thuế"!')).toBe(8);
     expect(countSyllables("")).toBe(0);
   });
+});
 
-  it("getCard chỉ nhận số thẻ hợp lệ", () => {
-    expect(getCard("thue", "1")?.number).toBe(1);
-    expect(getCard("thue", "1")?.card.id).toBe("thue-01");
-    for (const bad of ["01", "0", "9", "x", "1.0", "-1", "1abc", ""]) {
-      expect(getCard("thue", bad)).toBeUndefined();
-    }
-    expect(getCard("abc", "1")).toBeUndefined();
+describe("nhóm, chủ đề, bậc, bài", () => {
+  it("một nhóm, năm chủ đề theo đúng lộ trình", () => {
+    expect(groups.map((g) => [g.id, g.title])).toEqual([["tien", "Tiền & công việc"]]);
+    expect(topics.map((t) => [t.id, t.title, t.hook])).toEqual([
+      ["thue", "Thuế", "Làm thêm 10 triệu, sao về có 9?"],
+      ["bhxh", "BHXH", "Lương 7 triệu, sao về tài khoản ít hơn?"],
+      ["bhyt", "BHYT", "Đi khám, thẻ bảo hiểm trả cho mình bao nhiêu?"],
+      ["luong-huu", "Lương hưu", "30 năm sau bạn nhận được gì?"],
+      ["gross-net", "Gross / Net", "Deal lương 20 triệu, là 20 triệu nào?"],
+    ]);
+  });
+  it("mỗi chủ đề đúng ba bậc; id chủ đề, id bài không trùng; chủ đề đang viết ≤ 5", () => {
+    for (const t of topics) expect(t.levels).toHaveLength(3);
+    const ids = topics.flatMap((t) => lessonsOf(t).map((r) => r.lesson.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
+    expect(topics.filter((t) => !isOpen(t)).length).toBeLessThanOrEqual(5);
+  });
+  it("Thuế: bốn bài, bậc và số bài đúng; chỉ bài 1 mở được", () => {
+    const thue = getTopic("thue")!;
+    expect(lessonsOf(thue).map((r) => [r.number, r.level, r.lesson.id, r.lesson.title, !!r.lesson.card])).toEqual([
+      [1, 1, "thue-01", "Tháng này bạn có đóng thuế không?", true],
+      [2, 1, "thue-02", "Thuế là gì, sao tui phải đóng?", false],
+      [3, 2, "thue-03", "Làm thêm 10 triệu, sao về có 9?", false],
+      [4, 3, "thue-04", "Cuối năm: uỷ quyền hay tự quyết toán?", false],
+    ]);
+    expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế"]);
+    expect(isOpen(thue)).toBe(true);
+    expect(topics.filter(isOpen).map((t) => t.id)).toEqual(["thue"]);
+  });
+  it("getLesson: nhận số bài hợp lệ, kể cả bài đang viết", () => {
+    expect(getLesson("thue", "1")?.lesson.card?.id).toBe("thue-01");
+    expect(getLesson("thue", "2")).toMatchObject({ number: 2, level: 1 });
+    for (const bad of ["0", "5", "01", "1.0", "x", ""]) expect(getLesson("thue", bad)).toBeUndefined();
+    expect(getLesson("abc", "1")).toBeUndefined();
+    expect(getLesson("bhxh", "1")).toBeUndefined();
+  });
+  it("allCards chỉ gồm bài đã đăng", () => {
+    expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([["thue", "thue-01", 1]]);
+  });
+  it("nextTopic đi theo lộ trình, hết thì undefined", () => {
+    expect(nextTopic("thue")?.id).toBe("bhxh");
+    expect(nextTopic("gross-net")).toBeUndefined();
+  });
+});
+
+describe("bậc xong và dòng nhắc", () => {
+  const L = (id: string, open = true): Lesson => ({ id, title: id, minutes: 1, keywords: "", ...(open ? { card: card01 } : {}) });
+  const fake = (levels: Lesson[][]): Topic => ({ ...getTopic("thue")!, levels: levels.map((lessons) => ({ lessons })) as Topic["levels"] });
+
+  it("bậc xong khi mọi bài đã đăng của bậc đều xong; bài đang viết không tính; bậc chưa có bài đăng thì chưa xong", () => {
+    const t = fake([[L("a"), L("b", false)], [L("c"), L("d")], [L("e", false)]]);
+    expect(levelsDone(t, [])).toEqual([false, false, false]);
+    expect(levelsDone(t, ["a"])).toEqual([true, false, false]);
+    expect(levelsDone(t, ["a", "c"])).toEqual([true, false, false]);
+    expect(levelsDone(t, ["a", "c", "d"])).toEqual([true, true, false]);
+  });
+  it("id lạ và id bài đang viết trong danh sách đã xem bị bỏ qua", () => {
+    const t = fake([[L("a")], [L("c", false)], [L("e", false)]]);
+    expect(levelsDone(t, ["khong-co", "c", "e"])).toEqual([false, false, false]);
+  });
+  it("dữ liệu thật: xem thẻ 1 thì bậc 1 của Thuế xong", () => {
+    expect(levelsDone(getTopic("thue")!, ["thue-01"])).toEqual([true, false, false]);
+  });
+  it("dòng nhắc: chỉ ở bậc có bài mở được, chưa xong, và bậc trước chưa xong", () => {
+    const t = fake([[L("a")], [L("c")], [L("e", false)]]);
+    expect(levelHints(t, [])).toEqual([null, "nên xong bậc 1 trước, nhưng vào luôn cũng được", null]);
+    expect(levelHints(t, ["a"])).toEqual([null, null, null]);
+    const u = fake([[L("a")], [L("c")], [L("e")]]);
+    expect(levelHints(u, ["a"])).toEqual([null, null, "nên xong bậc 2 trước, nhưng vào luôn cũng được"]);
+    expect(levelHints(getTopic("thue")!, [])).toEqual([null, null, null]);
   });
 });

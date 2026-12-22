@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
 import type { Topic } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
+import { lessonsOf } from "@/lib/topics";
 
 /** Trang chủ: các chủ đề và thẻ chạm của từng chủ đề. */
 export function TopicHome({ topics }: { topics: Topic[] }) {
@@ -27,12 +28,14 @@ export function TopicHome({ topics }: { topics: Topic[] }) {
         {topics.map((topic) => (
           <section key={topic.id}>
             <h2 className="mb-2.5 text-[13px] font-normal text-muted">{topic.title}</h2>
-            {topic.cards.map((card, i) => {
+            {lessonsOf(topic)
+              .flatMap(({ lesson, number }) => (lesson.card ? [{ card: lesson.card, number }] : []))
+              .map(({ card, number }) => {
               const seen = done.includes(card.id);
               return (
                 <Link
                   key={card.id}
-                  href={`/chu-de/${topic.id}/${i + 1}`}
+                  href={`/chu-de/${topic.id}/${number}`}
                   data-testid="card-link"
                   className="mb-3 flex flex-col gap-2.5 border border-accent bg-surface px-4 py-5 transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
                 >
@@ -54,7 +57,6 @@ export function TopicHome({ topics }: { topics: Topic[] }) {
                 </Link>
               );
             })}
-            <p className="text-[13px] text-muted">{topic.nextNote}</p>
           </section>
         ))}
       </div>

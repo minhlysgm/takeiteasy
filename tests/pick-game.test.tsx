@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { PickGame } from "@/components/card/PickGame";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 import type { PickScreen } from "@/content/topics/types";
 
-const manh = topics[0].cards[0].screens[6] as PickScreen;
+const manh = card01.screens[6] as PickScreen;
 
 const btn = (name: string) => screen.getByRole("button", { name: new RegExp(name) });
 const total = () => screen.getByTestId("pick-total").textContent;

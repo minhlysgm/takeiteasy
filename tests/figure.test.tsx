@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Figure } from "@/components/card/Figure";
 import type { Figure as FigureData, FigurePart } from "@/content/topics/types";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 
 const mau: FigureData = {
   alt: "hình mẫu",
@@ -85,7 +85,7 @@ describe("Figure", () => {
   });
 
   describe("6 hình thẻ 1", () => {
-    const hinh = topics[0].cards[0].screens.flatMap((s) => (s.kind === "say" ? [s.figure] : []));
+    const hinh = card01.screens.flatMap((s) => (s.kind === "say" ? [s.figure] : []));
     const demNhan = (parts: FigurePart[]): number =>
       parts.reduce((n, p) => n + (p.kind === "text" ? 1 : p.kind === "group" ? demNhan(p.parts) : 0), 0);
 

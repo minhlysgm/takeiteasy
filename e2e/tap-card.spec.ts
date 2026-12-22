@@ -1,11 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
 import type { SayScreen } from "@/content/topics/types";
 import { CARD_1, goToScreen, openCard } from "./tap-helpers";
 
 // Khung thẻ chạm, khổ desktop 1440×900 — tiêu chí 5–12, 14–19 trong spec 2026-12-18-the-cham-thue-design.md.
 
-const SAYS = topics[0].cards[0].screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
+const SAYS = card01.screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
 const HOME = /:3000\/$/;
 
 const card = (page: Page) => page.getByTestId("tap-card");

@@ -2,14 +2,15 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TapCard } from "@/components/card/TapCard";
 import { getCardsDone } from "@/lib/cardsDone";
-import { topics } from "@/lib/topics";
+import { card01 } from "@/content/topics/thue/card-01";
+import { getTopic } from "@/lib/topics";
 import type { SayScreen } from "@/content/topics/types";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
-const topic = topics[0];
-const card = topic.cards[0];
+const topic = getTopic("thue")!;
+const card = card01;
 const says = card.screens.filter((s): s is SayScreen => s.kind === "say").map((s) => s.say);
 
 const root = () => screen.getByTestId("tap-card");

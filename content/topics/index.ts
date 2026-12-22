@@ -1,11 +1,101 @@
 import { card01 } from "./thue/card-01";
-import type { Topic } from "./types";
+import type { Group, Level, Topic } from "./types";
 
-export const topics: Topic[] = [
-  {
-    id: "thue",
-    title: "Thuế",
-    cards: [card01],
-    nextNote: "Thẻ tiếp theo của chủ đề Thuế đang viết.",
-  },
+const writing = (): [Level, Level, Level] => [{ lessons: [] }, { lessons: [] }, { lessons: [] }];
+
+const thue: Topic = {
+  id: "thue",
+  title: "Thuế",
+  hook: "Làm thêm 10 triệu, sao về có 9?",
+  keywords: "thuế thu nhập cá nhân tncn đóng thuế",
+  terms: ["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế"],
+  icon: "M9 10 H31 M12 10 V27 Q12 33 18 33 H22 Q28 33 28 27 V10 M17 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0",
+  levels: [
+    {
+      lessons: [
+        {
+          id: "thue-01",
+          title: card01.question,
+          minutes: 1,
+          keywords:
+            "thuế giá trị gia tăng vat trà sữa mua đồ có thuế không quỹ chung trường công lập học phí",
+          card: card01,
+        },
+        {
+          id: "thue-02",
+          title: "Thuế là gì, sao tui phải đóng?",
+          minutes: 2,
+          keywords: "thuế là gì sao phải đóng quỹ chung tiền thuế đi đâu bắt buộc xây trường bệnh viện",
+        },
+      ],
+    },
+    {
+      lessons: [
+        {
+          id: "thue-03",
+          title: "Làm thêm 10 triệu, sao về có 9?",
+          minutes: 3,
+          keywords:
+            "làm thêm job ngoài freelance bị trừ 10% khấu trừ thuế tạm tính 9 triệu chuyển thiếu tiền đặt cọc",
+        },
+      ],
+    },
+    {
+      lessons: [
+        {
+          id: "thue-04",
+          title: "Cuối năm: uỷ quyền hay tự quyết toán?",
+          minutes: 3,
+          keywords:
+            "quyết toán thuế uỷ quyền ủy quyền tự làm hoàn thuế lấy lại tiền etax mobile chứng từ khấu trừ",
+        },
+      ],
+    },
+  ],
+};
+
+const bhxh: Topic = {
+  id: "bhxh",
+  title: "BHXH",
+  hook: "Lương 7 triệu, sao về tài khoản ít hơn?",
+  keywords: "bảo hiểm xã hội lương bị trừ đóng bảo hiểm",
+  terms: [],
+  icon: "M6 20 Q20 2 34 20 Z M20 20 V32 Q20 35 17 35",
+  levels: writing(),
+};
+
+const bhyt: Topic = {
+  id: "bhyt",
+  title: "BHYT",
+  hook: "Đi khám, thẻ bảo hiểm trả cho mình bao nhiêu?",
+  keywords: "bảo hiểm y tế thẻ đi khám viện phí bệnh viện",
+  terms: [],
+  icon: "M15 6 H25 V15 H34 V25 H25 V34 H15 V25 H6 V15 H15 Z",
+  levels: writing(),
+};
+
+const luongHuu: Topic = {
+  id: "luong-huu",
+  title: "Lương hưu",
+  hook: "30 năm sau bạn nhận được gì?",
+  keywords: "lương hưu nghỉ hưu về già rút bảo hiểm một lần",
+  terms: [],
+  icon: "M11 6 H29 M11 34 H29 M13 6 Q13 16 20 20 Q27 24 27 34 M27 6 Q27 16 20 20 Q13 24 13 34",
+  levels: writing(),
+};
+
+const grossNet: Topic = {
+  id: "gross-net",
+  title: "Gross / Net",
+  hook: "Deal lương 20 triệu, là 20 triệu nào?",
+  keywords: "gross net lương bị trừ thực nhận deal lương",
+  terms: [],
+  icon: "M6 16 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M19 26 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+  levels: writing(),
+};
+
+export const groups: Group[] = [
+  { id: "tien", title: "Tiền & công việc", topics: [thue, bhxh, bhyt, luongHuu, grossNet] },
 ];
+
+export const suggestions: string[] = ["thuế là gì", "trà sữa", "quỹ chung"];
