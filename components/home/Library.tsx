@@ -57,7 +57,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="text-[12px] text-muted">{label}</span>
-        <span className="text-[16.5px] font-semibold leading-[1.45] text-text [overflow-wrap:anywhere]">
+        <span className="text-[16.5px] font-semibold leading-[1.45] text-bright [overflow-wrap:anywhere]">
           {lesson.title}
         </span>
       </span>
