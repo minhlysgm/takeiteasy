@@ -14,6 +14,8 @@ const routes = process.argv.slice(2).length
   ? process.argv.slice(2)
   : [
       "/",
+      "/chu-de/thue",
+      "/?q=thuế",
       "/chu-de/thue/1",
       "/chu-de/thue/1#m6",
       "/chu-de/thue/1#m7",

@@ -1,6 +1,6 @@
 # takeiteasy
 
-Học tiếng Anh qua sách bằng **thẻ "vẽ trước"**: hình phác thảo tự vẽ, rồi đoạn mô tả tiếng Anh + bản dịch
+Tên hiển thị trên web: **Người thú vị**. Học tiếng Anh qua sách bằng **thẻ "vẽ trước"**: hình phác thảo tự vẽ, rồi đoạn mô tả tiếng Anh + bản dịch
 do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi chú tay và drawer giải thích. Next.js 16 (App Router) · React 19 · Tailwind 3 · TypeScript.
 
 ## Cách làm việc — QUAN TRỌNG
@@ -32,8 +32,8 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 
 ## Cấu trúc
 
-- `app/` — route: `/` (trang chủ theo chủ đề), `/chu-de/[topicId]/[cardIndex]` (thẻ chạm), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
-- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/home/` — Library (thư viện + ô tìm) · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
+- `app/` — route: `/` (thư viện: nhóm → chủ đề + ô tìm, `components/home/Library.tsx`), `/chu-de/[topicId]` (trang chủ đề ba bậc, `components/topic/`), `/chu-de/[topicId]/[cardIndex]` (bài = thẻ chạm), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
+- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/home/` — Library · `lib/search.ts` (tìm chủ đề/bài, gõ không dấu cũng ra) · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
 - `components/reader/` — PassageView (màn đọc, phím tắt), AnnotationLayer, ChunkDrawer, SelectionPopup / SelectionDock
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)
@@ -55,7 +55,19 @@ Quy tắc nội dung thẻ chạm:
 6. Con số luật nào cũng có dòng nguồn (điều, luật) và ngày kiểm lại; nguồn nằm trong tấm "nguồn", không nằm trong câu chính.
 7. Tên thương hiệu chỉ dùng để gọi tên món và giá công khai; không dùng logo, không vẽ nhái nhận diện.
 
-Thêm thẻ = thêm file trong `content/topics/<chủ đề>/` **và đăng ký thẻ vào `cards` của chủ đề trong `content/topics/index.ts`** (chưa đăng ký thì thẻ không hiện, test cũng không thấy); test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên thẻ đã đăng ký.
+Thêm bài = thêm file nội dung trong `content/topics/<chủ đề>/` **và đăng ký vào `levels[n].lessons` của chủ đề trong `content/topics/index.ts`** (chưa đăng ký thì bài không hiện, test cũng không thấy). Bài chưa có nội dung thì bỏ trống `card`, web hiện "đang viết". Test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên bài đã đăng ký.
+
+Từ ngữ (trên web ↔ code):
+
+| Trên web | Nghĩa | Trong code |
+|---|---|---|
+| nhóm | "Tiền & công việc" | `Group` |
+| chủ đề | Thuế, BHXH… | `Topic` |
+| bậc | 1, 2, 3 trong một chủ đề | `Level` |
+| bài | một lần ngồi học 1–3 phút | `Lesson` = thẻ chạm (`Card`) hoặc tình huống (`Story`) |
+| khái niệm | từ mới gặp trong bài (khấu trừ thuế, quyết toán thuế…) | `terms` |
+
+Ba bậc của mọi chủ đề: **1 · Nó là gì** → **2 · Nó đụng tới mình thế nào** → **3 · Mình tự xử lý được**.
 
 ## Quy ước
 
