@@ -92,7 +92,7 @@ export const story04: Story = {
       lines: [
         { at: 0.3, text: "Mỗi tháng, 15,5 triệu đầu tiên không bị tính thuế." },
         { at: 1.9, text: "Lương 7 triệu, cộng job ngoài chia đều cả năm, Minh vẫn chưa tới 8 triệu một tháng." },
-        { at: 3.6, text: "Thuế thật: 0 đồng." },
+        { at: 3.6, text: "Thuế thật: 0 đồng.", strong: true },
       ],
       duration: 4.2,
       next: "endA",

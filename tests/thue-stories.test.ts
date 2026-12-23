@@ -89,6 +89,14 @@ describe("ba bài tình huống Thuế (chưa đăng ký)", () => {
     expect(game?.kind === "salary-game" && game.note).toBe("Tính cho người chưa có người phụ thuộc.");
   });
 
+  it("whyA: dòng cuối in đậm riêng", () => {
+    const whyA = screenById(story04, "whyA");
+    if (whyA?.kind !== "say") throw new Error("whyA không phải màn kể");
+    expect(whyA.lines.at(-1)).toEqual({ at: 3.6, text: "Thuế thật: 0 đồng.", strong: true });
+    expect(whyA.lines.slice(0, -1).some((l) => l.strong)).toBe(false);
+    expect(whyA.strong).toBeUndefined();
+  });
+
   it("bài 3 chỉ có màn s*, c1, r1*, k*", () => {
     for (const s of story03.screens) expect(s.id).not.toMatch(/^[tg]/);
   });

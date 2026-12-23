@@ -71,6 +71,7 @@ export interface StoryLine {
   text: string;
   step?: number;
   big?: true;
+  strong?: true; // in đậm riêng dòng này (từ kiểu 'dam' của đoạn lời trong mockup); `strong` của cả màn vẫn giữ nguyên
 }
 
 /** Màn kể: hình + lời. Không có `next` = màn cuối. `duration` = giây tới lúc hình và lời vẽ xong. */
