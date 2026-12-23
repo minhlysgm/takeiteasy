@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
-// Dùng chung cho các e2e của bài tình huống (/chu-de/thue/2, /3, /5).
+// Dùng chung cho các e2e của bài tình huống (/chu-de/thue/2, /3, /6).
 
 export const story = (page: Page): Locator => page.getByTestId("story");
 

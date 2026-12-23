@@ -24,7 +24,7 @@ const routes = process.argv.slice(2).length
       "/chu-de/thue/3",
       "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
       // bài 4 nhánh "tự làm" → trò cuối (n0→q0→s4→c2, chọn, r2b→whyB→hB→endB→game)
-      "/chu-de/thue/5>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>“Dạ để em tự làm.”>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
+      "/chu-de/thue/6>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>“Dạ để em tự làm.”>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
     ];
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const themes = ["dark", "light"];

@@ -23,8 +23,9 @@ test("TC9 trang chủ đề Thuế: tên, bậc, bài", async ({ page }) => {
     ["thue-02", 2, "6 màn", 2],
     ["thue-03", 3, "9 màn", 3],
     ["thue-05", 4, "8 màn", 2],
-    ["thue-04", 5, "8–11 màn", 3],
-    ["thue-06", 6, "9 màn", 2],
+    ["thue-07", 5, "8 màn", 2],
+    ["thue-04", 6, "8–11 màn", 3],
+    ["thue-06", 7, "9 màn", 2],
   ] as const) {
     const l = page.locator(`[data-lesson="${id}"]`);
     await expect(l).not.toContainText("đang viết");
@@ -76,7 +77,7 @@ test("nút ‹ ở trang chủ đề về thư viện", async ({ page }) => {
 
 for (const [path, to] of [
   ["/chu-de/bhxh", HOME], ["/chu-de/khong-co", HOME], ["/chu-de/abc/1", HOME], ["/chu-de/bhxh/1", HOME],
-  ["/chu-de/thue/7", TOPIC], ["/chu-de/thue/9", TOPIC], ["/chu-de/thue/x", TOPIC],
+  ["/chu-de/thue/8", TOPIC], ["/chu-de/thue/9", TOPIC], ["/chu-de/thue/x", TOPIC],
   ["/chu-de/thue/01", TOPIC], ["/chu-de/thue/0", TOPIC], ["/chu-de/thue/1.0", TOPIC],
 ] as const) {
   test(`TC13 đường dẫn ${path} được đưa về đúng chỗ`, async ({ page }) => {

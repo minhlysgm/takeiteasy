@@ -100,7 +100,7 @@ test.describe("bài tình huống", () => {
       await expect(story).toHaveAttribute("data-screen", to);
     };
 
-    await page.goto("/chu-de/thue/5");
+    await page.goto("/chu-de/thue/6");
     await expect(page.locator('[data-testid="story"][data-ready="true"]')).toBeVisible();
     await expect(story).toHaveAttribute("data-screen", "n0");
     for (const to of ["q0", "s4", "c2"]) await next(to);
