@@ -286,7 +286,7 @@ export const card03: Card = {
     {
       kind: "say",
       figure: fig8,
-      say: "Đã ký giấy ủy quyền thì công ty quyết toán thay bạn. Không ủy quyền thì công ty phải cấp bạn một chứng từ khấu trừ thuế của cả năm.",
+      say: "Đã ký giấy ủy quyền thì công ty quyết toán thay bạn. Không ủy quyền thì công ty phải cấp bạn một chứng từ khấu trừ thuế của cả năm, để bạn tự quyết toán.",
     },
     {
       kind: "say",
