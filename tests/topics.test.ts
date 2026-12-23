@@ -50,7 +50,7 @@ describe("dữ liệu thẻ 1 — chủ đề Thuế", () => {
     expect(card.minutes).toBe(1);
     expect(card.rate).toBe(10);
     expect(card.sourceTitle).toBe("Số và luật lấy ở đâu?");
-    expect(card.checkedOn).toBe("2026-12-21");
+    expect(card.checkedOn).toBe("2026-12-23");
   });
 
   it("có 7 màn: 6 màn hình + câu, màn cuối là trò chơi", () => {
@@ -241,7 +241,7 @@ describe("nguồn và kiểm tra chung mọi thẻ", () => {
     expect(card.sources).toHaveLength(7);
     expect(card.sources[0]).toBe("55.000đ = 50.000đ tiền trà sữa + 5.000đ thuế 10%.");
     expect(card.sources[2]).toBe(
-      "Thuế 10%: Điều 9, Luật Thuế giá trị gia tăng 48/2024/QH15. Tới hết 31/12/2026 đang được giảm còn 8% (Nghị quyết 204/2025/QH15).",
+      "Thuế 10%: Điều 9, Luật Thuế giá trị gia tăng 48/2024/QH15. Mức giảm còn 8% (Nghị quyết 204/2025/QH15) chỉ tới hết 31/12/2026; tới ngày kiểm chưa có văn bản gia hạn, nên từ 01/01/2027 về lại 10%.",
     );
     expect(card.sources[5]).toBe(
       "Màn cuối: cà phê, xe công nghệ, bữa trưa tính thuế 10%. Rau do người trồng tự bán, hoặc người bán có doanh thu từ 500 triệu một năm trở xuống, thì không chịu thuế này (Điều 5, Luật 48/2024/QH15).",
