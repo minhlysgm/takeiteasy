@@ -315,7 +315,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(lessonsOf(thue).every((r) => isPublished(r.lesson))).toBe(true);
     expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế"]);
     expect(isOpen(thue)).toBe(true);
-    expect(topics.filter(isOpen).map((t) => t.id)).toEqual(["thue"]);
+    expect(topics.filter(isOpen).map((t) => t.id)).toEqual(["thue", "gross-net"]);
   });
   it("getLesson: nhận số bài hợp lệ, kể cả bài đang viết", () => {
     expect(getLesson("thue", "1")?.lesson.card?.id).toBe("thue-01");
@@ -327,7 +327,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
   it("allCards chỉ gồm bài đã đăng", () => {
     expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([["thue", "thue-01", 1]]);
   });
-  it("index đăng đúng ba tình huống Thuế: thue-02/03/04 mang story02/03/04", () => {
+  it("index đăng đúng ba tình huống Thuế (thue-02/03/04 mang story02/03/04) và gross-net-01", () => {
     const thue = getTopic("thue")!;
     const byId = new Map(lessonsOf(thue).map((r) => [r.lesson.id, r.lesson]));
     expect(byId.get("thue-02")?.story).toBe(story02);
@@ -337,6 +337,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       ["thue", "thue-02", 2],
       ["thue", "thue-03", 3],
       ["thue", "thue-04", 4],
+      ["gross-net", "gross-net-01", 1],
     ]);
   });
   it("mọi tình huống đã đăng hợp lệ theo storyProblems; bài có story thì không có card và id khớp", () => {

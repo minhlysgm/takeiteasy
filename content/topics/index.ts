@@ -2,6 +2,7 @@ import { card01 } from "./thue/card-01";
 import { story02 } from "./thue/story-02";
 import { story03 } from "./thue/story-03";
 import { story04 } from "./thue/story-04";
+import { story01 as grossNet01 } from "./gross-net/story-01";
 import type { Group, Level, Topic } from "./types";
 
 const writing = (): [Level, Level, Level] => [{ lessons: [] }, { lessons: [] }, { lessons: [] }];
@@ -95,9 +96,24 @@ const grossNet: Topic = {
   title: "Gross / Net",
   hook: "Deal lương 20 triệu, là 20 triệu nào?",
   keywords: "gross net lương bị trừ thực nhận deal lương",
-  terms: [],
+  terms: ["lương gross", "lương net", "bảo hiểm bắt buộc", "giảm trừ bản thân"],
   icon: "M6 16 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M19 26 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
-  levels: writing(),
+  levels: [
+    {
+      lessons: [
+        {
+          id: "gross-net-01",
+          title: "Deal lương 20 triệu, là 20 triệu nào?",
+          minutes: 3,
+          keywords:
+            "gross net lương gross lương net là gì deal lương phỏng vấn hr hỏi gross hay net thực nhận về tay bảo hiểm bắt buộc giảm trừ bản thân 20 triệu",
+          story: grossNet01,
+        },
+      ],
+    },
+    { lessons: [] },
+    { lessons: [] },
+  ],
 };
 
 export const groups: Group[] = [

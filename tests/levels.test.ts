@@ -52,7 +52,7 @@ describe("summarizeTopic / summarizeGroups", () => {
       ["bhxh", false],
       ["bhyt", false],
       ["luong-huu", false],
-      ["gross-net", false],
+      ["gross-net", true],
     ]);
   });
   it("bài đang viết: published false, screens null", () => {

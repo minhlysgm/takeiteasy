@@ -18,12 +18,14 @@ test("TC1 thư viện: tên, câu chữ, năm chủ đề theo lộ trình", asy
   await expect(page.getByText("takeiteasy")).toHaveCount(0);
 });
 
-test("TC2 Thuế là link có tiến độ; bốn chủ đề kia 'đang viết', không phải link, không nhận focus", async ({ page }) => {
+test("TC2 Thuế và Gross / Net là link có tiến độ; ba chủ đề kia 'đang viết', không phải link, không nhận focus", async ({ page }) => {
   await page.goto("/");
-  await expect(row(page, "thue")).toHaveAttribute("href", "/chu-de/thue");
-  await expect(row(page, "thue")).toContainText("3 bậc · đã hiểu 0/3");
-  await expect(row(page, "thue").locator('[data-testid="level-dot"][data-on="true"]')).toHaveCount(0);
-  for (const id of ["bhxh", "bhyt", "luong-huu", "gross-net"]) {
+  for (const id of ["thue", "gross-net"]) {
+    await expect(row(page, id)).toHaveAttribute("href", `/chu-de/${id}`);
+    await expect(row(page, id)).toContainText("3 bậc · đã hiểu 0/3");
+    await expect(row(page, id).locator('[data-testid="level-dot"][data-on="true"]')).toHaveCount(0);
+  }
+  for (const id of ["bhxh", "bhyt", "luong-huu"]) {
     await expect(row(page, id)).toHaveAttribute("data-state", "draft");
     await expect(row(page, id)).toContainText("đang viết");
     expect(await row(page, id).evaluate((e) => e.tagName === "A" || e.querySelector("a,button") !== null || e.tabIndex >= 0)).toBe(false);
@@ -43,11 +45,13 @@ test("TC3+TC4 gõ 'thuế' / 'thue' / 'THUẾ': cùng kết quả, hộp 'Mới 
   await expect(page.locator('[data-lesson="thue-04"]')).toHaveAttribute("data-state", "open");
 });
 
-test("TC5 'sao lương bị trừ' ra BHXH và Gross / Net, đều đang viết", async ({ page }) => {
+test("TC5 'sao lương bị trừ' ra BHXH (đang viết) và Gross / Net (đã mở, là link duy nhất)", async ({ page }) => {
   await page.goto("/");
   await box(page).fill("sao lương bị trừ");
   expect(await ids(page)).toEqual(["bhxh", "gross-net"]);
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
+  await expect(row(page, "bhxh")).toHaveAttribute("data-state", "draft");
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(1);
+  await expect(row(page, "gross-net")).toHaveAttribute("href", "/chu-de/gross-net");
 });
 
 test("TC6 bấm kết quả là bài mở được → vào thẳng bài; quay lại thì ô tìm còn nguyên", async ({ page }) => {
