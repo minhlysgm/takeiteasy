@@ -25,9 +25,23 @@ test.describe("chuyển động bình thường", () => {
     await tap(page).click();
     await expect(story(page)).toHaveAttribute("data-screen", "s0");
     await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    // hiện đủ thật: chữ và nét vẽ trong hình đều hết hoạt hình
+    const names = await story(page)
+      .locator(".fig-word, [class*='fig-']")
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
+    expect(names.length).toBeGreaterThan(5);
+    expect(new Set(names)).toEqual(new Set(["none"]));
     await tap(page).click();
     await expect(story(page)).toHaveAttribute("data-screen", "s1");
     await expect(story(page)).toHaveAttribute("data-revealed", "false");
+  });
+
+  test("J + K màn kể: bản chữ cho trình đọc là cả câu, từng chữ bị ẩn; vùng aria-live đọc đúng lời màn kể", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await expect(page.getByTestId("story-say-sr")).toHaveText(sayOf(story03, "s0"));
+    await expect(say(page)).toHaveAttribute("aria-hidden", "true");
+    await expect(page.getByTestId("story-live")).toHaveText(sayOf(story03, "s0"));
+    await expect(page.getByTestId("story-live")).toHaveAttribute("aria-live", "polite");
   });
 
   test("RF1 bấm đúp lớp chạm ngay khi vào: lần 1 hiện đủ, lần 2 sang s1 — không nhảy tới s2", async ({ page }) => {
@@ -115,7 +129,35 @@ test.describe("giảm chuyển động", () => {
     await expect(page.getByTestId("story-body").getByText("Minh nên làm gì?")).toBeVisible();
     await page.keyboard.press("ArrowRight");
     await expect(story(page)).toHaveAttribute("data-screen", "c1");
+    // K: màn chọn do focus đọc tiêu đề, vùng aria-live không đọc lại lần hai
+    await expect(page.getByTestId("story-live")).toHaveText("");
     await choose(page, "Thôi kệ, chắc là phí gì đó.", "r1b");
+  });
+
+  test("B + F màn chọn: có chuột thì phương án đổi nền khi rê; '← trước' viền rõ khi bấm được, mờ hẳn khi không", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    const prev = page.getByRole("button", { name: "← trước" });
+    const disabledOpacity = await prev.evaluate((e) => getComputedStyle(e).opacity);
+    expect(Number(disabledOpacity)).toBeLessThan(1);
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await expect(prev).toBeEnabled();
+    expect(await prev.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+    // viền "← trước" là màu --muted (đậm hơn --line), cả hai theme
+    const tokenColor = (v: string) =>
+      page.evaluate((name) => {
+        const el = document.createElement("i");
+        el.style.color = `var(${name})`;
+        document.body.append(el);
+        const c = getComputedStyle(el).color;
+        el.remove();
+        return c;
+      }, v);
+    expect(await prev.evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(await tokenColor("--muted"));
+    await settled(page);
+    const opt = page.getByTestId("story-option").first();
+    const before = await opt.evaluate((e) => getComputedStyle(e).backgroundColor);
+    await opt.hover();
+    await expect.poll(() => opt.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(before);
   });
 
   test("T21 + RF2 '← trước' lùi đúng đường đã đi; màn đầu thì nút không bấm được", async ({ page }) => {
@@ -189,6 +231,12 @@ test.describe("giảm chuyển động", () => {
     if (game?.kind !== "salary-game") throw new Error("game");
     await expect(page.getByRole("button", { name: "20 triệu" })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByTestId("salary-self")).toHaveText(game.options[1].self);
+    // K: kết quả và câu tóm tắt cùng nằm trong một vùng aria-live (đổi theo mức lương)
+    const live = page.getByTestId("salary-live");
+    await expect(live).toHaveAttribute("aria-live", "polite");
+    await expect(live.getByTestId("salary-self")).toHaveCount(1);
+    await expect(live.getByTestId("salary-summary")).toHaveCount(1);
+    await expect(page.getByTestId("story-live")).toHaveText("");
     await expect(page.getByTestId("salary-result")).toContainText("Nếu tự quyết toán");
     await expect(page.getByTestId("salary-result")).toContainText("Nếu uỷ quyền cho công ty");
     await expect(page.getByTestId("salary-result")).toContainText("1 triệu giữ nguyên");

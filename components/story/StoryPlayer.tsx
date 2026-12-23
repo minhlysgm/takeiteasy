@@ -35,15 +35,18 @@ function sayWords(s: StorySay) {
 /** Giờ hiện tại — chỉ gọi trong cú bấm / effect, không gọi lúc render. */
 const now = () => Date.now();
 
-const liveText = (s: StoryScreen) =>
-  s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : s.kind === "choice" ? `${s.question} ${s.prompt}` : s.title;
+/** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
+const liveText = (s: StoryScreen) => (s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : "");
+
+/** Có hover thật (chuột) mới đổi nền — trên cảm ứng :hover dính sau cú chạm. */
+const HOVER_BG = "[@media(hover:hover)]:hover:bg-accent-soft";
 
 /**
  * Trình chơi bài tình huống: đồ thị các màn (kể / chọn / trò cuối), "← trước" lùi theo đúng đường đã đi.
  * Màn kể: chạm lúc hình còn đang vẽ thì hiện đủ ngay, chạm lần nữa mới sang màn kế.
  * Màn đang xem không nằm trong URL, không lưu; tới màn cuối thì ghi "đã xem".
  */
-export function StoryPlayer({ topic, story, level, title }: { topic: Topic; story: Story; level: LevelNo; title: string }) {
+export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic, "id" | "title">; story: Story; level: LevelNo; title: string }) {
   const router = useRouter();
   const topicHref = `/chu-de/${topic.id}`;
   const [path, setPath] = useState<string[]>([story.start]);
@@ -72,7 +75,9 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
   }, []);
 
   useEffect(() => {
-    enteredAt.current = now();
+    // Màn đầu: hình bắt đầu vẽ từ lúc trang hiện ra (CSS chạy từ lần vẽ đầu), không phải lúc React nạp xong —
+    // máy chậm hai mốc này cách nhau xa → tính từ lúc bắt đầu tải trang để cú chạm sau khi hình vẽ xong không bị nuốt.
+    enteredAt.current = Date.now() - performance.now();
     setReady(true);
   }, []);
 
@@ -189,8 +194,13 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
                   {screen.kind === "say" && (
                     <>
                       <Figure figure={screen.figure} />
+                      {/* Trình đọc màn hình đọc cả câu một lần; bản vẽ từng chữ bên dưới bị ẩn khỏi nó */}
+                      <p data-testid="story-say-sr" className="sr-only">
+                        {liveText(screen)}
+                      </p>
                       <p
                         data-testid="story-say"
+                        aria-hidden="true"
                         data-strong={screen.strong ? "true" : undefined}
                         className={`mt-6 text-[20px] leading-[1.65] text-bright [text-wrap:pretty] ${
                           screen.strong ? "font-semibold" : ""
@@ -230,7 +240,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
                           data-testid="story-option"
                           onClick={() => choose(o.to)}
                           onKeyDown={ignoreRepeat}
-                          className="min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
+                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none ${HOVER_BG}`}
                         >
                           {o.label}
                         </button>
@@ -256,8 +266,8 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
               )}
             </div>
           </div>
-          {/* Vệt mờ: còn chữ bên dưới chưa cuộn tới; không bắt chạm để lớp "câu tiếp theo" vẫn nhận */}
-          {more && screen.kind === "say" && (
+          {/* Vệt mờ (mọi loại màn): còn nội dung bên dưới chưa cuộn tới; không bắt chạm để lớp "câu tiếp theo" vẫn nhận */}
+          {more && (
             <div
               data-testid="story-fade"
               aria-hidden="true"
@@ -272,7 +282,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
               type="button"
               onClick={back}
               disabled={path.length === 1}
-              className={`${BTN} border-line text-bright hover:border-muted disabled:cursor-default disabled:text-muted disabled:hover:border-line`}
+              className={`${BTN} border-muted text-bright disabled:cursor-default disabled:opacity-50`}
             >
               ← trước
             </button>
@@ -292,7 +302,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Topic; stor
                 type="button"
                 onClick={end ? done : advance}
                 onKeyDown={ignoreRepeat}
-                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-accent-soft`}
+                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong ${HOVER_BG}`}
               >
                 {end ? "xong" : "tiếp →"}
               </button>
