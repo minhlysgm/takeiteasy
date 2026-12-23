@@ -43,7 +43,7 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
   Mobile), "hết năm" thay "cuối năm"; dòng dặn của trò ghi thưởng Tết "thường không tính" đóng bảo hiểm. Claude tự chọn:
   "hợp đồng từ 3 tháng" chỉ để trong tấm nguồn; màn 2 nói "thưởng Tết" (không nói mọi khoản thưởng).
 - Bài vào cuối bậc 2 nên là `/chu-de/thue/5`; thue-04 lùi /5 → /6, thue-06 lùi /6 → /7 (test, smoke, ui-snap đã sửa theo).
-- Nhánh: `bai/thue-07` · link Preview: (chờ deploy)
+- Nhánh: `bai/thue-07` · link Preview: https://takeiteasy-7k0yyu3gt-minhly-3677s-projects.vercel.app/chu-de/thue/5
 - Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "thưởng Tết có bị trừ thuế") · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
   · 2026-12-23 ③ tra luật xong · 2026-12-23 ④ nháp: 7 màn kể + trò phiếu lương, verify xanh (vitest 360 / e2e 156, e2e cổng 3107)
 
