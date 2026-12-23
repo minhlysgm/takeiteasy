@@ -9,7 +9,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 
 | id | bậc | kiểu | tên bài | trạng thái | ngày lên web | commit | file |
 |---|---|---|---|---|---|---|---|
-| gross-net-01 | 1 | tình huống | Deal lương 20 triệu, là 20 triệu nào? (tạm) | ④ nháp | | | `content/topics/gross-net/story-01.ts` |
+| gross-net-01 | 1 | tình huống | Deal lương 20 triệu, là 20 triệu nào? (tạm) | ⑥ soát | | | `content/topics/gross-net/story-01.ts` |
 
 ## Bài đang làm
 
@@ -41,7 +41,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
   suất 5% bậc 1 (đã đọc gốc ở `docs/superpowers/specs/2026-12-23-thue-dot-2-luat-goc.md`, kiểm còn đúng cho 2027);
   trần lương đóng bảo hiểm (20 tháng lương cơ sở) để chắc 20–22,6 triệu không chạm trần; giả định không có người phụ
   thuộc, lương đóng bảo hiểm = lương gross. → kết quả ở `docs/content/gross-net/gross-net-01-luat-goc.md`
-- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (bậc 1, không thêm nhánh bảo hiểm) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong, số khớp; hỏi Minh câu "trả thêm 2,6 triệu" · 2026-12-23 ④ nháp trên nhánh `bai/gross-net-01` (17 màn, hình riêng `content/topics/gross-net/story-figures.ts`) · 2026-12-23 ④ gửi link Preview cho Minh
+- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (bậc 1, không thêm nhánh bảo hiểm) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong, số khớp; hỏi Minh câu "trả thêm 2,6 triệu" · 2026-12-23 ④ nháp trên nhánh `bai/gross-net-01` (17 màn, hình riêng `content/topics/gross-net/story-figures.ts`) · 2026-12-23 ④ gửi link Preview cho Minh · 2026-12-23 ⑤ Minh: "ổn", không sửa câu nào · 2026-12-23 ⑥ soát: verify xanh (vitest 332, e2e 135), smoke Preview 6/6, chờ Minh duyệt
 
 ## Chữ Minh — đừng sửa
 
