@@ -14,9 +14,7 @@
     "lint": "eslint . --max-warnings=0",
     "e2e": "playwright test",
     "ui:snap": "node scripts/ui-snap.mjs",
-    "content": "node scripts/content/cards.ts",
     "verify": "tsc --noEmit && eslint . --max-warnings=0 && vitest run && next build && playwright test",
-    "audio": "tsx scripts/audio/generate.ts",
     "deploy:wait": "node scripts/deploy/wait.ts",
     "smoke": "node scripts/deploy/smoke.mjs"
   },
@@ -34,15 +32,9 @@
   "homepage": "https://github.com/minhlysgm/takeiteasy#readme",
   "private": true,
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.5.0",
-    "@upstash/redis": "^1.41.0",
     "next": "^16.2.10",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "rough-notation": "^0.5.1",
-    "roughjs": "^4.6.6",
-    "server-only": "^0.0.1",
-    "zod": "^4.6.7"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
@@ -58,7 +50,6 @@
     "jsdom": "^29.1.1",
     "postcss": "^8.5.21",
     "tailwindcss": "^3.4.19",
-    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
   }

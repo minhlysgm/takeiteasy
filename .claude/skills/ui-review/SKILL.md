@@ -8,8 +8,8 @@ description: Soi giao diện takeiteasy sau khi code UI — chụp màn hình de
 ## 1. Chụp
 
 ```bash
-npm run ui:snap                                   # route mặc định: kệ sách, reader, reader + explain
-npm run ui:snap -- / /read/the-subtle-art/ch01/2  # route tuỳ chọn; thêm "#explain" để bật giải thích
+npm run ui:snap                      # route mặc định: thư viện, trang chủ đề, tìm kiếm, bài 1 (màn 1/6/7), bài tình huống 3 và 4
+npm run ui:snap -- / /chu-de/thue/1  # route tuỳ chọn; thêm "#m6" để chụp màn 6 của thẻ chạm, ">>câu tiếp theo" để bấm nút trong bài tình huống
 ```
 
 Ảnh ở `.ui-snaps/<route>__<desktop|mobile>__<dark|light>.png`. Script tự bật dev server nếu chưa chạy.

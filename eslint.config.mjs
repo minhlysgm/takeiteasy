@@ -7,8 +7,8 @@ export default defineConfig([
   ...nextTs,
   {
     rules: {
-      // Tắt có chủ đích: các chỗ setState trong effect đều là đọc localStorage/theme/speech sau khi mount
-      // (để bản server render và lần render đầu trên trình duyệt khớp nhau) hoặc reset khi chuyển đoạn.
+      // Tắt có chủ đích: các chỗ setState trong effect đều là đọc localStorage/theme sau khi mount
+      // (để bản server render và lần render đầu trên trình duyệt khớp nhau).
       // Viết lại bằng useSyncExternalStore là việc riêng, xem backlog trong docs/workflow/STATE.md.
       "react-hooks/set-state-in-effect": "off",
       // Tên bắt đầu bằng "_" là cố ý bỏ không dùng
