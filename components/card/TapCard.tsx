@@ -215,7 +215,7 @@ export function TapCard({ topic, card, level }: { topic: Topic; card: Card; leve
 
       {sourceOpen && (
         <SourceSheet
-          card={card}
+          source={card}
           onClose={() => setSourceOpen(false)}
           returnFocus={() => sourceBtnRef.current}
         />
