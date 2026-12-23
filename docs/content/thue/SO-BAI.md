@@ -15,12 +15,38 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 | thue-04 | 3 | tình huống | Cuối năm: uỷ quyền hay tự quyết toán? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-04.ts` |
 | thue-05 | 2 | thẻ chạm | Tăng lương mà nhảy bậc thuế, có bị lỗ không? | ⑦ trên web | 2026-12-23 | 0b640fd | `content/topics/thue/card-05.ts` |
 | thue-06 | 3 | thẻ chạm | Nuôi mẹ ở quê, có được bớt thuế không? | ⑦ trên web | 2026-12-23 | 7707aac | `content/topics/thue/card-06.ts` |
+| thue-07 | 2 | thẻ chạm | Thưởng Tết có bị trừ thuế không? | ⑥ soát | | | `content/topics/thue/card-07.ts` |
 
 Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-figures.ts`. Commit là commit merge vào `main`.
 
 ## Bài đang làm
 
-Không có bài đang làm.
+### thue-07 · Thưởng Tết có bị trừ thuế không?
+- Bậc · kiểu: 2 · Nó đụng tới mình thế nào — thẻ chạm, kết bằng trò "Phiếu lương của bạn" có sẵn, không cần code mới
+- Câu hỏi gốc: thưởng Tết có bị trừ thuế không, sao tháng có thưởng bị trừ nhiều vậy, có lấy lại được không?
+- Dàn ý (Minh chốt 2026-12-23), mỗi màn một hình + một câu:
+  1. Tháng 1, công ty trả lương kèm thưởng Tết 20 triệu. Mở app ngân hàng: thưởng hụt mất gần 2 triệu. Thưởng cũng bị trừ thuế à?
+  2. Đúng: thưởng Tết cũng là thu nhập từ tiền lương, nên chịu thuế như lương.
+  3. Tháng nhận thưởng, công ty cộng thưởng vào lương tháng đó rồi mới tính thuế, nên phần tính thuế tháng đó vọt lên bậc cao hơn.
+  4. Ví dụ: tháng thường phần tính thuế 5 triệu, thuế 250.000đ. Tháng có thưởng 20 triệu: phần tính thuế 25 triệu, thuế bao nhiêu?
+  5. 500.000đ + 15 triệu × 10% = 2.000.000đ. Riêng tháng đó bị trừ thêm 1.750.000đ.
+  6. Nhưng thuế thật tính theo cả năm. Cộng cả năm: phần tính thuế 80 triệu, vẫn nằm trong bậc 5% của năm, thuế thật chỉ 4 triệu.
+  7. Cả năm công ty đã trừ 4.750.000đ, dư 750.000đ. Cuối năm quyết toán (bài 5) thì phần dư được trả lại.
+  8. Trò cuối: "Phiếu lương của bạn" — gõ lương cộng thưởng vào ô lương, ô lương đóng bảo hiểm giữ lương thường, xem tháng thưởng bị trừ bao nhiêu.
+- Khái niệm: không có khái niệm mới; dùng lại phần tính thuế, bậc thuế (bài 4), khấu trừ thuế, quyết toán, hoàn thuế (bài 5).
+- Con số / điều cần tra: tiền thưởng thuộc thu nhập từ tiền lương, tiền công (Luật 109/2025); thưởng nào được miễn (nếu có);
+  công ty khấu trừ tháng có thưởng thế nào (NĐ 253 Điều 50 — cộng vào tháng trả hay cách khác); biểu thuế năm (Điều 9: bậc
+  năm = bậc tháng × 12?) để tính ví dụ năm; ủy quyền công ty quyết toán thì phần nộp dư được trả lại thế nào; thưởng Tết có
+  tính vào lương đóng bảo hiểm không (Luật BHXH 41/2024, NĐ 158/2025).
+- Luật: `docs/content/thue/thue-07-luat-goc.md` — mọi số khớp (Claude đọc lại NĐ 253 Điều 8 khoản 2 điểm i và biểu năm 120 tr).
+  Minh chọn (2026-12-23): màn 7 nói rõ hai đường lấy lại phần dư (ủy quyền thì công ty trả, tự làm thì xin hoàn trên eTax
+  Mobile), "hết năm" thay "cuối năm"; dòng dặn của trò ghi thưởng Tết "thường không tính" đóng bảo hiểm. Claude tự chọn:
+  "hợp đồng từ 3 tháng" chỉ để trong tấm nguồn; màn 2 nói "thưởng Tết" (không nói mọi khoản thưởng).
+- Bài vào cuối bậc 2 nên là `/chu-de/thue/5`; thue-04 lùi /5 → /6, thue-06 lùi /6 → /7 (test, smoke, ui-snap đã sửa theo).
+- Nhánh: `bai/thue-07` · link Preview: https://takeiteasy-7k0yyu3gt-minhly-3677s-projects.vercel.app/chu-de/thue/5
+- Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "thưởng Tết có bị trừ thuế") · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
+  · 2026-12-23 ③ tra luật xong · 2026-12-23 ④ nháp: 7 màn kể + trò phiếu lương, verify xanh (vitest 360 / e2e 156, e2e cổng 3107)
+  · 2026-12-23 ⑤ Minh: "ổn rồi", không sửa chữ · 2026-12-23 ⑥ soát: đọc lại 7 màn, verify xanh (vitest 360 / e2e 156); Minh dặn soát xong lên web luôn
 
 <!-- Mẫu cho một bài đang làm — chép xuống dưới, điền dần theo trạm:
 ### thue-05 · <tên tạm>
@@ -71,6 +97,8 @@ Chữ Minh ở trang chủ (mockup B cũ, cùng file lịch sử) không thuộc
   Điều 9 khoản 2, Điều 10; NĐ 253/2026 Điều 46 khoản 1, Điều 50 khoản 2. Kiểm 2026-12-23.
 - **thue-06** (người phụ thuộc): `docs/content/thue/thue-06-luat-goc.md` — Luật 109/2025 Điều 10; NĐ 253/2026 Điều 47, 48;
   NĐ 252/2026 Điều 6; TT 87/2026/TT-BTC Điều 3, 4 (lần đầu đọc); TT 90/2026/TT-BTC Điều 21, 23 (đăng ký thuế). Kiểm 2026-12-23.
+- **thue-07** (thưởng Tết): `docs/content/thue/thue-07-luat-goc.md` — Luật 109/2025 Điều 3, 8, 9; NĐ 253/2026 Điều 8, 46,
+  50, 51, 66; TT 89/2026 Điều 42; Luật BHXH 41/2024 Điều 31; NĐ 158/2025 Điều 7. Kiểm 2026-12-23.
 
 Mốc phải tra lại:
 - **Đầu 01/2027: mức thuế GTGT 8% hay 10%** (backlog 0h trong `docs/workflow/STATE.md`). Tới 14/12/2026 chưa có văn

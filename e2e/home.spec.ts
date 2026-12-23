@@ -37,20 +37,20 @@ test("TC3+TC4 gõ 'thuế' / 'thue' / 'THUẾ': cùng kết quả, hộp 'Mới 
   await page.goto("/");
   for (const q of ["thuế", "thue", "THUẾ"]) {
     await box(page).fill(q);
-    await expect(page.getByTestId("search-count")).toHaveText(`8 kết quả cho “${q}”`);
-    expect(await ids(page)).toEqual(["thue", "thue-01", "thue-02", "thue-03", "thue-05", "thue-04", "thue-06", "gross-net-03"]);
+    await expect(page.getByTestId("search-count")).toHaveText(`9 kết quả cho “${q}”`);
+    expect(await ids(page)).toEqual(["thue", "thue-01", "thue-02", "thue-03", "thue-05", "thue-07", "thue-04", "thue-06", "gross-net-03"]);
     await expect(page.getByTestId("route-box")).toHaveCount(0);
   }
   await expect(page.locator('[data-lesson="thue-04"]')).toContainText("Thuế · bậc 3 · mình tự xử lý được");
   await expect(page.locator('[data-lesson="thue-04"]')).toHaveAttribute("data-state", "open");
 });
 
-test("TC5 'sao lương bị trừ' ra BHXH (đang viết, không phải link), Gross / Net và bài gross-net-03 (hai link)", async ({ page }) => {
+test("TC5 'sao lương bị trừ' ra bài thưởng Tết (thue-07), BHXH (đang viết, không phải link), Gross / Net và bài gross-net-03 (ba link)", async ({ page }) => {
   await page.goto("/");
   await box(page).fill("sao lương bị trừ");
-  expect(await ids(page)).toEqual(["bhxh", "gross-net", "gross-net-03"]);
+  expect(await ids(page)).toEqual(["thue-07", "bhxh", "gross-net", "gross-net-03"]);
   await expect(row(page, "bhxh")).toHaveAttribute("data-state", "draft");
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(2);
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(3);
   await expect(row(page, "gross-net")).toHaveAttribute("href", "/chu-de/gross-net");
   await expect(page.locator('[data-lesson="gross-net-03"]')).toHaveAttribute("href", "/chu-de/gross-net/3");
 });

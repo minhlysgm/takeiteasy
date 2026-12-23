@@ -22,7 +22,7 @@ describe("summarizeTopic / summarizeGroups", () => {
   it("Thuế: số màn mỗi bài lấy từ thẻ hoặc tình huống", () => {
     const t = thue();
     expect(t.levels[0].lessons.map((l) => l.screens)).toEqual(["7 màn", "6 màn"]);
-    expect(t.levels[1].lessons.map((l) => l.screens)).toEqual(["9 màn", "8 màn"]);
+    expect(t.levels[1].lessons.map((l) => l.screens)).toEqual(["9 màn", "8 màn", "8 màn"]);
     expect(t.levels[2].lessons.map((l) => l.screens)).toEqual(["8–11 màn", "9 màn"]);
     expect(lessonsOf(t).every((r) => r.lesson.published)).toBe(true);
     expect(t.open).toBe(true);
@@ -35,8 +35,9 @@ describe("summarizeTopic / summarizeGroups", () => {
       [2, 1, "thue-02", 2],
       [3, 2, "thue-03", 3],
       [4, 2, "thue-05", 2],
-      [5, 3, "thue-04", 3],
-      [6, 3, "thue-06", 2],
+      [5, 2, "thue-07", 2],
+      [6, 3, "thue-04", 3],
+      [7, 3, "thue-06", 2],
     ]);
     const json = JSON.stringify(summarizeGroups());
     expect(json).not.toContain("Nhắc lại chút");
@@ -88,12 +89,12 @@ describe("bậc xong và dòng nhắc", () => {
     const t = fake([[L("a")], [L("c", false)], [L("e", false)]]);
     expect(levelsDone(t, ["khong-co", "c", "e"])).toEqual([false, false, false]);
   });
-  it("dữ liệu thật: xem thẻ 1 thôi thì bậc 1 của Thuế chưa xong (còn bài 2); xem đủ sáu bài thì ba bậc xong", () => {
+  it("dữ liệu thật: xem thẻ 1 thôi thì bậc 1 của Thuế chưa xong (còn bài 2); xem đủ bảy bài thì ba bậc xong", () => {
     expect(levelsDone(thue(), ["thue-01"])).toEqual([false, false, false]);
     expect(levelsDone(thue(), ["thue-01", "thue-02"])).toEqual([true, false, false]);
     expect(levelsDone(thue(), ["thue-01", "thue-02", "thue-03", "thue-04"])).toEqual([true, false, false]);
-    expect(levelsDone(thue(), ["thue-01", "thue-02", "thue-03", "thue-05", "thue-04"])).toEqual([true, true, false]);
-    expect(levelsDone(thue(), ["thue-01", "thue-02", "thue-03", "thue-05", "thue-04", "thue-06"])).toEqual([true, true, true]);
+    expect(levelsDone(thue(), ["thue-01", "thue-02", "thue-03", "thue-05", "thue-04"])).toEqual([true, false, false]);
+    expect(levelsDone(thue(), ["thue-01", "thue-02", "thue-03", "thue-05", "thue-07", "thue-04", "thue-06"])).toEqual([true, true, true]);
   });
   it("dòng nhắc: chỉ ở bậc có bài mở được, chưa xong, và bậc trước chưa xong", () => {
     const t = fake([[L("a")], [L("c")], [L("e", false)]]);

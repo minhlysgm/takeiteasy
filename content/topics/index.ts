@@ -1,6 +1,7 @@
 import { card01 } from "./thue/card-01";
 import { card05 } from "./thue/card-05";
 import { card06 } from "./thue/card-06";
+import { card07 } from "./thue/card-07";
 import { story02 } from "./thue/story-02";
 import { story03 } from "./thue/story-03";
 import { story04 } from "./thue/story-04";
@@ -55,6 +56,14 @@ const thue: Topic = {
           keywords:
             "thuế lũy tiến từng phần luỹ tiến bậc thuế nhảy bậc thuế tăng lương bị lỗ thuế suất 5% 10% 20% 30% 35% thu nhập tính thuế phần tính thuế cách tính thuế thu nhập cá nhân tncn từ lương",
           card: card05,
+        },
+        {
+          id: "thue-07",
+          title: card07.question,
+          minutes: 2,
+          keywords:
+            "thưởng tết thưởng tháng 13 lương tháng 13 tiền thưởng bị trừ thuế thuế thưởng thưởng cuối năm khấu trừ thuế tháng có thưởng quyết toán hoàn thuế nộp dư",
+          card: card07,
         },
       ],
     },
