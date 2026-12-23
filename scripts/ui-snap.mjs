@@ -3,6 +3,9 @@
 //        npm run ui:snap -- / /sach            → route tuỳ chọn
 // Thêm "#explain" vào route reader để chụp cả lúc bật chế độ giải thích.
 // Thêm "#m<N>" vào route thẻ chạm (/chu-de/...) để chụp màn N: bấm "tiếp →" N − 1 lần; "#m7" bấm thêm cả 4 ô món.
+// Thêm ">>chữ nút" vào cuối route để bấm lần lượt các nút đó sau khi tải (theo tên nút, chờ 1,5 giây cho hình vẽ xong rồi chụp),
+//   ví dụ "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo" = bài tình huống, bấm hai lần. Bài tình huống lờ cú bấm ~700ms
+//   đầu mỗi màn chọn/trò (data-settling) → script tự chờ hết khoảng đó trước mỗi cú bấm.
 // Ảnh nằm ở .ui-snaps/<tên-route>__<viewport>__<theme>.png (đã gitignore).
 import { chromium } from "@playwright/test";
 import { spawn } from "node:child_process";
@@ -19,6 +22,10 @@ const routes = process.argv.slice(2).length
       "/chu-de/thue/1",
       "/chu-de/thue/1#m6",
       "/chu-de/thue/1#m7",
+      "/chu-de/thue/3",
+      "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
+      // bài 4 nhánh "tự làm" → trò cuối (n0→q0→s4→c2, chọn, r2b→whyB→hB→endB→game)
+      "/chu-de/thue/4>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>“Dạ để em tự làm.”>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
       "/sach",
       "/read/the-subtle-art/ch01/1",
       "/read/the-subtle-art/ch01/1#explain",
@@ -47,8 +54,12 @@ const browser = await chromium.launch();
 const files = [];
 try {
   for (const route of routes) {
-    const [path, flag] = route.split("#");
-    const slug = (path === "/" ? "home" : path.replace(/^\/|\/$/g, "").replaceAll("/", "_")) + (flag ? `-${flag}` : "");
+    const [routePart, ...clicks] = route.split(">>");
+    const [path, flag] = routePart.split("#");
+    const slug =
+      (path === "/" ? "home" : path.replace(/^\/|\/$/g, "").replaceAll("/", "_")) +
+      (flag ? `-${flag}` : "") +
+      (clicks.length ? `-b${clicks.length}` : "");
     for (const [vpName, viewport] of Object.entries(viewports)) {
       for (const theme of themes) {
         const ctx = await browser.newContext({ viewport, reducedMotion: "reduce", colorScheme: theme });
@@ -78,7 +89,12 @@ try {
             }
           }
         }
-        await page.waitForTimeout(600);
+        for (const name of clicks) {
+          // màn chọn/trò cuối của bài tình huống lờ cú bấm lúc mới vào → chờ hết data-settling
+          await page.locator('[data-testid="story"][data-ready="true"]:not([data-settling])').waitFor();
+          await page.getByRole("button", { name }).first().click();
+        }
+        await page.waitForTimeout(clicks.length ? 1500 : 600);
         const file = `${OUT}/${slug}__${vpName}__${theme}.png`;
         await page.screenshot({ path: file, fullPage: true });
         files.push(file);

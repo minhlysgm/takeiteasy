@@ -87,3 +87,35 @@ test("không có lỗi đỏ qua thư viện → chủ đề → bài 1", async 
 
   expect(errors).toEqual([]);
 });
+
+// T28 — bài tình huống (bài 4 của Thuế): nhánh "tự làm" → trò cuối → "xong". Giảm chuyển động để một lần chạm là sang màn.
+test.describe("bài tình huống", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("T28 bài 4 → nhánh tự làm → trò lương 40 triệu → xong → về trang chủ đề", async ({ page }) => {
+    const story = page.getByTestId("story");
+    const settled = () => expect(story).not.toHaveAttribute("data-settling", "true");
+    const next = async (to: string) => {
+      await page.getByRole("button", { name: "tiếp →" }).click();
+      await expect(story).toHaveAttribute("data-screen", to);
+    };
+
+    await page.goto("/chu-de/thue/4");
+    await expect(page.locator('[data-testid="story"][data-ready="true"]')).toBeVisible();
+    await expect(story).toHaveAttribute("data-screen", "n0");
+    for (const to of ["q0", "s4", "c2"]) await next(to);
+
+    await settled();
+    await page.getByRole("button", { name: "“Dạ để em tự làm.”", exact: true }).click();
+    await expect(story).toHaveAttribute("data-screen", "r2b");
+    for (const to of ["whyB", "hB", "endB", "game"]) await next(to);
+
+    await expect(page.getByRole("heading", { level: 1, name: "Còn lương của bạn thì sao?" })).toBeVisible();
+    await settled();
+    await page.getByRole("button", { name: "40 triệu" }).click();
+    await expect(page.getByTestId("salary-self")).toContainText("không thêm, không bớt");
+
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+  });
+});
