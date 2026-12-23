@@ -84,6 +84,69 @@ describe("Figure", () => {
     expect(g.querySelector('[data-part="path"]')).toBeTruthy();
   });
 
+  describe("nét/chữ cho hình tình huống", () => {
+    const hinhMoi: FigureData = {
+      alt: "hình mới",
+      parts: [
+        { kind: "path", d: "M0 0 L10 10 L10 0 Z", tone: "text", bg: true },
+        { kind: "path", d: "M0 0 L9 9", tone: "accent-strong" },
+        { kind: "text", text: "tay", x: 10, y: 30, size: 20, tone: "text" },
+        { kind: "text", text: "mono", x: 10, y: 60, size: 20, tone: "text", font: "mono" },
+        { kind: "text", text: "đậm", x: 10, y: 90, size: 20, tone: "text", weight: 600 },
+        { kind: "text", text: "quét", x: 10, y: 120, size: 20, tone: "text", at: 0.3, enter: "sweep" },
+        { kind: "text", text: "bật", x: 10, y: 150, size: 20, tone: "text", at: 0.6, enter: "pop" },
+        { kind: "group", enter: "pop", at: 1, parts: [{ kind: "path", d: "M1 1 L2 2", tone: "ink" }] },
+      ],
+    };
+    const lay = () => {
+      const { container } = render(<Figure figure={hinhMoi} />);
+      return {
+        container,
+        paths: container.querySelectorAll('[data-part="path"]'),
+        ts: container.querySelectorAll<SVGTextElement>('[data-part="text"]'),
+      };
+    };
+
+    it("path bg → fill var(--surface), vẫn có viền", () => {
+      const { paths } = lay();
+      expect(paths[0].getAttribute("fill")).toBe("var(--surface)");
+      expect(paths[0].getAttribute("stroke")).toBe("var(--text)");
+    });
+
+    it("tone accent-strong → var(--accent-strong)", () => {
+      expect(lay().paths[1].getAttribute("stroke")).toBe("var(--accent-strong)");
+    });
+
+    it("font mono khác chữ tay; mặc định vẫn chữ tay", () => {
+      const { ts } = lay();
+      expect(ts[0].getAttribute("font-family")).toContain("var(--font-hand)");
+      expect(ts[1].getAttribute("font-family")).toContain("var(--font-mono)");
+      expect(ts[1].getAttribute("font-family")).not.toBe(ts[0].getAttribute("font-family"));
+    });
+
+    it("weight 600 → font-weight=600; không có thì không đặt", () => {
+      const { ts } = lay();
+      expect(ts[2].getAttribute("font-weight")).toBe("600");
+      expect(ts[0].getAttribute("font-weight")).toBeNull();
+    });
+
+    it("enter sweep / pop → class fig-sweep / fig-pop kèm animationDelay", () => {
+      const { ts } = lay();
+      expect(ts[3].getAttribute("class")).toContain("fig-sweep");
+      expect(ts[3].style.animationDelay).toBe("0.3s");
+      expect(ts[4].getAttribute("class")).toContain("fig-pop");
+      expect(ts[4].style.animationDelay).toBe("0.6s");
+    });
+
+    it("group enter pop → <g class=fig-pop>; không đổi fig-fall", () => {
+      const { container } = lay();
+      const g = container.querySelector("g.fig-pop") as SVGGElement;
+      expect(g).toBeTruthy();
+      expect(g.style.animationDelay).toBe("1s");
+      expect(container.querySelector("g.fig-fall")).toBeNull();
+    });
+  });
+
   describe("6 hình thẻ 1", () => {
     const hinh = card01.screens.flatMap((s) => (s.kind === "say" ? [s.figure] : []));
     const demNhan = (parts: FigurePart[]): number =>

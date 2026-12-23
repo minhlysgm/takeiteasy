@@ -1,8 +1,8 @@
-export type Tone = "text" | "ink" | "accent"; // → token --text / --ink / --accent
+export type Tone = "text" | "ink" | "accent" | "accent-strong"; // → token --text / --ink / --accent / --accent-strong
 
 /** `at` = giây bắt đầu chuyển động; không có `at` = hiện sẵn, không chuyển động. */
 export type FigurePart =
-  | { kind: "path"; d: string; tone: Tone; solid?: true; at?: number } // nét; solid = tô đặc cùng màu (đồng xu)
+  | { kind: "path"; d: string; tone: Tone; solid?: true; bg?: true; at?: number } // nét; solid = tô đặc cùng màu (đồng xu); bg = tô nền --surface (khung đè lên nét khác)
   | { kind: "fill"; d: string; tone: Tone; opacity: number; at?: number } // mảng tô không viền
   | {
       kind: "text";
@@ -12,10 +12,12 @@ export type FigurePart =
       size: number;
       tone: Tone;
       anchor?: "middle";
+      font?: "mono"; // mặc định chữ tay
+      weight?: 600;
       at?: number;
-      enter?: "slide"; // chỉ có tác dụng khi có `at`; không có `at` thì đứng yên
+      enter?: "slide" | "sweep" | "pop"; // chỉ có tác dụng khi có `at`; không có `at` thì đứng yên
     }
-  | { kind: "group"; enter: "fall"; at: number; parts: FigurePart[] };
+  | { kind: "group"; enter: "fall" | "pop"; at: number; parts: FigurePart[] };
 
 export interface Figure {
   alt: string;
