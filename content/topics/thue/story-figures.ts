@@ -43,18 +43,6 @@ export const figJob: Figure = {
     { kind: "text", text: "quán nhậu", x: 322, y: 218, size: 20, tone: "text", anchor: "middle", at: 4.25, enter: "sweep" },
   ],
 };
-export const figHoi: Figure = {
-  alt: "Minh giơ hai tay thắc mắc, 1 triệu bay đi nộp thuế",
-  crop: { y: 0, h: 260 },
-  parts: [
-    { kind: "path", d: "M92 122 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0", tone: "text", at: 0 },
-    { kind: "path", d: "M110 140 L110 196 M110 158 L84 140 M110 158 L136 140 M110 196 L92 232 M110 196 L128 232", tone: "text", at: 0.2 },
-    { kind: "text", text: "?", x: 110, y: 86, size: 40, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 0.7, enter: "pop" },
-    { kind: "path", d: "M152 152 C184 152 204 142 216 120 M216 120 L203 125 M216 120 L215 134", tone: "accent", at: 1 },
-    { kind: "text", text: "1.000.000đ", x: 262, y: 100, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 1.3, enter: "sweep" },
-    { kind: "text", text: "đi nộp thuế", x: 262, y: 68, size: 20, tone: "text", anchor: "middle", at: 1.5, enter: "sweep" },
-  ],
-};
 export const figQuy: Figure = {
   alt: "Hũ quỹ chung chia tiền ra ba nơi: trường công lập, bệnh viện, cầu đường",
   crop: { y: 0, h: 260 },
@@ -324,7 +312,7 @@ export const figTalk = (bong: string): Figure => ({
   ],
 });
 
-/** Biến thể của figHoi cho bài 2: chưa nhắc tới 1 triệu. */
+/** Minh giơ hai tay thắc mắc (bài 2), chưa nhắc tới 1 triệu. */
 export const figHoiTrong: Figure = {
   alt: "Minh giơ hai tay thắc mắc",
   crop: { y: 0, h: 260 },

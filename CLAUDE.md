@@ -32,8 +32,8 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 
 ## Cấu trúc
 
-- `app/` — route: `/` (thư viện: nhóm → chủ đề + ô tìm, `components/home/Library.tsx`), `/chu-de/[topicId]` (trang chủ đề ba bậc, `components/topic/`), `/chu-de/[topicId]/[cardIndex]` (bài = thẻ chạm), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
-- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/story/` — StoryPlayer, SalaryGame (bài tình huống rẽ nhánh) · `lib/story.ts` · `components/home/` — Library · `lib/search.ts` (tìm chủ đề/bài, gõ không dấu cũng ra) · `content/topics/<chủ đề>/` — dữ liệu thẻ chạm · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
+- `app/` — route: `/` (thư viện: nhóm → chủ đề + ô tìm, `components/home/Library.tsx`), `/chu-de/[topicId]` (trang chủ đề ba bậc, `components/topic/`), `/chu-de/[topicId]/[cardIndex]` (một bài: thẻ chạm hoặc tình huống), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
+- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/story/` — StoryPlayer, SalaryGame (bài tình huống rẽ nhánh) · `lib/story.ts` · `components/home/` — Library · `lib/search.ts` (tìm chủ đề/bài, gõ không dấu cũng ra) · `content/topics/<chủ đề>/` — dữ liệu bài (thẻ chạm, tình huống) · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
 - `components/reader/` — PassageView (màn đọc, phím tắt), AnnotationLayer, ChunkDrawer, SelectionPopup / SelectionDock
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)
@@ -48,6 +48,7 @@ Hướng mới từ 2026-12-17: kiến thức đời sống bằng tiếng Việ
 Quy tắc nội dung thẻ chạm:
 
 1. Mỗi màn một hình + một câu, tối đa 35 tiếng. Một màn một ý.
+   Màn kể của bài tình huống có thể gồm vài câu ngắn, vẫn tối đa 35 tiếng một màn.
 2. Ví dụ có tên quán/tên món/giá thật; số chẵn để cộng trừ nhẩm được.
 3. Khái niệm mới phải trả lời: là gì, có bắt buộc không, tiền đi đâu.
 4. Câu hỏi đặt ở cuối màn trước, chạm rồi mới có câu trả lời.
@@ -57,7 +58,7 @@ Quy tắc nội dung thẻ chạm:
 
 Thêm bài = thêm file nội dung trong `content/topics/<chủ đề>/` **và đăng ký vào `levels[n].lessons` của chủ đề trong `content/topics/index.ts`** (chưa đăng ký thì bài không hiện, test cũng không thấy). Bài có `card` **hoặc** `story`; bài chưa có nội dung thì bỏ trống cả hai, web hiện "đang viết". Test `tests/topics.test.ts` và `e2e/card-figures.spec.ts` tự chạy trên bài đã đăng ký.
 
-Thêm chủ đề = thêm một `Topic` có đúng 3 bậc (`levels`) vào `groups[n].topics` của `content/topics/index.ts`; chủ đề đang viết tối đa 5; bài không có `card` hiện "đang viết".
+Thêm chủ đề = thêm một `Topic` có đúng 3 bậc (`levels`) vào `groups[n].topics` của `content/topics/index.ts`; chủ đề đang viết tối đa 5; bài không có `card` lẫn `story` hiện "đang viết".
 
 Từ ngữ (trên web ↔ code):
 
