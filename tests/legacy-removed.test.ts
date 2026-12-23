@@ -1,0 +1,70 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+// Phần đọc sách tiếng Anh đã gỡ hẳn — test này giữ cho nó không quay lại.
+const ROOT = join(__dirname, "..");
+
+export const REMOVED_PATHS: string[] = [
+  "app/sach",
+  "app/read",
+  "app/api/lookup",
+  "components/reader",
+  "components/shelf",
+  "content/books",
+  "content/types.ts",
+  "lib/annotate.ts",
+  "lib/content.ts",
+  "lib/hints.ts",
+  "lib/lookupClient.ts",
+  "lib/lookupTypes.ts",
+  "lib/motion.ts",
+  "lib/passageIndex.ts",
+  "lib/progress.ts",
+  "lib/readPassages.ts",
+  "lib/selection.ts",
+  "lib/speech.ts",
+  "lib/useCloseOnFocusOut.ts",
+  "lib/useHideOnScroll.ts",
+  "lib/useTextSelection.ts",
+  "lib/useTypingText.ts",
+  "lib/sketchSeen.ts",
+  "lib/audio",
+  "lib/server",
+  "lib/sketch",
+  "public/audio",
+  "scripts/audio",
+  "scripts/content",
+];
+
+export const REMOVED_DEPS: string[] = [
+  "@anthropic-ai/sdk",
+  "@upstash/redis",
+  "zod",
+  "rough-notation",
+  "roughjs",
+  "server-only",
+  "tsx",
+];
+
+const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  scripts?: Record<string, string>;
+};
+
+describe("phần đọc sách tiếng Anh đã gỡ", () => {
+  it.each(REMOVED_PATHS)("%s không còn", (p) => {
+    expect(existsSync(join(ROOT, p))).toBe(false);
+  });
+
+  it.each(REMOVED_DEPS)("thư viện %s không còn trong package.json", (dep) => {
+    expect(pkg.dependencies ?? {}).not.toHaveProperty(dep);
+    expect(pkg.devDependencies ?? {}).not.toHaveProperty(dep);
+  });
+
+  it("script audio và content không còn", () => {
+    expect(pkg.scripts?.audio).toBeUndefined();
+    expect(pkg.scripts?.content).toBeUndefined();
+  });
+});
