@@ -14,7 +14,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 | thue-03 | 2 | tình huống | Làm thêm 10 triệu, sao về có 9? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-03.ts` |
 | thue-04 | 3 | tình huống | Cuối năm: uỷ quyền hay tự quyết toán? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-04.ts` |
 | thue-05 | 2 | thẻ chạm | Tăng lương mà nhảy bậc thuế, có bị lỗ không? | ⑦ trên web | 2026-12-23 | 0b640fd | `content/topics/thue/card-05.ts` |
-| thue-06 | 3 | thẻ chạm | Nuôi mẹ ở quê, có được bớt thuế không? | ④ nháp | | | `content/topics/thue/card-06.ts` |
+| thue-06 | 3 | thẻ chạm | Nuôi mẹ ở quê, có được bớt thuế không? | ⑥ soát | | | `content/topics/thue/card-06.ts` |
 
 Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-figures.ts`. Commit là commit merge vào `main`.
 
@@ -43,6 +43,7 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
 - Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "đăng ký người phụ thuộc" cho bậc 3) · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
   · 2026-12-23 ③ tra luật xong (`thue-06-luat-goc.md`; Claude đọc lại NĐ 253 Điều 48 khoản 2 trong bản Công báo) · ③ Minh chọn
   ba sửa theo luật (dưới) · 2026-12-23 ④ nháp: 8 màn kể + trò phiếu lương, verify xanh (vitest 359 / e2e 155, e2e chạy cổng 3107 vì 3000 bận)
+  · 2026-12-23 ⑤ Minh: "ổn rồi", không sửa chữ · 2026-12-23 ⑥ soát: đọc lại 8 màn, verify xanh (vitest 359 / e2e 155); Minh dặn soát xong lên web luôn
 - Sửa theo luật (Minh chọn 2026-12-23): màn 1 bỏ số lương 20 triệu (lương 20 tr chỉ ra phần tính thuế ~2,4 tr), màn 4 nói
   thẳng phần tính thuế 16,2 tr; tiền gửi mẹ 3 tr → 2 tr (3 tr là đúng ngưỡng thu nhập); màn 2 bỏ "vợ chồng", nói ngưỡng
   bình quân ≤ 3 tr/tháng (TT 87/2026 Điều 3 khoản 1); màn 7 "giấy ủy quyền" + căn cước mẹ + giấy khai sinh, làm một lần, bỏ
