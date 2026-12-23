@@ -10,7 +10,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 | id | bậc | kiểu | tên bài | trạng thái | ngày lên web | commit | file |
 |---|---|---|---|---|---|---|---|
 | gross-net-01 | 1 | tình huống | Deal lương 20 triệu, là 20 triệu nào? | ⑦ trên web | 2026-12-23 | 9c3c3f8 | `content/topics/gross-net/story-01.ts` |
-| gross-net-02 | 2 | tình huống | Ghi lương bảo hiểm 6 triệu, mình mất gì? | ④ nháp | | | `content/topics/gross-net/story-02.ts` |
+| gross-net-02 | 2 | tình huống | Ghi lương bảo hiểm 6 triệu, mình mất gì? | ⑥ soát | | | `content/topics/gross-net/story-02.ts` |
 
 ## Bài đang làm
 
@@ -38,7 +38,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
   sàn lương đóng bảo hiểm = lương tối thiểu vùng (6 triệu có trên sàn vùng I không); trợ cấp thất nghiệp 60% bình quân,
   trần, số tháng hưởng (Luật Việc làm 74/2025); phần công ty đóng 21% (+ tai nạn lao động); lương hưu tính trên bình
   quân tiền lương đóng; HR làm vậy có trái luật không, phạt gì (chỉ nói nếu luật ghi rõ).
-- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (ý a, giữ 6 triệu) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong (`docs/content/gross-net/gross-net-02-luat-goc.md`): ghi 14 triệu là "phụ cấp" để đóng trên 6 triệu = trốn đóng (Luật BHXH Điều 39.1.c), người lao động đồng ý cũng bị phạt 500.000–1 triệu (NĐ 283/2026 Điều 48.2.a); công ty bớt ~3 triệu/tháng (21,5%), >70 triệu/2 năm; trợ cấp thất nghiệp 3 tháng, hụt 25,2 triệu — hỏi Minh đổi mạch kết · 2026-12-23 Minh chọn A: thêm màn "trốn đóng", kết không phán · 2026-12-23 ④ tạo nhánh `bai/gross-net-02` · 2026-12-23 ④ nháp 17 màn; màn w2 ghi "hơn 21%" thay 21,5% (từ 01/02/2027 phần công ty là 21,3%, NĐ 424/2026) · 2026-12-23 ④ gửi link Preview https://takeiteasy-r9f8c5ecm-minhly-3677s-projects.vercel.app/chu-de/gross-net/2
+- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (ý a, giữ 6 triệu) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong (`docs/content/gross-net/gross-net-02-luat-goc.md`): ghi 14 triệu là "phụ cấp" để đóng trên 6 triệu = trốn đóng (Luật BHXH Điều 39.1.c), người lao động đồng ý cũng bị phạt 500.000–1 triệu (NĐ 283/2026 Điều 48.2.a); công ty bớt ~3 triệu/tháng (21,5%), >70 triệu/2 năm; trợ cấp thất nghiệp 3 tháng, hụt 25,2 triệu — hỏi Minh đổi mạch kết · 2026-12-23 Minh chọn A: thêm màn "trốn đóng", kết không phán · 2026-12-23 ④ tạo nhánh `bai/gross-net-02` · 2026-12-23 ④ nháp 17 màn; màn w2 ghi "hơn 21%" thay 21,5% (từ 01/02/2027 phần công ty là 21,3%, NĐ 424/2026) · 2026-12-23 ④ gửi link Preview https://takeiteasy-r9f8c5ecm-minhly-3677s-projects.vercel.app/chu-de/gross-net/2 · 2026-12-23 ⑤ Minh: "ổn", không sửa câu nào · 2026-12-23 ⑥ soát: verify xanh (vitest 333, e2e 136), smoke Preview 6/6, chờ Minh duyệt
 
 ## Chữ Minh — đừng sửa
 
