@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { story02 } from "@/content/topics/thue/story-02";
 import { story03 } from "@/content/topics/thue/story-03";
 import { story04 } from "@/content/topics/thue/story-04";
+import { card05 } from "@/content/topics/thue/card-05";
 import type { Story } from "@/content/topics/types";
 import { drawEndMs, screenById } from "@/lib/story";
 import { goToScreen, openCard } from "./tap-helpers";
@@ -164,7 +165,7 @@ test.describe("giảm chuyển động", () => {
     for (const [path, s, title, level] of [
       ["/chu-de/thue/2", story02, "Thuế là gì, sao tui phải đóng?", 1],
       ["/chu-de/thue/3", story03, "Làm thêm 10 triệu, sao về có 9?", 2],
-      ["/chu-de/thue/4", story04, "Cuối năm: uỷ quyền hay tự quyết toán?", 3],
+      ["/chu-de/thue/5", story04, "Cuối năm: uỷ quyền hay tự quyết toán?", 3],
     ] as const) {
       await openStory(page, path);
       await expect(story(page)).toHaveAttribute("data-screen", s.start);
@@ -262,7 +263,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("T22 bài 4: lối uỷ quyền, lối tự làm, lối hỏi lại — cả ba tới trò cuối", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
     await through(page, ["whyA", "endA"]);
@@ -270,14 +271,14 @@ test.describe("giảm chuyển động", () => {
     await next(page, "game");
     await expect(page.getByRole("heading", { level: 1, name: "Còn lương của bạn thì sao?" })).toBeVisible();
 
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ để em tự làm.”", "r2b");
     await through(page, ["whyB", "hB", "endB"]);
     await expect(page.getByTestId("figure")).toContainText("+1.000.000đ");
     await next(page, "game");
 
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Tự làm có khó không chị?”", "e1");
     await next(page, "c2b");
@@ -291,7 +292,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("whyA: dòng 'Thuế thật: 0 đồng.' in đậm, các dòng khác không", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
     await next(page, "whyA");
@@ -303,7 +304,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("T23 + RF3 trò cuối: bốn mức lương; 'quay lại chọn nhánh kia' rồi '← trước' về màn chị nhân sự", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ để em tự làm.”", "r2b");
     await through(page, ["whyB", "hB", "endB", "game"]);
@@ -336,7 +337,7 @@ test.describe("giảm chuyển động", () => {
     await back(page, "q0");
   });
 
-  test("T24 xem hết bốn bài: trang chủ đề 3/3 bậc, ba số bậc ✓; thư viện tô đặc ba ô", async ({ page }) => {
+  test("T24 xem hết năm bài: trang chủ đề 3/3 bậc, ba số bậc ✓; thư viện tô đặc ba ô", async ({ page }) => {
     await openCard(page);
     await goToScreen(page, 7);
     await page.getByRole("button", { name: "xong" }).click();
@@ -360,9 +361,15 @@ test.describe("giảm chuyển động", () => {
     await settled(page);
     await page.getByRole("button", { name: "xong" }).click();
     await expect(page).toHaveURL(TOPIC);
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 1/3 bậc"); // bậc 2 còn bài 4
+
+    await openCard(page, "/chu-de/thue/4");
+    await goToScreen(page, card05.screens.length);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
     await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 2/3 bậc");
 
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ để em tự làm.”", "r2b");
     await through(page, ["whyB", "hB", "endB", "game"]);
@@ -392,7 +399,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("T25 'nguồn': dòng nguồn + ngày kiểm lại; Esc đóng, focus về nút; tấm mở thì phím mũi tên không đổi màn", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await next(page, "q0");
     const btn = page.getByRole("button", { name: "nguồn" });
     await btn.click();
@@ -434,7 +441,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("T13 màn endA bài 4 (strong): cả câu in đậm 600", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
     await through(page, ["whyA", "endA"]);
@@ -443,7 +450,7 @@ test.describe("giảm chuyển động", () => {
   });
 
   test("vùng đọc salary-live có mặt ngay khi vào màn trò cuối, trước khi chọn mức lương", async ({ page }) => {
-    await openStory(page, "/chu-de/thue/4");
+    await openStory(page, "/chu-de/thue/5");
     await through(page, ["q0", "s4", "c2"]);
     await choose(page, "“Dạ để em tự làm.”", "r2b");
     await through(page, ["whyB", "hB", "endB"]);

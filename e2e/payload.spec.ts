@@ -53,7 +53,7 @@ test("TC10 bài 1 không mang lời bài 4; bài 4 không mang lời bài 1", as
   expect(contains(one.text, CARD_01), "bài 1 phải có lời của chính nó").toBe(true);
   expect(contains(one.text, STORY_04), `bài 1 chứa "${STORY_04}"`).toBe(false);
 
-  const four = await payload(page, "/chu-de/thue/4");
+  const four = await payload(page, "/chu-de/thue/5");
   expect(contains(four.text, STORY_04), "bài 4 phải có lời của chính nó").toBe(true);
   expect(contains(four.text, CARD_01), `bài 4 chứa câu đầu bài 1`).toBe(false);
 });

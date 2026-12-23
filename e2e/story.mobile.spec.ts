@@ -12,7 +12,7 @@ const heights = (page: Page, testId: string) =>
 
 test("320px: màn kể, màn chọn, trò cuối không tràn ngang; phương án và bốn nút lương cao ≥ 44px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  await openStory(page, "/chu-de/thue/4");
+  await openStory(page, "/chu-de/thue/5");
   expect(await sideways(page), "màn kể n0").toBeLessThanOrEqual(0);
   await through(page, ["q0", "s4", "c2"]);
   await settled(page);
@@ -52,7 +52,7 @@ test("320px bài 3: màn có lời dài nhất không tràn ngang, mọi nút ch
 
 test("A + B + D: điện thoại thấp (375×667) — trò cuối còn nội dung bên dưới thì có vệt mờ; chạm không dính hover; nút lương không nhảy viền", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  await openStory(page, "/chu-de/thue/4");
+  await openStory(page, "/chu-de/thue/5");
   await through(page, ["q0", "s4", "c2"]);
   await choose(page, "“Dạ để em tự làm.”", "r2b");
   await through(page, ["whyB", "hB", "endB", "game"]);

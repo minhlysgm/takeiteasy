@@ -22,14 +22,15 @@ test("TC9 trang chủ đề Thuế: tên, bậc, bài", async ({ page }) => {
   for (const [id, n, count, minutes] of [
     ["thue-02", 2, "6 màn", 2],
     ["thue-03", 3, "9 màn", 3],
-    ["thue-04", 4, "8–11 màn", 3],
+    ["thue-05", 4, "8 màn", 2],
+    ["thue-04", 5, "8–11 màn", 3],
   ] as const) {
     const l = page.locator(`[data-lesson="${id}"]`);
     await expect(l).not.toContainText("đang viết");
     await expect(l).toContainText(`${count} · chừng ${minutes} phút`);
     await expect(l.getByRole("link", { name: "bắt đầu →" })).toHaveAttribute("href", `/chu-de/thue/${n}`);
   }
-  await expect(page.getByText("quỹ chung · thuế thu nhập cá nhân · khấu trừ thuế · tạm tính · quyết toán thuế · hoàn thuế")).toBeVisible();
+  await expect(page.getByText("quỹ chung · thuế thu nhập cá nhân · khấu trừ thuế · tạm tính · quyết toán thuế · hoàn thuế · biểu thuế lũy tiến từng phần · thu nhập tính thuế")).toBeVisible();
   const next = page.locator('[data-testid="topic-row"][data-topic="bhxh"]');
   await expect(next).toHaveAttribute("data-state", "draft");
   await expect(next).toContainText("chủ đề 2/5");
@@ -74,7 +75,7 @@ test("nút ‹ ở trang chủ đề về thư viện", async ({ page }) => {
 
 for (const [path, to] of [
   ["/chu-de/bhxh", HOME], ["/chu-de/khong-co", HOME], ["/chu-de/abc/1", HOME], ["/chu-de/bhxh/1", HOME],
-  ["/chu-de/thue/5", TOPIC], ["/chu-de/thue/9", TOPIC], ["/chu-de/thue/x", TOPIC],
+  ["/chu-de/thue/6", TOPIC], ["/chu-de/thue/9", TOPIC], ["/chu-de/thue/x", TOPIC],
   ["/chu-de/thue/01", TOPIC], ["/chu-de/thue/0", TOPIC], ["/chu-de/thue/1.0", TOPIC],
 ] as const) {
   test(`TC13 đường dẫn ${path} được đưa về đúng chỗ`, async ({ page }) => {
