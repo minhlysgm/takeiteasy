@@ -5,10 +5,11 @@
 
 ## Đang làm
 
-**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑤ Build** (Minh "ok" 2026-12-23)
+**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑥ — chờ Minh chọn mục sửa** (verify xanh: vitest 695 · e2e 366; commit 8b5fe30)
 
 - ② Kết quả tra (23/12/2026): tới 14/12/2026 chưa có nghị quyết/nghị định gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026; Chính phủ mới giao Bộ Tài chính nghiên cứu, NQ 353/NQ-CP) → từ 01/01/2027 về 10% (khoản 3 Điều 9 Luật 48/2024/QH15). Không đổi bộ số; chỉ sửa dòng nguồn 3 + `checkedOn` của `content/topics/thue/card-01.ts`.
 - Tiêu chí: (1) Khi mở tấm nguồn thẻ 1 thì thấy ngày kiểm 23/12/2026. (2) Khi đọc dòng thuế 10% thì thấy mức 8% chỉ tới hết 31/12/2026, chưa có văn bản gia hạn, từ 01/01/2027 về lại 10%.
+- ⑥ review opus: (1 ✅) tin chỉ chắc tới 14/12 mà câu ghi "tới ngày kiểm" (23/12) → ghi thẳng "Tới 14/12/2026"; (2 ✅) câu mượt hơn: "Thuế 10%: Điều 9, Luật Thuế giá trị gia tăng 48/2024/QH15. Mức giảm còn 8% (Nghị quyết 204/2025/QH15) áp dụng tới hết 31/12/2026. Tới 14/12/2026 chưa có văn bản nào gia hạn, nên từ 01/01/2027 trà sữa về lại thuế 10%."; (3 ✅) thêm backlog "đầu 01/2027 tra lại lần cuối". "ok" = làm cả ba → verify → push → Preview → smoke → ⑦.
 - Việc của Minh (từ backlog 0a): nhìn hoá đơn KOI thật, bấm thử thẻ trên iPhone thật. Nếu sau này Quốc hội gia hạn 8% → mở lại task đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000).
 
 ## Backlog
