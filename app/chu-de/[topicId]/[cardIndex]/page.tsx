@@ -25,7 +25,8 @@ export default async function CardPage({ params }: Props) {
   const found = getLesson(topicId, cardIndex);
   if (!found) redirect(`/chu-de/${topicId}`);
   const { card, story, title } = found.lesson;
-  if (card) return <TapCard topic={found.topic} card={card} level={found.level} />;
-  if (story) return <StoryPlayer topic={found.topic} story={story} level={found.level} title={title} />;
+  const slim = { id: found.topic.id, title: found.topic.title }; // chỉ gửi xuống trình duyệt phần client cần
+  if (card) return <TapCard topic={slim} card={card} level={found.level} />;
+  if (story) return <StoryPlayer topic={slim} story={story} level={found.level} title={title} />;
   redirect(`/chu-de/${topicId}`);
 }
