@@ -94,5 +94,15 @@ describe("nền rê chuột (--hover): chữ trong ô/nút khi rê vẫn đọc 
         expect(contrast(t[fg], t.hover)).toBeGreaterThanOrEqual(4.5);
       });
     }
+    // Quy tắc: chữ --muted / --ink trong ô có hover:bg-hover phải đổi khi rê (group-hover:text-text / text-ink-strong)
+    it(`${name}: --ink-strong trên --hover ≥ 4.5:1 (chữ viết tay trong ô chủ đề khi rê)`, () => {
+      expect(contrast(t["ink-strong"], t.hover)).toBeGreaterThanOrEqual(4.5);
+    });
+    if (name === "light") {
+      it("light: --muted và --ink trên --hover < 4.5:1 → trong ô rê chuột phải đổi sang --text / --ink-strong", () => {
+        expect(contrast(t.muted, t.hover)).toBeLessThan(4.5);
+        expect(contrast(t.ink, t.hover)).toBeLessThan(4.5);
+      });
+    }
   }
 });

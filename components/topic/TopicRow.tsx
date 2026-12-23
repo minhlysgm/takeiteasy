@@ -58,7 +58,7 @@ export function TopicRow({
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="text-[12px] text-muted group-hover:text-text">{label}</span>
         <span className="text-[18px] font-semibold leading-[1.35] text-bright">{topic.title}</span>
-        <span className="font-hand text-[19px] leading-[1.3] text-ink">{topic.hook}</span>
+        <span className="font-hand text-[19px] leading-[1.3] text-ink group-hover:text-ink-strong">{topic.hook}</span>
         {done && (
           <span className="mt-1 flex flex-wrap items-center gap-[5px] text-[12px] text-muted group-hover:text-text">
             {done.map((on, i) => (

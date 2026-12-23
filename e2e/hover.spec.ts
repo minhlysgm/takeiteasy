@@ -7,6 +7,7 @@ test.use({ reducedMotion: "reduce" });
 const LIGHT_HOVER = "rgb(227, 214, 185)";
 const DARK_HOVER = "rgb(24, 42, 38)";
 const LIGHT_TEXT = "rgb(68, 64, 60)";
+const LIGHT_INK_STRONG = "rgb(146, 64, 14)";
 
 const bg = (el: ReturnType<Page["locator"]>) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
 
@@ -22,6 +23,9 @@ test.describe("nền sáng", () => {
     await row.hover();
     await expect.poll(() => bg(row)).toBe(LIGHT_HOVER);
     await expect.poll(() => sub.evaluate((e) => getComputedStyle(e).color)).toBe(LIGHT_TEXT);
+    // câu viết tay (--ink) sang --ink-strong để vẫn ≥ 4.5:1 trên nền rê chuột
+    const hook = row.locator("span.font-hand").first();
+    await expect.poll(() => hook.evaluate((e) => getComputedStyle(e).color)).toBe(LIGHT_INK_STRONG);
   });
 
   test("nút phương án ở màn c1 bài 3: rê chuột cùng nền --hover", async ({ page }) => {
