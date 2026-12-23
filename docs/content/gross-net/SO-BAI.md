@@ -36,12 +36,12 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
   7. Kết bằng lời kể: Minh đọc dòng "Mức lương: … (gross)" trong hợp đồng, lần này biết là 20 triệu nào.
 - Khái niệm mới: lương gross, lương net, bảo hiểm bắt buộc (phần người lao động đóng), giảm trừ bản thân.
 - Minh chọn câu n3 (2026-12-23): "lương trên hợp đồng cao hơn 2,6 triệu" (thay "công ty trả thêm 2,6 triệu", vì công ty còn đóng 21% bảo hiểm phần riêng).
-- Nhánh: `bai/gross-net-01` · link Preview: (sau push)
+- Nhánh: `bai/gross-net-01` · link Preview: https://takeiteasy-9rrudlcdb-minhly-3677s-projects.vercel.app/chu-de/gross-net/1
 - Con số cần tra: tỷ lệ người lao động đóng BHXH 8% · BHYT 1,5% · BHTN 1%; mức giảm trừ 15,5 triệu/tháng và thuế
   suất 5% bậc 1 (đã đọc gốc ở `docs/superpowers/specs/2026-12-23-thue-dot-2-luat-goc.md`, kiểm còn đúng cho 2027);
   trần lương đóng bảo hiểm (20 tháng lương cơ sở) để chắc 20–22,6 triệu không chạm trần; giả định không có người phụ
   thuộc, lương đóng bảo hiểm = lương gross. → kết quả ở `docs/content/gross-net/gross-net-01-luat-goc.md`
-- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (bậc 1, không thêm nhánh bảo hiểm) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong, số khớp; hỏi Minh câu "trả thêm 2,6 triệu" · 2026-12-23 ④ nháp trên nhánh `bai/gross-net-01` (17 màn, hình riêng `content/topics/gross-net/story-figures.ts`)
+- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý (bậc 1, không thêm nhánh bảo hiểm) · 2026-12-23 ③ bắt đầu tra luật · 2026-12-23 ③ tra xong, số khớp; hỏi Minh câu "trả thêm 2,6 triệu" · 2026-12-23 ④ nháp trên nhánh `bai/gross-net-01` (17 màn, hình riêng `content/topics/gross-net/story-figures.ts`) · 2026-12-23 ④ gửi link Preview cho Minh
 
 ## Chữ Minh — đừng sửa
 
