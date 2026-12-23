@@ -187,8 +187,8 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
           )}
         </div>
 
-        <footer className="h-16 flex-none border-t border-line">
-          <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
+        <footer className="flex-none border-t border-line pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto flex h-16 w-full max-w-[440px] items-center justify-between px-4">
             <button type="button" onClick={back} className={`${BTN} border-line text-bright hover:border-muted`}>
               ← trước
             </button>

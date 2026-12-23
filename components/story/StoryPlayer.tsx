@@ -295,8 +295,8 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
           )}
         </div>
 
-        <footer className="h-16 flex-none border-t border-line">
-          <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
+        <footer className="flex-none border-t border-line pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto flex h-16 w-full max-w-[440px] items-center justify-between px-4">
             <button
               type="button"
               onClick={back}

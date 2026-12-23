@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Patrick_Hand } from "next/font/google";
 import { SKETCH_SEEN_BOOT_SCRIPT } from "@/lib/sketchSeen";
 import "@/lib/theme.css";
@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   title: "Người thú vị — ai cũng biết, ít người hiểu",
   description: "Những khái niệm ai cũng nghe mà ít người hiểu, giải thích bằng hình vẽ và con số thật.",
 };
+
+// viewport-fit=cover: để iPhone cho vẽ tới sát đáy, chân trang tự chừa vạch home bằng safe-area-inset-bottom
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
