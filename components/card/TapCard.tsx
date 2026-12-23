@@ -5,6 +5,7 @@ import type { Card, Topic } from "@/content/topics/types";
 import type { LevelNo } from "@/lib/levels";
 import { markCardDone } from "@/lib/cardsDone";
 import { Figure } from "./Figure";
+import { PayslipGame } from "./PayslipGame";
 import { PickGame } from "./PickGame";
 import { SourceSheet } from "./SourceSheet";
 import { TopBar } from "./TopBar";
@@ -53,7 +54,7 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
 
   // Vào màn trò chơi mà focus rơi về body (vd. Enter trên lớp chạm, lớp đó bị gỡ) → đưa focus vào tiêu đề trò chơi.
   useEffect(() => {
-    if (screen.kind !== "pick") return;
+    if (screen.kind === "say") return;
     const a = document.activeElement;
     if (!a || a === document.body) gameTitleRef.current?.focus({ preventScroll: true });
   }, [screen.kind]);
@@ -89,6 +90,8 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      // Đang gõ trong ô số của trò (phiếu lương): mũi tên chỉ dời con trỏ, không đổi màn
+      if (e.target instanceof HTMLInputElement) return;
       if (sourceOpen) {
         // Tấm nguồn đang mở: chỉ Escape có tác dụng, phím mũi tên không đổi màn
         if (e.key === "Escape") setSourceOpen(false);
@@ -162,7 +165,9 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
                     </>
                   ) : screen.kind === "pick" ? (
                     <PickGame screen={screen} settling={settling} titleRef={gameTitleRef} />
-                  ) : null /* payslip: Task 3 */}
+                  ) : (
+                    <PayslipGame screen={screen} settling={settling} titleRef={gameTitleRef} />
+                  )}
                 </div>
               </div>
 
