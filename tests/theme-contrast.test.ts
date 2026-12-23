@@ -86,3 +86,13 @@ describe("màu nhấn (--accent) và màu mực (--ink) đọc được, tách b
     });
   }
 });
+
+describe("nền rê chuột (--hover): chữ trong ô/nút khi rê vẫn đọc được", () => {
+  for (const [name, t] of Object.entries(themes)) {
+    for (const fg of ["text", "bright", "accent-strong"]) {
+      it(`${name}: --${fg} trên --hover ≥ 4.5:1`, () => {
+        expect(contrast(t[fg], t.hover)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});

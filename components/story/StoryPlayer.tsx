@@ -62,9 +62,6 @@ function firstEntryTime(): number {
 
 const liveText = (s: StoryScreen) => (s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : "");
 
-/** Có hover thật (chuột) mới đổi nền — trên cảm ứng :hover dính sau cú chạm. */
-const HOVER_BG = "[@media(hover:hover)]:hover:bg-accent-soft";
-
 /**
  * Trình chơi bài tình huống: đồ thị các màn (kể / chọn / trò cuối), "← trước" lùi theo đúng đường đã đi.
  * Màn kể: chạm lúc hình còn đang vẽ thì hiện đủ ngay, chạm lần nữa mới sang màn kế.
@@ -262,7 +259,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                           data-testid="story-option"
                           onClick={() => choose(o.to)}
                           onKeyDown={ignoreRepeat}
-                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none ${HOVER_BG}`}
+                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover`}
                         >
                           {o.label}
                         </button>
@@ -324,7 +321,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                 type="button"
                 onClick={end ? done : advance}
                 onKeyDown={ignoreRepeat}
-                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong ${HOVER_BG}`}
+                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover`}
               >
                 {end ? "xong" : "tiếp →"}
               </button>

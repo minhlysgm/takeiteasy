@@ -52,11 +52,11 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
       data-testid="lesson-hit"
       data-lesson={lesson.id}
       data-state="open"
-      className={`${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft`}
+      className={`group ${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover`}
     >
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <span className="text-[12px] text-muted">{label}</span>
+        <span className="text-[12px] text-muted group-hover:text-text">{label}</span>
         <span className="text-[16.5px] font-semibold leading-[1.45] text-bright [overflow-wrap:anywhere]">
           {lesson.title}
         </span>
@@ -195,7 +195,7 @@ export function Library({ groups, suggestions }: { groups: GroupSummary[]; sugge
                     setQ(s);
                     inputRef.current?.focus();
                   }}
-                  className="min-h-9 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
+                  className="min-h-11 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover"
                 >
                   {s}
                 </button>

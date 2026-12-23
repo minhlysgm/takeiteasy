@@ -2,9 +2,6 @@
 import { useState, type Ref } from "react";
 import type { StoryGame } from "@/content/topics/types";
 
-/** Có hover thật (chuột) mới đổi nền — trên cảm ứng :hover dính sau cú chạm. */
-const HOVER_BG = "[@media(hover:hover)]:hover:bg-accent-soft";
-
 /**
  * Trò cuối của tình huống: chọn mức lương gần mình nhất, so "tự quyết toán" với "uỷ quyền".
  * `settling` = vừa tới màn (cú chạm dồn từ màn trước) → lờ mọi cú bấm trong trò.
@@ -50,7 +47,7 @@ export function SalaryGame({
               className={`min-h-[52px] min-w-0 touch-manipulation break-words border-[1.5px] px-1 text-[14px] leading-[1.3] transition-colors duration-150 motion-reduce:transition-none ${
                 on
                   ? "border-accent bg-accent-soft text-bright ring-1 ring-inset ring-accent"
-                  : `border-muted bg-surface text-text ${HOVER_BG}`
+                  : `border-muted bg-surface text-text hover:bg-hover`
               }`}
             >
               {o.label}
@@ -88,7 +85,7 @@ export function SalaryGame({
         onClick={() => {
           if (!settling) onAgain();
         }}
-        className={`mt-1 min-h-[48px] w-full touch-manipulation border border-line bg-transparent px-4 py-[10px] text-left text-[14.5px] leading-[1.6] text-text transition-colors duration-150 motion-reduce:transition-none ${HOVER_BG}`}
+        className={`mt-1 min-h-[48px] w-full touch-manipulation border border-line bg-transparent px-4 py-[10px] text-left text-[14.5px] leading-[1.6] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover`}
       >
         <span aria-hidden="true">↺ </span>
         {screen.again.label}
