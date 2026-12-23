@@ -11,9 +11,9 @@ const dots = (n: number | string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, 
 const DEFAULT_GROSS = "20000000";
 const MAX_DEPENDENTS = 9;
 
-const LABEL = "text-[13px] leading-[1.5] text-muted";
+const LABEL = "text-[13px] leading-[1.5] text-muted [text-wrap:pretty]";
 const STEP_BTN =
-  "flex h-12 w-12 flex-none touch-manipulation items-center justify-center border-[1.5px] border-muted bg-transparent text-[20px] font-semibold text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover disabled:border-line disabled:text-muted disabled:hover:bg-transparent";
+  "flex h-12 w-12 flex-none touch-manipulation items-center justify-center border-[1.5px] border-muted bg-transparent text-[20px] font-semibold text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover aria-disabled:border-line aria-disabled:text-muted aria-disabled:hover:bg-transparent aria-disabled:active:bg-transparent";
 
 /**
  * Ô số tiền: `value` là chuỗi chữ số đã gõ (tối đa 10, trống = phiếu tính như 0), hiện kèm dấu chấm ngăn nghìn.
@@ -24,15 +24,16 @@ function MoneyField({
   value,
   onChange,
   ignore,
+  id,
   children,
 }: {
   label: string;
   value: string;
   onChange: (digits: string) => void;
   ignore: boolean;
+  id: string;
   children?: ReactNode;
 }) {
-  const id = useId();
   const own = useRef<HTMLInputElement>(null);
   const caret = useRef<number | null>(null); // số chữ số trước con trỏ, chờ đặt lại sau khi hiện số mới
   const text = dots(value);
@@ -89,7 +90,7 @@ function Row({ label, value, testId, strong }: { label: string; value: number; t
   return (
     <div className={`flex flex-wrap justify-between gap-x-3 text-[14.5px] leading-[1.5] ${strong ? "text-bright" : "text-text"}`}>
       <span>{label}</span>
-      <span data-testid={testId} className="tabular-nums">
+      <span data-testid={testId} className="ml-auto text-right tabular-nums">
         {dots(value)}
       </span>
     </div>
@@ -117,6 +118,8 @@ export function PayslipGame({
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
 
+  const grossId = useId();
+  const baseId = useId();
   const depId = useId();
   const shownBase = linked ? gross : base;
   const grossVnd = digitsOnly(gross);
@@ -137,11 +140,12 @@ export function PayslipGame({
       >
         {screen.title}
       </h1>
-      <p className="text-[14px] leading-[1.65] text-text">{screen.hint}</p>
+      <p className="text-[14px] leading-[1.65] text-text [text-wrap:pretty]">{screen.hint}</p>
 
-      <MoneyField label="Lương gross (trên hợp đồng), đồng/tháng" value={gross} onChange={setGross} ignore={settling} />
+      <MoneyField id={grossId} label="Lương gross (trên hợp đồng), đồng/tháng" value={gross} onChange={setGross} ignore={settling} />
 
       <MoneyField
+        id={baseId}
         label="Lương đóng bảo hiểm, đồng/tháng"
         value={shownBase}
         onChange={(v) => {
@@ -155,7 +159,12 @@ export function PayslipGame({
         ) : (
           <button
             type="button"
-            onClick={() => !settling && setLinked(true)}
+            onClick={() => {
+              if (settling) return;
+              setLinked(true);
+              // nút ↺ sắp biến mất → đưa tiêu điểm về ô lương đóng bảo hiểm, đừng để rơi về <body>
+              document.getElementById(baseId)?.focus({ preventScroll: true });
+            }}
             className="min-h-[44px] self-start touch-manipulation bg-transparent px-1 text-[13px] text-accent-strong underline underline-offset-4 transition-colors duration-150 motion-reduce:transition-none hover:text-bright"
           >
             ↺ cho bằng lương gross
@@ -171,7 +180,7 @@ export function PayslipGame({
           <button
             type="button"
             aria-label="bớt một người phụ thuộc"
-            disabled={dependents === 0}
+            aria-disabled={dependents === 0 ? "true" : undefined}
             onClick={() => stepDependents(-1)}
             className={STEP_BTN}
           >
@@ -187,7 +196,7 @@ export function PayslipGame({
           <button
             type="button"
             aria-label="thêm một người phụ thuộc"
-            disabled={dependents === MAX_DEPENDENTS}
+            aria-disabled={dependents === MAX_DEPENDENTS ? "true" : undefined}
             onClick={() => stepDependents(1)}
             className={STEP_BTN}
           >
@@ -217,8 +226,17 @@ export function PayslipGame({
           </span>
         </div>
         <p data-testid="slip-taxline" className="mt-[6px] text-[13px] leading-[1.6] text-muted [overflow-wrap:anywhere]">
-          Phần tính thuế: {dots(grossVnd)} − bảo hiểm {dots(p.insurance)} − giảm trừ {dots(p.deduction)} ={" "}
-          {dots(p.taxable)} → {p.topRate > 0 ? `thuế cao nhất ${p.topRate}%` : "chưa tới mức chịu thuế"}
+          Phần tính thuế: <span className="whitespace-nowrap">{dots(grossVnd)}</span>{" "}
+          <span className="whitespace-nowrap">− bảo hiểm {dots(p.insurance)}</span>{" "}
+          <span className="whitespace-nowrap">− giảm trừ {dots(p.deduction)}</span>{" "}
+          {p.taxable > 0 ? (
+            <>
+              <span className="whitespace-nowrap">= {dots(p.taxable)}</span>{" "}
+              <span className="whitespace-nowrap">→ thuế cao nhất {p.topRate}%</span>
+            </>
+          ) : (
+            <span className="whitespace-nowrap">→ chưa tới mức chịu thuế</span>
+          )}
         </p>
         {p.capped && (
           <p data-testid="slip-cap" className="text-[13px] leading-[1.6] text-ink">
@@ -232,7 +250,7 @@ export function PayslipGame({
         )}
       </div>
 
-      <p className="text-[12.5px] leading-[1.6] text-muted">
+      <p className="text-[12.5px] leading-[1.6] text-muted [text-wrap:pretty]">
         Ước tính theo luật kiểm ngày {formatDate(PAYSLIP_CHECKED_ON)}, vùng I; chưa gồm thưởng và các khoản không chịu
         thuế. Số bạn gõ chỉ tính trên máy, không lưu, không gửi đi đâu.
       </p>

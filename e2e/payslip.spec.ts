@@ -66,6 +66,8 @@ test("TC2 lương đóng bảo hiểm 6 triệu, rồi cho bằng lương gross"
   await expect(field(page, BASE)).toHaveValue("20.000.000");
   await expect(page.getByRole("button", { name: RELINK })).toHaveCount(0);
   await expect(page.getByText(LINKED_HINT)).toBeVisible();
+  // nút ↺ biến mất → tiêu điểm chuyển sang ô lương đóng bảo hiểm, không rơi về <body>
+  await expect(field(page, BASE)).toBeFocused();
 
   // đã nối lại: sửa gross thì lương đóng bảo hiểm theo
   await field(page, GROSS).fill("30000000");
@@ -96,8 +98,10 @@ test("TC5 gross 15 triệu: chưa tới mức chịu thuế", async ({ page }) =
   await open(page);
   await field(page, GROSS).fill("15000000");
   await expect(slip(page, "tax")).toHaveText("0");
-  await expect(slip(page, "taxline")).toContainText("chưa tới mức chịu thuế");
-  await expect(slip(page, "taxline")).toContainText("= 0 →");
+  // tính ra âm thì không ghi "= 0": bỏ phần "= …", chỉ còn mũi tên
+  await expect(slip(page, "taxline")).toHaveText(
+    "Phần tính thuế: 15.000.000 − bảo hiểm 1.575.000 − giảm trừ 15.500.000 → chưa tới mức chịu thuế",
+  );
 });
 
 test("TC6 dán chữ lẫn số chỉ giữ chữ số; ô trống = 0, không NaN", async ({ page }) => {
@@ -181,18 +185,38 @@ test("RF3 lương đóng bảo hiểm cao hơn gross: vẫn tính, có dòng nh�
   await expect(slip(page, "bhxh")).toHaveText("2.000.000");
 });
 
-test("RF5 người phụ thuộc chỉ từ 0 tới 9; − ở 0 và + ở 9 bị khoá", async ({ page }) => {
+test("RF5 người phụ thuộc chỉ từ 0 tới 9; − ở 0 và + ở 9 mờ đi nhưng vẫn giữ tiêu điểm", async ({ page }) => {
   await open(page);
-  await expect(minus(page)).toBeDisabled();
+  await expect(minus(page)).toHaveAttribute("aria-disabled", "true");
+  await expect(plus(page)).not.toHaveAttribute("aria-disabled", "true");
+  await minus(page).click({ force: true }); // đang ở 0: bấm thêm không làm gì (Playwright coi aria-disabled là "không bấm được")
+  await expect(field(page, DEPS)).toHaveText("0");
   for (let i = 1; i <= 9; i++) {
     await plus(page).click();
     await expect(field(page, DEPS)).toHaveText(String(i));
   }
-  await expect(plus(page)).toBeDisabled();
-  await expect(minus(page)).toBeEnabled();
+  await expect(plus(page)).toHaveAttribute("aria-disabled", "true");
+  await expect(minus(page)).not.toHaveAttribute("aria-disabled", "true");
+  await plus(page).click({ force: true });
+  await expect(field(page, DEPS)).toHaveText("9");
   await minus(page).click();
   await expect(field(page, DEPS)).toHaveText("8");
-  await expect(plus(page)).toBeEnabled();
+  await expect(plus(page)).not.toHaveAttribute("aria-disabled", "true");
+
+  // bàn phím: bấm + tới 9 thì nút vẫn giữ tiêu điểm
+  await plus(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(field(page, DEPS)).toHaveText("9");
+  await expect(plus(page)).toHaveAttribute("aria-disabled", "true");
+  await expect(plus(page)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(field(page, DEPS)).toHaveText("9");
+  // và bấm − tới 0 cũng vậy
+  await minus(page).focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press("Enter");
+  await expect(field(page, DEPS)).toHaveText("0");
+  await expect(minus(page)).toHaveAttribute("aria-disabled", "true");
+  await expect(minus(page)).toBeFocused();
 });
 
 /** Chiều cao các ô nhập và nút −/+; font-size tính ra của mọi chữ trong trò. */
