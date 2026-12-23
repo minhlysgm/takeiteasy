@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑥ — chờ Minh chọn mục sửa** (verify xanh: vitest 695 · e2e 366; commit 8b5fe30)
+**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑥ — Minh "ok" sửa cả 3 mục (đang làm)** (verify xanh: vitest 695 · e2e 366; commit 8b5fe30)
 
 - ② Kết quả tra (23/12/2026): tới 14/12/2026 chưa có nghị quyết/nghị định gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026; Chính phủ mới giao Bộ Tài chính nghiên cứu, NQ 353/NQ-CP) → từ 01/01/2027 về 10% (khoản 3 Điều 9 Luật 48/2024/QH15). Không đổi bộ số; chỉ sửa dòng nguồn 3 + `checkedOn` của `content/topics/thue/card-01.ts`.
 - Tiêu chí: (1) Khi mở tấm nguồn thẻ 1 thì thấy ngày kiểm 23/12/2026. (2) Khi đọc dòng thuế 10% thì thấy mức 8% chỉ tới hết 31/12/2026, chưa có văn bản gia hạn, từ 01/01/2027 về lại 10%.
@@ -13,6 +13,7 @@
 - Việc của Minh (từ backlog 0a): nhìn hoá đơn KOI thật, bấm thử thẻ trên iPhone thật. Nếu sau này Quốc hội gia hạn 8% → mở lại task đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000).
 
 ## Backlog
+0h. **[S] Đầu 01/2027 tra lại lần cuối mức thuế GTGT** — 23/12/2026 tra thấy tới 14/12/2026 chưa có văn bản gia hạn mức 8% (thẻ thuế 1 ghi vậy trong tấm nguồn). Nếu Quốc hội/Chính phủ gia hạn 8% sang 2027: hỏi Minh đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000) + câu chữ; nếu không: cập nhật dòng nguồn 3 + `checkedOn` trong `content/topics/thue/card-01.ts`.
 0g. **[S] Vụn vặt hoãn từ đợt 2 Người thú vị** (mức thấp): dữ liệu cả chủ đề vẫn theo `countSyllables` (`lib/story` → `lib/topics` → content) vào JS của StoryPlayer, Library/TopicPage nhận cả `groups`/`topic` → tách hàm thuần khỏi `lib/topics`, server tính sẵn "đã đăng" + số màn; `HOVER_BG` lặp ở StoryPlayer/SalaryGame, TapCard còn `hover:` thường (dính trên cảm ứng); chú thích `liveText` lệch chỗ trong StoryPlayer; vùng đọc của trò lương gắn vào lúc đã có chữ (lần đầu dựa vào focus h1); 7 màn chữ hiện trễ hơn `duration` 0,07–0,3s; focus dev StrictMode; `Lesson` cho phép cả `card` lẫn `story` (chỉ test chặn); test còn thiếu: kẹp `defaultIndex` trò lương, `strong` cả màn, "đánh dấu xong khi tới màn cuối" (không phải khi bấm xong); hiệu ứng quét/bật chữ chưa ai xem trên Safari thật.
 0b. **[L] Thẻ 2–5 chủ đề Thuế** và **[M] gỡ phần tiếng Anh** (kệ sách `/sach`, màn đọc, tra nghĩa, giọng đọc) — theo hướng mới; các mục 1–12 dưới đây thuộc phần tiếng Anh, có thể bỏ khi gỡ.
 0e. **[S/M] Hoãn từ mockup E** — nút "♡ lưu" + trang xem lại thứ đã lưu; ghi lại câu tìm không ra (cần máy chủ) để biết nên viết gì tiếp; nhóm thứ hai ("Nhà cửa", chủ đề Tiền cọc) + nút lọc theo nhóm.
