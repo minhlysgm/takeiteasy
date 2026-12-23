@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-**Task: Xoá trang thử `/thu/phieu-luong`** (backlog 0j) · Cỡ **S** · **Trạm ⑥ Kiểm thử** (⑤ xong, verify xanh 357 unit / 150 e2e) · nhánh `task/xoa-trang-thu`. Tiêu chí: (1) Khi mở `/thu/phieu-luong` thì ra 404 ở mọi môi trường; (2) Khi chạy `e2e/payslip.spec.ts` thì các kiểm trò chạy trên bài thật `/chu-de/gross-net/3` màn 10 và vẫn xanh; (3) Khi tìm `trialPagesEnabled` / `lib/trial` / `VERCEL_ENV` trong code thì không còn chỗ nào.
+**Task: Xoá trang thử `/thu/phieu-luong`** (backlog 0j) · Cỡ **S** · **Trạm ⑥ — chờ Minh chọn mục sửa** (verify xanh 357 unit / 150 e2e; Preview https://takeiteasy-2rwy4saow-minhly-3677s-projects.vercel.app smoke 6/6, `/thu/phieu-luong` 404; review opus: 1 quan trọng + 3 nhỏ, "ok" = sửa mục 1–3) · nhánh `task/xoa-trang-thu`. Tiêu chí: (1) Khi mở `/thu/phieu-luong` thì ra 404 ở mọi môi trường; (2) Khi chạy `e2e/payslip.spec.ts` thì các kiểm trò chạy trên bài thật `/chu-de/gross-net/3` màn 10 và vẫn xanh; (3) Khi tìm `trialPagesEnabled` / `lib/trial` / `VERCEL_ENV` trong code thì không còn chỗ nào.
 
 Việc ngoài code còn dở: xoá DB Upstash `takeiteasy-lookup` (tạo thẳng trên upstash.com 2026-11-05) — tài khoản Upstash Minh đăng nhập 2026-12-23 trong `playwright-login` không có DB nào, chắc DB nằm ở tài khoản khác; chờ Minh đăng nhập đúng tài khoản. (Trên Vercel Storage chỉ có `thidau-feedback` của project `thidau-fe` — không phải của takeiteasy, không xoá.) Khoá Anthropic `vercel-lookup` đã xoá 2026-12-23.
 
