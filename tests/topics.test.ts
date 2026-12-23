@@ -199,6 +199,7 @@ function cardProblems(c: Card): string[] {
     }
     if (s.kind === "payslip") {
       if (!s.title.trim()) out.push(`${at}: payslip thiếu title`);
+      if (!s.hint.trim()) out.push(`${at}: payslip thiếu hint`);
       for (const line of PAYSLIP_SOURCES) if (!c.sources.includes(line)) out.push(`${at}: thiếu nguồn: ${line}`);
       return;
     }
@@ -242,12 +243,12 @@ describe("luật nội dung chạy trên mọi chủ đề → mọi thẻ → m
 });
 
 describe("cardProblems với màn payslip", () => {
-  const payslip: PayslipScreen = { kind: "payslip", title: "Phiếu lương của bạn", hint: "Kéo thanh lương, xem tiền về." };
+  const payslip: PayslipScreen = { kind: "payslip", title: "Phiếu lương của bạn", hint: "Gõ lương gross, xem tiền về tay." };
   const sample = (): Card => ({
     id: "mau-01",
     question: "Lương về còn bao nhiêu?",
     minutes: 1,
-    screens: [payslip],
+    screens: [{ ...payslip }],
     sourceTitle: "Số và luật lấy ở đâu?",
     sources: [...PAYSLIP_SOURCES],
     checkedOn: "2026-12-23",
@@ -267,6 +268,12 @@ describe("cardProblems với màn payslip", () => {
     const c = sample();
     (c.screens[0] as PayslipScreen).title = "  ";
     expect(cardProblems(c)).toEqual(["mau-01 màn 1: payslip thiếu title"]);
+  });
+
+  it("hint rỗng → lỗi", () => {
+    const c = sample();
+    (c.screens[0] as PayslipScreen).hint = "  ";
+    expect(cardProblems(c)).toEqual(["mau-01 màn 1: payslip thiếu hint"]);
   });
 
   it("thẻ có pick mà không có rate → lỗi pick cần rate", () => {

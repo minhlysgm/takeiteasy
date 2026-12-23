@@ -52,7 +52,7 @@ export interface PickScreen {
   jarAlt: string;
 }
 
-/** Trò cuối: kéo lương gross, xem phiếu lương và tiền về. Số liệu tính ở `lib/payslip.ts`; nguồn luật là `PAYSLIP_SOURCES`. */
+/** Trò cuối: gõ lương gross (và lương đóng bảo hiểm, số người phụ thuộc), xem phiếu lương và tiền về tay. Số liệu tính ở `lib/payslip.ts`; nguồn luật là `PAYSLIP_SOURCES`. */
 export interface PayslipScreen {
   kind: "payslip";
   title: string;
