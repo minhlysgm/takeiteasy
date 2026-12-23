@@ -1,5 +1,6 @@
 import { card01 } from "./thue/card-01";
 import { card05 } from "./thue/card-05";
+import { card06 } from "./thue/card-06";
 import { story02 } from "./thue/story-02";
 import { story03 } from "./thue/story-03";
 import { story04 } from "./thue/story-04";
@@ -15,7 +16,7 @@ const thue: Topic = {
   title: "Thuế",
   hook: "Làm thêm 10 triệu, sao về có 9?",
   keywords: "thuế thu nhập cá nhân tncn đóng thuế",
-  terms: ["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế"],
+  terms: ["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế", "người phụ thuộc"],
   icon: "M9 10 H31 M12 10 V27 Q12 33 18 33 H22 Q28 33 28 27 V10 M17 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0",
   levels: [
     {
@@ -66,6 +67,14 @@ const thue: Topic = {
           keywords:
             "quyết toán thuế uỷ quyền ủy quyền tự làm hoàn thuế lấy lại tiền etax mobile chứng từ khấu trừ",
           story: story04,
+        },
+        {
+          id: "thue-06",
+          title: card06.question,
+          minutes: 2,
+          keywords:
+            "người phụ thuộc giảm trừ gia cảnh đăng ký người phụ thuộc nuôi bố mẹ nuôi mẹ nuôi con bớt thuế giảm thuế 6,2 triệu giấy ủy quyền uỷ quyền đăng ký thuế mẫu 41 căn cước giấy khai sinh hạn 31/12 quyết toán trừ bù",
+          card: card06,
         },
       ],
     },

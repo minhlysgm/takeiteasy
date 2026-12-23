@@ -37,8 +37,8 @@ test("TC3+TC4 gõ 'thuế' / 'thue' / 'THUẾ': cùng kết quả, hộp 'Mới 
   await page.goto("/");
   for (const q of ["thuế", "thue", "THUẾ"]) {
     await box(page).fill(q);
-    await expect(page.getByTestId("search-count")).toHaveText(`7 kết quả cho “${q}”`);
-    expect(await ids(page)).toEqual(["thue", "thue-01", "thue-02", "thue-03", "thue-05", "thue-04", "gross-net-03"]);
+    await expect(page.getByTestId("search-count")).toHaveText(`8 kết quả cho “${q}”`);
+    expect(await ids(page)).toEqual(["thue", "thue-01", "thue-02", "thue-03", "thue-05", "thue-04", "thue-06", "gross-net-03"]);
     await expect(page.getByTestId("route-box")).toHaveCount(0);
   }
   await expect(page.locator('[data-lesson="thue-04"]')).toContainText("Thuế · bậc 3 · mình tự xử lý được");
@@ -82,7 +82,7 @@ test("TC7 không khớp → 'Chưa có bài nào khớp.'; ✕ thì về như c�
   await expect(box(page)).toBeFocused();
   await expect(page.getByTestId("route-box")).toBeVisible();
   expect(await ids(page)).toHaveLength(5);
-  await expect(page).toHaveURL(/:3000\/$/);
+  await expect(page).toHaveURL(/^http:\/\/localhost:\d+\/$/);
   await expect(page.getByRole("button", { name: "xoá ô tìm" })).toHaveCount(0);
 });
 

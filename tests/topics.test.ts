@@ -352,7 +352,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
     expect(topics.filter((t) => !isOpen(t)).length).toBeLessThanOrEqual(5);
   });
-  it("Thuế: năm bài, bậc và số bài đúng; cả năm đã đăng (bài 1 và 4 thẻ chạm, bài 2, 3, 5 tình huống)", () => {
+  it("Thuế: sáu bài, bậc và số bài đúng; cả sáu đã đăng (bài 1, 4, 6 thẻ chạm, bài 2, 3, 5 tình huống)", () => {
     const thue = getTopic("thue")!;
     expect(
       lessonsOf(thue).map((r) => [r.number, r.level, r.lesson.id, r.lesson.title, r.lesson.card?.id, r.lesson.story?.id]),
@@ -362,16 +362,17 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       [3, 2, "thue-03", "Làm thêm 10 triệu, sao về có 9?", undefined, "thue-03"],
       [4, 2, "thue-05", "Tăng lương mà nhảy bậc thuế, có bị lỗ không?", "thue-05", undefined],
       [5, 3, "thue-04", "Cuối năm: uỷ quyền hay tự quyết toán?", undefined, "thue-04"],
+      [6, 3, "thue-06", "Nuôi mẹ ở quê, có được bớt thuế không?", "thue-06", undefined],
     ]);
     expect(lessonsOf(thue).every((r) => isPublished(r.lesson))).toBe(true);
-    expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế"]);
+    expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế", "người phụ thuộc"]);
     expect(isOpen(thue)).toBe(true);
     expect(topics.filter(isOpen).map((t) => t.id)).toEqual(["thue", "gross-net"]);
   });
   it("getLesson: nhận số bài hợp lệ, kể cả bài đang viết", () => {
     expect(getLesson("thue", "1")?.lesson.card?.id).toBe("thue-01");
     expect(getLesson("thue", "2")).toMatchObject({ number: 2, level: 1 });
-    for (const bad of ["0", "6", "01", "1.0", "x", ""]) expect(getLesson("thue", bad)).toBeUndefined();
+    for (const bad of ["0", "7", "01", "1.0", "x", ""]) expect(getLesson("thue", bad)).toBeUndefined();
     expect(getLesson("abc", "1")).toBeUndefined();
     expect(getLesson("bhxh", "1")).toBeUndefined();
   });
@@ -379,6 +380,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([
       ["thue", "thue-01", 1],
       ["thue", "thue-05", 4],
+      ["thue", "thue-06", 6],
       ["gross-net", "gross-net-03", 3],
     ]);
   });
