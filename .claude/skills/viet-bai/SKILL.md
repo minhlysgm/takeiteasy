@@ -1,6 +1,6 @@
 ---
 name: viet-bai
-description: Quy trình viết một bài (thẻ chạm hoặc bài tình huống) của takeiteasy, từ ý của Minh tới lúc bài lên web. Dùng MỖI KHI Minh nói "bài mới", "viết bài", "viết bài 5 cho Thuế", "viết tiếp", "bài đang viết tới đâu", "biên tập", "sửa bài thue-03", hoặc góp ý câu chữ / ý / hình của một bài. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là skill `workflow`.
+description: Quy trình viết một bài (thẻ chạm hoặc bài tình huống) của takeiteasy, từ ý của Minh tới lúc bài lên web. Dùng MỖI KHI Minh nói "bài mới", "viết bài", "viết bài 5 cho Thuế", "viết tiếp", "bài đang viết tới đâu", "biên tập", "sửa bài thue-03", "ok"/"duyệt"/"chốt" khi bài đang chờ Minh ở ② hoặc ⑥, hoặc góp ý câu chữ / ý / hình của một bài. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là skill `workflow`.
 ---
 
 # Viết bài

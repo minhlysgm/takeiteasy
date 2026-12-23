@@ -10,6 +10,7 @@ Tên hiển thị trên web: **Người thú vị**. Kiến thức đời sống
   "đang tới đâu rồi", hoặc mô tả task mới → **đọc `docs/workflow/STATE.md` rồi dùng skill `workflow`**.
 - Minh nói về **nội dung một bài** (câu chữ, ý, hình): "bài mới", "viết bài", "viết tiếp", "sửa bài <id>" → dùng skill `viet-bai`,
   **không** dùng `workflow`. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là `workflow`.
+  "ok/duyệt/chốt" ngay sau khi `viet-bai` vừa hỏi (dàn ý ②, soát ⑥), hoặc khi `SO-BAI.md` có bài đang chờ Minh ở ②/⑥ → `viet-bai`; không có thì mới là `workflow`.
 - Quy trình 7 trạm: ① Nhận task → ② Làm rõ → ③ Chốt spec → ④ Plan → ⑤ Build → ⑥ Kiểm thử & soi UI → ⑦ Nghiệm thu.
   Push = Vercel deploy: ⑥ push nhánh → smoke bản Preview → gửi link cho Minh; ⑦ Minh "ok" → merge, push `main`
   → smoke Production. Chi tiết (kèm bảng model cho sub-agent) trong `.claude/skills/workflow/SKILL.md`.

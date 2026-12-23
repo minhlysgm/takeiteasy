@@ -93,6 +93,14 @@ describe("chỉ đường sang skill viet-bai", () => {
     expect(read(".claude/skills/workflow/SKILL.md")).toContain("viet-bai");
   });
 
+  it("\"ok\" ở cổng của bài đi sang viet-bai (có tiebreak)", () => {
+    expect(read("CLAUDE.md")).toContain("ok/duyệt/chốt");
+    expect(read("CLAUDE.md")).toContain("đang chờ Minh ở ②/⑥");
+    expect(read(".claude/skills/workflow/SKILL.md")).toContain("đang chờ Minh ở ②/⑥");
+    const head = frontmatter(read(SKILL));
+    expect(head).toContain('"ok"/"duyệt"/"chốt" khi bài đang chờ Minh ở ② hoặc ⑥');
+  });
+
   it("backlog không còn mục skill biên tập cũ", () => {
     expect(read("docs/workflow/STATE.md")).not.toContain("Skill biên tập thẻ chạm");
   });
