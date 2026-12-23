@@ -308,3 +308,261 @@ export const figKinhLup: Figure = {
     { kind: "text", text: "gross / net", x: 250, y: 194, size: 22, tone: "ink", anchor: "middle", at: 2.1, enter: "pop" },
   ],
 };
+
+// ═══ gross-net-02: ghi lương đóng bảo hiểm 6 triệu ═══════════════════════════════════════════════════════════
+
+/** Nét đứt từ (x1, y1) tới (x2, y2): đoạn dài `dash`, chừa `gap`. */
+const dashed = (x1: number, y1: number, x2: number, y2: number, dash = 6, gap = 5): string => {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / len;
+  const uy = (y2 - y1) / len;
+  const r = (n: number) => Math.round(n * 10) / 10;
+  const out: string[] = [];
+  for (let s = 0; s < len; s += dash + gap) {
+    const e = Math.min(s + dash, len);
+    out.push(`M${r(x1 + ux * s)} ${r(y1 + uy * s)} L${r(x1 + ux * e)} ${r(y1 + uy * e)}`);
+  }
+  return out.join(" ");
+};
+
+// ── s0: chị HR đưa tờ hợp đồng 20 triệu gross cho Minh ───────────────────────────────────────────────────────
+
+export const figDuaHopDong: Figure = {
+  alt: "Chị HR đưa Minh tờ hợp đồng lao động ghi 20 triệu gross",
+  crop: CROP,
+  parts: [
+    ...people,
+    { kind: "path", d: "M112 40 L228 40 L248 60 L248 200 L112 200 Z M228 40 L228 60 L248 60", tone: "text", at: 1 },
+    { kind: "text", text: "hợp đồng", x: 180, y: 84, size: 20, tone: "text", anchor: "middle", at: 1.2, enter: "sweep" },
+    { kind: "path", d: "M130 106 L230 106", tone: "text", at: 1.3 },
+    { kind: "text", text: "20 triệu", x: 180, y: 146, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 1.5, enter: "pop" },
+    { kind: "text", text: "gross", x: 180, y: 182, size: 20, tone: "ink", anchor: "middle", at: 1.7, enter: "sweep" },
+    { kind: "path", d: "M244 222 L118 222 M128 214 L118 222 L128 230", tone: "accent", at: 2.2 },
+  ],
+};
+
+// ── k0: lương đóng bảo hiểm 6 triệu → Minh đóng 10,5%, công ty đóng thêm → quỹ ─────────────────────────────────
+
+export const figLuongDong: Figure = {
+  alt: "Lương đóng bảo hiểm 6.000.000: Minh đóng 10,5% trên số đó, công ty đóng thêm phần của công ty; cả hai phần chảy vào quỹ",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M82 4 L278 4 A12 12 0 0 1 290 16 L290 74 A12 12 0 0 1 278 86 L82 86 A12 12 0 0 1 70 74 L70 16 A12 12 0 0 1 82 4 Z", tone: "ink", at: 0 },
+    { kind: "text", text: "lương đóng bảo hiểm", x: 180, y: 34, size: 20, tone: "text", anchor: "middle", at: 0.2, enter: "sweep" },
+    { kind: "text", text: "6.000.000", x: 180, y: 70, size: 22, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 0.5, enter: "pop" },
+    { kind: "path", d: "M100 94 L100 110 M93 102 L100 110 L107 102", tone: "text", at: 0.9 },
+    { kind: "text", text: "Minh đóng", x: 100, y: 138, size: 20, tone: "text", anchor: "middle", at: 1, enter: "sweep" },
+    { kind: "text", text: "10,5%", x: 100, y: 170, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 1.2, enter: "pop" },
+    { kind: "path", d: "M260 94 L260 110 M253 102 L260 110 L267 102", tone: "text", at: 1.9 },
+    { kind: "text", text: "công ty", x: 260, y: 138, size: 20, tone: "text", anchor: "middle", at: 2, enter: "sweep" },
+    { kind: "text", text: "đóng thêm", x: 260, y: 170, size: 20, tone: "accent-strong", anchor: "middle", at: 2.2, enter: "sweep" },
+    { kind: "path", d: "M144 192 L216 192 M150 192 L150 232 Q150 250 168 250 L192 250 Q210 250 210 232 L210 192", tone: "text", at: 2.6 },
+    { kind: "text", text: "quỹ", x: 180, y: 232, size: 20, tone: "ink", anchor: "middle", at: 2.8, enter: "sweep" },
+    { kind: "path", d: "M110 184 Q120 206 140 214 M129 217 L140 214 L134 204", tone: "accent", at: 2.9 },
+    { kind: "path", d: "M250 184 Q240 206 220 214 M231 217 L220 214 L226 204", tone: "accent", at: 3 },
+  ],
+};
+
+// ── y1: ghi bảo hiểm 6 triệu, tài khoản báo +19.176.500 ────────────────────────────────────────────────────
+
+export const figPhone6 = figPhone(
+  "+19.176.500",
+  "bảo hiểm 6 triệu",
+  { kind: "text", text: "+1,4 triệu", x: 180, y: 216, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 2.9, enter: "pop" },
+  { label: 0.4, noti: 1.5 },
+  "Điện thoại báo tài khoản +19.176.500, dưới là dòng bảo hiểm 6 triệu và số +1,4 triệu",
+);
+
+// ── w2: 14 triệu không ghi × hơn 21% ≈ 3 triệu công ty bớt mỗi tháng ─────────────────────────────────────────
+
+export const figCongTyBot: Figure = {
+  alt: "Thanh 20 triệu chia hai: 6 triệu ghi đóng bảo hiểm, 14 triệu không ghi; 14 triệu nhân hơn 21% là khoảng 3 triệu mỗi tháng công ty bớt",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M20 50 L20 44 L340 44 L340 50", tone: "text", at: 0.1 },
+    { kind: "text", text: "20 triệu", x: 180, y: 30, size: 20, tone: "text", anchor: "middle", font: "mono", at: 0.3, enter: "sweep" },
+    { kind: "path", d: "M20 60 L340 60 L340 110 L20 110 Z", tone: "text", at: 0 },
+    { kind: "path", d: "M116 60 L116 110", tone: "ink", at: 1.2 },
+    { kind: "text", text: "6 triệu", x: 68, y: 92, size: 20, tone: "ink", anchor: "middle", at: 1.4, enter: "sweep" },
+    { kind: "fill", d: "M116 60 L340 60 L340 110 L116 110 Z", tone: "accent", opacity: 0.25, at: 1.7 },
+    { kind: "text", text: "14 triệu", x: 228, y: 94, size: 20, tone: "text", anchor: "middle", font: "mono", weight: 600, at: 1.8, enter: "sweep" },
+    { kind: "path", d: "M228 118 L228 140 M221 132 L228 140 L235 132", tone: "accent", at: 2 },
+    { kind: "text", text: "× hơn 21%", x: 228, y: 170, size: 20, tone: "text", anchor: "middle", font: "mono", at: 2.1, enter: "sweep" },
+    { kind: "text", text: "≈ 3 triệu/tháng", x: 228, y: 208, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 2.4, enter: "pop" },
+    { kind: "text", text: "công ty bớt", x: 228, y: 244, size: 20, tone: "text", anchor: "middle", at: 2.7, enter: "sweep" },
+  ],
+};
+
+// ── p2: bảng lương — mức lương + phụ cấp trả đều → cả hai vào lương đóng bảo hiểm ───────────────────────────────
+
+export const figPhuCap: Figure = {
+  alt: "Bảng lương: mức lương 6.000.000 cộng phụ cấp 14.000.000; lương đóng bảo hiểm tính cả hai, là 20.000.000",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M36 8 L324 8 A6 6 0 0 1 330 14 L330 246 A6 6 0 0 1 324 252 L36 252 A6 6 0 0 1 30 246 L30 14 A6 6 0 0 1 36 8 Z", tone: "text", at: 0 },
+    { kind: "text", text: "bảng lương", x: 180, y: 40, size: 22, tone: "text", anchor: "middle", at: 0.2, enter: "sweep" },
+    { kind: "path", d: "M48 56 L312 56", tone: "text", at: 0.3 },
+    { kind: "text", text: "mức lương", x: 48, y: 92, size: 20, tone: "text", at: 0.5, enter: "sweep" },
+    { kind: "text", text: "6.000.000", x: 200, y: 92, size: 20, tone: "text", font: "mono", at: 0.6, enter: "sweep" },
+    { kind: "text", text: "+ phụ cấp", x: 48, y: 128, size: 20, tone: "text", at: 0.9, enter: "sweep" },
+    { kind: "text", text: "14.000.000", x: 188, y: 128, size: 20, tone: "text", font: "mono", at: 1, enter: "sweep" },
+    { kind: "path", d: "M48 148 L312 148", tone: "text", at: 1.8 },
+    { kind: "path", d: "M46 158 L314 158 A6 6 0 0 1 320 164 L320 236 A6 6 0 0 1 314 242 L46 242 A6 6 0 0 1 40 236 L40 164 A6 6 0 0 1 46 158 Z", tone: "accent", at: 2.1 },
+    { kind: "text", text: "lương đóng bảo hiểm", x: 52, y: 190, size: 20, tone: "text", at: 2.3, enter: "sweep" },
+    { kind: "text", text: "= 20.000.000", x: 164, y: 228, size: 20, tone: "ink", font: "mono", weight: 600, at: 2.6, enter: "pop" },
+  ],
+};
+
+// ── x1: hợp đồng vẫn ghi 6.000.000 → 2 năm sau → mất việc ───────────────────────────────────────────────────
+
+export const figHaiNamSau: Figure = {
+  alt: "Hợp đồng ghi đóng bảo hiểm 6.000.000; lịch nhảy tới 2 năm sau, Minh mất việc",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M14 20 L166 20 L186 40 L186 240 L14 240 Z M166 20 L166 40 L186 40", tone: "text", at: 0 },
+    { kind: "text", text: "hợp đồng", x: 96, y: 62, size: 22, tone: "text", anchor: "middle", at: 0.2, enter: "sweep" },
+    { kind: "path", d: "M30 86 L166 86 M30 102 L140 102", tone: "text", at: 0.3 },
+    { kind: "text", text: "đóng bảo hiểm:", x: 30, y: 142, size: 20, tone: "text", at: 0.5, enter: "sweep" },
+    { kind: "text", text: "6.000.000", x: 30, y: 190, size: 22, tone: "ink", font: "mono", weight: 600, at: 0.8, enter: "pop" },
+    { kind: "path", d: "M28 158 L172 158 A6 6 0 0 1 178 164 L178 200 A6 6 0 0 1 172 206 L28 206 A6 6 0 0 1 22 200 L22 164 A6 6 0 0 1 28 158 Z", tone: "accent", at: 1.1 },
+    { kind: "path", d: "M194 114 L208 114 M202 108 L208 114 L202 120", tone: "ink", at: 1.8 },
+    { kind: "path", d: "M220 56 L340 56 A6 6 0 0 1 346 62 L346 166 A6 6 0 0 1 340 172 L220 172 A6 6 0 0 1 214 166 L214 62 A6 6 0 0 1 220 56 Z M214 88 L346 88 M244 46 L244 66 M316 46 L316 66", tone: "text", at: 2 },
+    { kind: "text", text: "2 năm sau", x: 280, y: 138, size: 22, tone: "text", anchor: "middle", at: 2.2, enter: "sweep" },
+    { kind: "text", text: "mất việc", x: 280, y: 224, size: 22, tone: "ink", anchor: "middle", at: 2.8, enter: "pop" },
+  ],
+};
+
+// ── x2: quỹ bảo hiểm thất nghiệp trả trợ cấp về cho Minh ─────────────────────────────────────────────────────
+
+export const figTroCap: Figure = {
+  alt: "Hũ quỹ bảo hiểm thất nghiệp; mũi tên trợ cấp đi từ quỹ về tay Minh",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M40 92 L140 92 M48 92 L48 196 Q48 222 74 222 L114 222 Q140 222 140 196 L140 92", tone: "text", at: 0 },
+    { kind: "text", text: "quỹ bảo hiểm", x: 94, y: 38, size: 20, tone: "text", anchor: "middle", at: 0.3, enter: "sweep" },
+    { kind: "text", text: "thất nghiệp", x: 94, y: 70, size: 20, tone: "text", anchor: "middle", at: 0.4, enter: "sweep" },
+    { kind: "path", d: "M66 196 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M94 196 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M80 172 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0", tone: "ink", at: 0.6 },
+    { kind: "path", d: "M274 144 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0", tone: "text", at: 0.9 },
+    { kind: "path", d: "M290 160 L290 198 M290 172 L268 190 M290 172 L312 190 M290 198 L277 220 M290 198 L303 220", tone: "text", at: 1 },
+    { kind: "text", text: "Minh", x: 290, y: 252, size: 20, tone: "text", anchor: "middle", at: 1.1, enter: "sweep" },
+    { kind: "path", d: "M150 110 Q210 72 258 150 M257 138 L258 150 L248 144", tone: "accent", at: 1.4 },
+    { kind: "text", text: "trợ cấp", x: 200, y: 72, size: 22, tone: "ink", anchor: "middle", at: 1.7, enter: "sweep" },
+    { kind: "group", enter: "fall", at: 2, parts: [
+      { kind: "path", d: "M244 196 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0", tone: "ink", solid: true },
+    ] },
+  ],
+};
+
+// ── x3: đóng 2 năm → 3 tháng trợ cấp, mỗi tháng 60% ────────────────────────────────────────────────────────
+
+const month = (x: number, at: number): FigurePart[] => [
+  { kind: "path", d: `M${x + 6} 40 L${x + 48} 40 A6 6 0 0 1 ${x + 54} 46 L${x + 54} 134 A6 6 0 0 1 ${x + 48} 140 L${x + 6} 140 A6 6 0 0 1 ${x} 134 L${x} 46 A6 6 0 0 1 ${x + 6} 40 Z`, tone: "accent", at },
+  { kind: "text", text: "60%", x: x + 27, y: 98, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: at + 0.5, enter: "pop" },
+];
+
+export const figBaThang: Figure = {
+  alt: "Đóng đủ 2 năm thì được 3 tháng trợ cấp, mỗi tháng 60%; câu hỏi: 6 triệu × 60% bằng bao nhiêu?",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M20 40 L118 40 A6 6 0 0 1 124 46 L124 134 A6 6 0 0 1 118 140 L20 140 A6 6 0 0 1 14 134 L14 46 A6 6 0 0 1 20 40 Z", tone: "text", at: 0 },
+    { kind: "text", text: "2 năm", x: 69, y: 86, size: 22, tone: "text", anchor: "middle", font: "mono", weight: 600, at: 0.2, enter: "sweep" },
+    { kind: "text", text: "đóng", x: 69, y: 120, size: 20, tone: "text", anchor: "middle", at: 0.3, enter: "sweep" },
+    { kind: "path", d: "M132 90 L158 90 M150 82 L158 90 L150 98", tone: "ink", at: 0.6 },
+    ...month(168, 0.8),
+    ...month(230, 0.9),
+    ...month(292, 1),
+    { kind: "text", text: "3 tháng trợ cấp", x: 257, y: 172, size: 20, tone: "text", anchor: "middle", at: 1.1, enter: "sweep" },
+    { kind: "text", text: "6 triệu × 60% = ?", x: 180, y: 230, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 2.4, enter: "sweep" },
+  ],
+};
+
+// ── x4: hai cột trợ cấp một tháng: 3,6 triệu và 12 triệu; 3 tháng hụt 25,2 triệu ─────────────────────────────────
+
+export const figHaiCot: Figure = {
+  alt: "Hai cột trợ cấp một tháng: ghi 6 triệu được 3,6 triệu, ghi 20 triệu được 12 triệu; 3 tháng hụt 25,2 triệu",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M30 190 L330 190", tone: "text", at: 0 },
+    { kind: "text", text: "ghi 6 triệu", x: 100, y: 218, size: 20, tone: "text", anchor: "middle", at: 0.2, enter: "sweep" },
+    { kind: "text", text: "ghi 20 triệu", x: 260, y: 218, size: 20, tone: "text", anchor: "middle", at: 0.3, enter: "sweep" },
+    { kind: "fill", d: "M70 145 L130 145 L130 190 L70 190 Z", tone: "ink", opacity: 0.25, at: 0.5 },
+    { kind: "path", d: "M70 190 L70 145 L130 145 L130 190", tone: "ink", at: 0.4 },
+    { kind: "text", text: "3,6 triệu", x: 100, y: 132, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 0.8, enter: "pop" },
+    { kind: "fill", d: "M230 40 L290 40 L290 190 L230 190 Z", tone: "accent", opacity: 0.25, at: 1.6 },
+    { kind: "path", d: "M230 190 L230 40 L290 40 L290 190", tone: "accent", at: 1.5 },
+    { kind: "text", text: "12 triệu", x: 260, y: 28, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 1.9, enter: "pop" },
+    { kind: "text", text: "3 tháng hụt", x: 72, y: 252, size: 20, tone: "text", at: 2.5, enter: "sweep" },
+    { kind: "text", text: "25,2 triệu", x: 166, y: 252, size: 20, tone: "ink", font: "mono", weight: 600, at: 2.8, enter: "pop" },
+  ],
+};
+
+// ── x5: lương đóng từng năm; hai năm ghi 6 triệu kéo bình quân, kéo lương hưu xuống ──────────────────────────────
+
+/** Cột năm: x trái, đỉnh y (đáy 190), rộng 26. */
+const yearBar = (x: number, top: number, at: number): FigurePart => ({
+  kind: "path",
+  d: `M${x} 190 L${x} ${top} L${x + 26} ${top} L${x + 26} 190`,
+  tone: "text",
+  at,
+});
+
+export const figLuongHuu: Figure = {
+  alt: "Cột lương đóng bảo hiểm từng năm: hai năm ghi 6 triệu thấp hẳn so với 20 triệu, kéo đường bình quân xuống, lương hưu đi xuống theo",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M14 190 L240 190", tone: "text", at: 0 },
+    { kind: "fill", d: "M24 160 L50 160 L50 190 L24 190 Z M60 160 L86 160 L86 190 L60 190 Z", tone: "ink", opacity: 0.25, at: 0.3 },
+    { kind: "path", d: "M24 190 L24 160 L50 160 L50 190 M60 190 L60 160 L86 160 L86 190", tone: "ink", at: 0.2 },
+    yearBar(96, 80, 0.4),
+    yearBar(132, 70, 0.5),
+    yearBar(168, 60, 0.6),
+    yearBar(204, 50, 0.7),
+    { kind: "text", text: "ghi 6 triệu", x: 55, y: 218, size: 20, tone: "ink", anchor: "middle", at: 1.9, enter: "sweep" },
+    { kind: "path", d: [dashed(24, 159, 24, 90), dashed(24, 90, 50, 90), dashed(50, 90, 50, 159), dashed(60, 159, 60, 90), dashed(60, 90, 86, 90), dashed(86, 90, 86, 159)].join(" "), tone: "accent", at: 2.1 },
+    { kind: "path", d: dashed(14, 73, 240, 73, 8, 6), tone: "accent", at: 2.3 },
+    { kind: "path", d: "M14 97 L240 97", tone: "ink", at: 2.6 },
+    { kind: "text", text: "bình quân", x: 300, y: 104, size: 20, tone: "ink", anchor: "middle", at: 2.7, enter: "sweep" },
+    { kind: "text", text: "lương hưu", x: 300, y: 150, size: 20, tone: "text", anchor: "middle", at: 2.9, enter: "sweep" },
+    { kind: "path", d: "M300 166 L300 206 M292 198 L300 206 L308 198", tone: "accent", at: 3.1 },
+  ],
+};
+
+// ── x6: con dấu "trốn đóng bảo hiểm"; công ty bị phạt, đóng bù; Minh cũng có thể bị phạt ─────────────────────────
+
+export const figTronDong: Figure = {
+  alt: "Con dấu trốn đóng bảo hiểm; công ty bị phạt, phải đóng bù; Minh cũng có thể bị phạt 500.000 – 1 triệu",
+  crop: CROP,
+  parts: [
+    { kind: "path", d: "M72 8 L288 8 A12 12 0 0 1 300 20 L300 50 A12 12 0 0 1 288 62 L72 62 A12 12 0 0 1 60 50 L60 20 A12 12 0 0 1 72 8 Z", tone: "ink", at: 0.3 },
+    { kind: "text", text: "trốn đóng bảo hiểm", x: 180, y: 43, size: 22, tone: "ink", anchor: "middle", at: 0.6, enter: "pop" },
+    { kind: "path", d: "M24 140 L80 140 M32 140 L32 84 L72 84 L72 140 M42 96 L50 96 L50 104 L42 104 Z M54 96 L62 96 L62 104 L54 104 Z M42 114 L50 114 L50 122 L42 122 Z M54 114 L62 114 L62 122 L54 122 Z M48 140 L48 128 L56 128 L56 140", tone: "text", at: 1.4 },
+    { kind: "text", text: "công ty: phạt, đóng bù", x: 96, y: 122, size: 20, tone: "text", at: 1.7, enter: "sweep" },
+    { kind: "path", d: "M36 172 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0", tone: "text", at: 2.3 },
+    { kind: "path", d: "M48 184 L48 216 M48 194 L34 206 M48 194 L62 206 M48 216 L38 238 M48 216 L58 238", tone: "text", at: 2.4 },
+    { kind: "text", text: "Minh: có thể bị phạt", x: 96, y: 200, size: 20, tone: "text", at: 2.6, enter: "sweep" },
+    { kind: "text", text: "500.000 – 1 triệu", x: 96, y: 238, size: 20, tone: "ink", font: "mono", weight: 600, at: 3, enter: "pop" },
+  ],
+};
+
+// ── e1: hai năm, hai bên được – mất gì; cả hai sai luật ─────────────────────────────────────────────────────
+
+export const figHaiNam: Figure = {
+  alt: "Bảng hai năm: Minh về tay thêm 33 triệu, hụt 25 triệu trợ cấp, lương hưu đi xuống; công ty đóng bớt hơn 70 triệu; con dấu: cả hai sai luật",
+  crop: CROP,
+  parts: [
+    { kind: "text", text: "Minh", x: 96, y: 30, size: 20, tone: "text", anchor: "middle", at: 0, enter: "sweep" },
+    { kind: "text", text: "công ty", x: 266, y: 30, size: 20, tone: "text", anchor: "middle", at: 0.1, enter: "sweep" },
+    { kind: "path", d: "M20 46 L340 46 M180 14 L180 116", tone: "text", at: 0.2 },
+    { kind: "text", text: "về tay", x: 96, y: 74, size: 20, tone: "text", anchor: "middle", at: 0.5, enter: "sweep" },
+    { kind: "text", text: "+33 triệu", x: 96, y: 104, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 0.7, enter: "pop" },
+    { kind: "text", text: "đóng bớt", x: 266, y: 74, size: 20, tone: "text", anchor: "middle", at: 1, enter: "sweep" },
+    { kind: "text", text: "> 70 triệu", x: 266, y: 104, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600, at: 1.2, enter: "pop" },
+    { kind: "text", text: "trợ cấp", x: 96, y: 148, size: 20, tone: "text", anchor: "middle", at: 1.9, enter: "sweep" },
+    { kind: "text", text: "−25 triệu", x: 96, y: 178, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600, at: 2.1, enter: "pop" },
+    { kind: "text", text: "lương hưu", x: 86, y: 226, size: 20, tone: "text", anchor: "middle", at: 2.3, enter: "sweep" },
+    { kind: "path", d: "M136 204 L136 232 M129 224 L136 232 L143 224", tone: "ink", at: 2.5 },
+    { kind: "path", d: "M218 136 L326 136 A12 12 0 0 1 338 148 L338 210 A12 12 0 0 1 326 222 L218 222 A12 12 0 0 1 206 210 L206 148 A12 12 0 0 1 218 136 Z", tone: "ink", at: 3 },
+    { kind: "text", text: "cả hai", x: 272, y: 168, size: 20, tone: "ink", anchor: "middle", at: 3.2, enter: "sweep" },
+    { kind: "text", text: "sai luật", x: 272, y: 204, size: 22, tone: "ink", anchor: "middle", at: 3.4, enter: "pop" },
+  ],
+};
