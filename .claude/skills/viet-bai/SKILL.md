@@ -29,7 +29,8 @@ có sổ thì tạo sổ mới theo đúng khung đó. Tiến độ bài ghi và
 1. Đọc sổ bài của chủ đề Minh nhắc. Minh không nói chủ đề → xem các sổ trong `docs/content/` tìm bài đang dở.
 2. Có bài đang dở (trạng thái ①–⑥) → **làm tiếp từ trạm ghi trong sổ**, không làm lại trạm trước trừ khi Minh bảo.
    Bài ở ④–⑥ thì chuyển sang nhánh `bai/<id bài>` của nó (đang có thay đổi chưa commit ở nhánh khác → hỏi Minh trước).
-3. Báo Minh 1–2 dòng: bài nào, đang ở trạm nào, mình sắp làm gì.
+3. Báo Minh 1–2 dòng: bài nào, đang ở trạm nào, mình sắp làm gì. Minh chỉ hỏi tiến độ ("bài đang viết tới đâu")
+   → báo xong là dừng, không bắt tay làm.
 
 ## Bảy trạm (mỗi lần qua trạm: sửa trạng thái trong bảng bài + một dòng nhật ký ở "Bài đang làm")
 
@@ -72,7 +73,8 @@ commit → push → `npm run deploy:wait -- --env preview` → link mới + mộ
 
 **⑥ Soát** _(cổng: Minh duyệt)_ —
 1. Đọc lại từng màn như người đọc lần đầu: ở đây họ sẽ hỏi gì? Câu hỏi nào còn treo thì trả lời ngay màn đó hoặc màn kế.
-2. `npm run verify`, dán kết quả thật. `npm run smoke -- <URL Preview>`.
+2. `npm run verify`, dán kết quả thật. Bước 1–2 có sửa gì → commit, push, `npm run deploy:wait -- --env preview` lại
+   để có Preview của commit mới nhất. Rồi mới `npm run smoke -- <URL Preview>`.
 3. Gửi Minh một tin: link bài, kết quả verify + smoke, câu nào Claude tự viết mà Minh chưa đọc kỹ, chỗ còn băn khoăn.
 4. Chờ Minh "duyệt" / "ok". Ghi sổ `⑥ soát`.
 
@@ -86,8 +88,10 @@ Xanh → trên `main` ghi sổ `⑦ trên web` + ngày + commit merge, chuyển 
 
 ## Sửa bài đã trên web
 
-Tạo nhánh `bai/<id bài>` mới từ `main`, đổi trạng thái trong sổ sang `⑤ Minh sửa`, vào thẳng ⑤. Sửa đụng tới con số
-luật → tra lại con số đó như ③ trước, cập nhật file luật gốc và `checkedOn`. Sau đó đi ⑥ → ⑦ như thường.
+Tạo nhánh `bai/<id bài>` mới từ `main`, đổi trạng thái trong bảng bài sang `⑤ Minh sửa` và thêm bài vào "Bài đang làm"
+(việc cần sửa + nhật ký), rồi vào thẳng ⑤. Ngày lên web và commit cũ trong bảng giữ nguyên, tới ⑦ mới ghi đè bằng
+ngày + commit mới. Sửa đụng tới con số luật → tra lại con số đó như ③ trước, cập nhật file luật gốc và `checkedOn`.
+Sau đó đi ⑥ → ⑦ như thường.
 
 ## Luật cứng
 
