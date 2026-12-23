@@ -74,9 +74,9 @@ test("TC7 viewport-fit=cover và chân trang chừa vạch đáy iPhone", async 
   await expect(viewportMeta).toHaveAttribute("content", /viewport-fit=cover/);
   expect(await footerClass("story")).toContain("safe-area-inset-bottom");
 
-  // Chỉ trang bài (có chân trang chừa vạch đáy) mới tràn tới tai thỏ; các trang khác — kể cả màn đọc sách tiếng Anh chưa
-  // chừa safe-area ở hai bên — giữ viewport thường để nút không chui xuống dưới tai thỏ khi xoay ngang.
-  for (const path of ["/", "/chu-de/thue", "/sach"]) {
+  // Chỉ trang bài (có chân trang chừa vạch đáy) mới tràn tới tai thỏ; các trang khác
+  // giữ viewport thường để nút không chui xuống dưới tai thỏ khi xoay ngang.
+  for (const path of ["/", "/chu-de/thue"]) {
     await page.goto(path);
     await expect(viewportMeta).toHaveAttribute("content", /width=device-width/);
     expect(await viewportMeta.getAttribute("content")).not.toContain("viewport-fit");

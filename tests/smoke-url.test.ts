@@ -38,7 +38,7 @@ describe("classifyPreflight", () => {
     expect(classifyPreflight(200, null)).toBe("ok");
   });
   it("30x sang đường khác cùng site → ok", () => {
-    expect(classifyPreflight(302, "/read/the-subtle-art/ch01/1")).toBe("ok");
+    expect(classifyPreflight(302, "/chu-de/thue/1")).toBe("ok");
     expect(classifyPreflight(308, "https://a.vercel.app/vi")).toBe("ok");
   });
 });
