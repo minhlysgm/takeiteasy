@@ -2,13 +2,12 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
-import { TopicRow } from "@/components/topic/TopicRow";
+import { FRAME, TopicRow } from "@/components/topic/TopicRow";
 import type { GroupSummary, TopicSummary } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
 import { search, type SearchHit } from "@/lib/search";
 import { LEVEL_NAMES, levelsDone } from "@/lib/levels";
 
-const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 const DASHED_BOX = "flex flex-col gap-[6px] border-[1.5px] border-dashed px-[14px]";
 
 /** Dòng một bài trong kết quả tìm: hình chủ đề, "Thuế · bậc 3 · …", tên bài. */
@@ -70,8 +69,9 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
 
 /** Trang chủ: thư viện chủ đề, có ô tìm theo chủ đề và bài. */
 export function Library({ groups, suggestions }: { groups: GroupSummary[]; suggestions: string[] }) {
-  // Lần render đầu coi như chưa xem, chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
-  const [done, setDone] = useState<string[]>([]);
+  // Lần render đầu coi như chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
+  // done = null: chưa đọc localStorage, dòng tiến độ giữ chỗ nhưng ẩn (khỏi nháy "0/3").
+  const [done, setDone] = useState<string[] | null>(null);
   const [q, setQ] = useState("");
   const [ready, setReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -124,7 +124,7 @@ export function Library({ groups, suggestions }: { groups: GroupSummary[]; sugge
       key={topic.id}
       topic={topic}
       label={group.title}
-      done={topic.open ? levelsDone(topic, done) : undefined}
+      done={topic.open ? (done === null ? null : levelsDone(topic, done)) : undefined}
     />
   );
   const route = groups.flatMap((g) => g.topics).map((t, i) => `${i + 1} ${t.title}`);
@@ -165,6 +165,17 @@ export function Library({ groups, suggestions }: { groups: GroupSummary[]; sugge
               type="button"
               aria-label="xoá ô tìm"
               onClick={() => {
+                // Xoá sạch ngay: huỷ hẹn giờ ghi ?q= và trả URL về "/", kẻo bấm đi chỗ khác sớm thì ?q= cũ còn trong lịch sử.
+                clearTimeout(timer.current);
+                timer.current = undefined;
+                pendingQ.current = null;
+                if (location.search) {
+                  try {
+                    history.replaceState(null, "", "/");
+                  } catch {
+                    // bỏ qua: URL không cập nhật thì ô tìm vẫn chạy bình thường
+                  }
+                }
                 setQ("");
                 inputRef.current?.focus();
               }}

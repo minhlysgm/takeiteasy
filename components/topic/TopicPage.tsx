@@ -12,14 +12,16 @@ const BTN =
 
 /** Trang một chủ đề: ba bậc, từng bài trong bậc, khái niệm sẽ gặp, chủ đề kế. */
 export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupSummary }) {
-  // Lần render đầu coi như chưa xem để khớp bản server; đọc localStorage sau khi mount.
-  const [done, setDone] = useState<string[]>([]);
+  // null = chưa đọc localStorage (bản server và lần render đầu): chưa hiện số bậc, chưa hiện ✓, khỏi nháy "0/3".
+  const [done, setDone] = useState<string[] | null>(null);
   useEffect(() => setDone(getCardsDone()), []);
 
   const total = group.topics.length;
   const order = group.topics.findIndex((t) => t.id === topic.id) + 1;
-  const levelDone = levelsDone(topic, done);
-  const hints = levelHints(topic, done);
+  const ready = done !== null;
+  const seenIds = done ?? [];
+  const levelDone = levelsDone(topic, seenIds);
+  const hints = levelHints(topic, seenIds);
   const refs = lessonsOf(topic);
   const next = nextTopic(group, topic.id);
   const nextOrder = next ? group.topics.findIndex((t) => t.id === next.id) + 1 : 0;
@@ -34,13 +36,17 @@ export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupS
           <span className="origin-left -rotate-1 font-hand text-[23px] leading-[1.25] text-ink">{topic.hook}</span>
         </div>
 
-        <span data-testid="topic-progress" className="text-[13px] text-text">
-          đã hiểu {levelDone.filter(Boolean).length}/3 bậc
+        <span
+          data-testid="topic-progress"
+          aria-hidden={ready ? undefined : true}
+          className={`text-[13px] text-text ${ready ? "" : "invisible"}`}
+        >
+          đã hiểu {ready ? levelDone.filter(Boolean).length : "–"}/3 bậc
         </span>
 
         {topic.levels.map((level, i) => {
           const no = (i + 1) as 1 | 2 | 3;
-          const isDone = levelDone[i];
+          const isDone = ready && levelDone[i];
           const hint = hints[i];
           return (
             <div
@@ -63,10 +69,11 @@ export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupS
               </div>
               <div className="mb-1 flex min-w-0 flex-1 flex-col gap-[6px] border-[1.5px] border-text bg-surface px-[14px] pb-[14px] pt-3">
                 <span className="text-[12px] text-muted">{`Bậc ${no} · ${LEVEL_NAMES[i]}`}</span>
+                {isDone && <span className="sr-only">đã xong</span>}
                 {hint && <span className="font-hand text-[17px] leading-[1.3] text-muted [text-wrap:balance]">{hint}</span>}
                 {level.lessons.map((lesson, j) => {
                   const ref = refs.find((r) => r.lesson.id === lesson.id)!;
-                  const seen = done.includes(lesson.id);
+                  const seen = seenIds.includes(lesson.id);
                   const published = lesson.published;
                   return (
                     <div

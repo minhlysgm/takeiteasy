@@ -105,3 +105,36 @@ test("gợi ý viết tay dưới bậc 2, 3 xuống dòng cân bằng, không �
   await expect(hint).toBeVisible();
   expect(await hint.evaluate((e) => getComputedStyle(e).getPropertyValue("text-wrap-style") || getComputedStyle(e).getPropertyValue("text-wrap"))).toContain("balance");
 });
+
+test("TC5 trang chủ đề không nháy 0/3: HTML từ server không có, lúc tải chưa lần nào hiện 0/3", async ({ page, request }) => {
+  const html = (await (await request.get("/chu-de/thue")).text()).replace(/<!--.*?-->/g, ""); // React chèn <!-- --> giữa các mảnh chữ
+  expect(html).not.toContain("0/3");
+
+  await page.addInitScript(() => {
+    localStorage.setItem("tie:cards-done", JSON.stringify(["thue-01", "thue-02"]));
+    const seen: string[] = [];
+    (window as unknown as { __progress: string[] }).__progress = seen;
+    const read = () => {
+      const t = document.querySelector('[data-testid="topic-progress"]')?.textContent ?? "";
+      if (t && seen[seen.length - 1] !== t) seen.push(t);
+    };
+    new MutationObserver(read).observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
+    document.addEventListener("DOMContentLoaded", read);
+    read();
+  });
+  await page.goto("/chu-de/thue");
+  await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 1/3 bậc");
+  const seen = await page.evaluate(() => (window as unknown as { __progress: string[] }).__progress);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(seen.filter((t) => t.includes("0/3"))).toEqual([]);
+});
+
+test("tiêu chí 8: bậc xong có chữ ẩn 'đã xong' cho trình đọc màn hình, bậc chưa xong thì không", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("tie:cards-done", JSON.stringify(["thue-01", "thue-02"])));
+  await page.goto("/chu-de/thue");
+  await expect(level(page, 1)).toHaveAttribute("data-done", "true");
+  const said = level(page, 1).getByText("đã xong");
+  await expect(said).toHaveCount(1);
+  await expect(said).toHaveClass(/sr-only/);
+  await expect(level(page, 2).getByText("đã xong")).toHaveCount(0);
+});
