@@ -2,13 +2,12 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
-import { TopicRow } from "@/components/topic/TopicRow";
-import type { Group, Topic } from "@/content/topics/types";
+import { FRAME, TopicRow } from "@/components/topic/TopicRow";
+import type { GroupSummary, TopicSummary } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
 import { search, type SearchHit } from "@/lib/search";
-import { LEVEL_NAMES, isOpen, isPublished, levelsDone } from "@/lib/topics";
+import { LEVEL_NAMES, levelsDone } from "@/lib/levels";
 
-const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 const DASHED_BOX = "flex flex-col gap-[6px] border-[1.5px] border-dashed px-[14px]";
 
 /** Dòng một bài trong kết quả tìm: hình chủ đề, "Thuế · bậc 3 · …", tên bài. */
@@ -25,7 +24,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
     </svg>
   );
 
-  if (!isPublished(lesson)) {
+  if (!lesson.published) {
     return (
       <div
         data-testid="lesson-hit"
@@ -52,11 +51,11 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
       data-testid="lesson-hit"
       data-lesson={lesson.id}
       data-state="open"
-      className={`${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft`}
+      className={`group ${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover`}
     >
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <span className="text-[12px] text-muted">{label}</span>
+        <span className="text-[12px] text-muted group-hover:text-text">{label}</span>
         <span className="text-[16.5px] font-semibold leading-[1.45] text-bright [overflow-wrap:anywhere]">
           {lesson.title}
         </span>
@@ -69,9 +68,10 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
 }
 
 /** Trang chủ: thư viện chủ đề, có ô tìm theo chủ đề và bài. */
-export function Library({ groups, suggestions }: { groups: Group[]; suggestions: string[] }) {
-  // Lần render đầu coi như chưa xem, chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
-  const [done, setDone] = useState<string[]>([]);
+export function Library({ groups, suggestions }: { groups: GroupSummary[]; suggestions: string[] }) {
+  // Lần render đầu coi như chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
+  // done = null: chưa đọc localStorage, dòng tiến độ giữ chỗ nhưng ẩn (khỏi nháy "0/3").
+  const [done, setDone] = useState<string[] | null>(null);
   const [q, setQ] = useState("");
   const [ready, setReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -119,12 +119,12 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
   const searching = trimmed !== "";
   const hits = searching ? search(q, groups) : [];
 
-  const row = (topic: Topic, group: Group) => (
+  const row = (topic: TopicSummary, group: GroupSummary) => (
     <TopicRow
       key={topic.id}
       topic={topic}
       label={group.title}
-      done={isOpen(topic) ? levelsDone(topic, done) : undefined}
+      done={topic.open ? (done === null ? null : levelsDone(topic, done)) : undefined}
     />
   );
   const route = groups.flatMap((g) => g.topics).map((t, i) => `${i + 1} ${t.title}`);
@@ -165,6 +165,17 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
               type="button"
               aria-label="xoá ô tìm"
               onClick={() => {
+                // Xoá sạch ngay: huỷ hẹn giờ ghi ?q= và trả URL về "/", kẻo bấm đi chỗ khác sớm thì ?q= cũ còn trong lịch sử.
+                clearTimeout(timer.current);
+                timer.current = undefined;
+                pendingQ.current = null;
+                if (location.search) {
+                  try {
+                    history.replaceState(null, "", "/");
+                  } catch {
+                    // bỏ qua: URL không cập nhật thì ô tìm vẫn chạy bình thường
+                  }
+                }
                 setQ("");
                 inputRef.current?.focus();
               }}
@@ -195,7 +206,7 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
                     setQ(s);
                     inputRef.current?.focus();
                   }}
-                  className="min-h-9 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft"
+                  className="min-h-11 touch-manipulation whitespace-nowrap border border-muted px-3 text-[13px] text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover"
                 >
                   {s}
                 </button>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { TopicPage } from "@/components/topic/TopicPage";
-import { getTopic, groupOf, isOpen } from "@/lib/topics";
+import { getTopic, groupOf, isOpen, summarizeTopic } from "@/lib/topics";
 
 interface Props {
   params: Promise<{ topicId: string }>;
@@ -19,5 +19,7 @@ export default async function TopicRoute({ params }: Props) {
   const topic = getTopic(topicId);
   const group = groupOf(topicId);
   if (!topic || !group || !isOpen(topic)) redirect("/");
-  return <TopicPage topic={topic} group={group} />;
+  // Chỉ gửi bản gọn: màn thẻ và lời tình huống không xuống trình duyệt.
+  const slim = { id: group.id, title: group.title, topics: group.topics.map(summarizeTopic) };
+  return <TopicPage topic={summarizeTopic(topic)} group={slim} />;
 }

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Card, Topic } from "@/content/topics/types";
-import type { LevelNo } from "@/lib/topics";
+import type { LevelNo } from "@/lib/levels";
 import { markCardDone } from "@/lib/cardsDone";
 import { Figure } from "./Figure";
 import { PickGame } from "./PickGame";
@@ -187,8 +187,8 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
           )}
         </div>
 
-        <footer className="h-16 flex-none border-t border-line">
-          <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
+        <footer className="flex-none border-t border-line pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto flex h-16 w-full max-w-[440px] items-center justify-between px-4">
             <button type="button" onClick={back} className={`${BTN} border-line text-bright hover:border-muted`}>
               ← trước
             </button>
@@ -205,7 +205,7 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
               type="button"
               onClick={at === last ? done : forward}
               onKeyDown={ignoreRepeat}
-              className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-accent-soft`}
+              className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover active:bg-hover`}
             >
               {at === last ? "xong" : "tiếp →"}
             </button>

@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { formatDate } from "@/lib/topics";
+import { formatDate } from "@/lib/format";
 import { useSheetBehavior } from "@/lib/useSheetBehavior";
 
 /** Phần nguồn của một bài (thẻ chạm `Card` hay tình huống `Story` đều có đủ ba trường này). */
@@ -41,7 +41,7 @@ export function SourceSheet({
         aria-label={source.sourceTitle}
         tabIndex={-1}
         onKeyDown={sheet.onKeyDown}
-        className="sheet-up fixed inset-x-0 bottom-0 z-50 flex max-h-[85%] flex-col gap-[18px] overflow-y-auto border-t border-line bg-surface px-5 pb-7 pt-2 outline-none min-[900px]:left-auto min-[900px]:top-0 min-[900px]:max-h-none min-[900px]:w-[460px] min-[900px]:border-l"
+        className="sheet-up fixed inset-x-0 bottom-0 z-50 flex max-h-[85%] flex-col gap-[18px] overflow-y-auto border-t border-line bg-surface px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-2 outline-none min-[900px]:left-auto min-[900px]:top-0 min-[900px]:max-h-none min-[900px]:w-[460px] min-[900px]:border-l"
       >
         <div className="flex items-center justify-between">
           <span aria-hidden="true" className="text-[13px] text-muted">

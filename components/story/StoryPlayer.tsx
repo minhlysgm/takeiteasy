@@ -2,8 +2,8 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Story, StoryScreen, StorySay, Topic } from "@/content/topics/types";
-import type { LevelNo } from "@/lib/topics";
-import { isEnd, screenById } from "@/lib/story";
+import type { LevelNo } from "@/lib/levels";
+import { DEFAULT_STEP, drawEndMs, isEnd, screenById, wordsOf } from "@/lib/story";
 import { markCardDone } from "@/lib/cardsDone";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { Figure } from "@/components/card/Figure";
@@ -23,11 +23,11 @@ const ignoreRepeat = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
 /** Mỗi tiếng của lời là một ô riêng, hiện ở giây `line.at + i * step`. */
 function sayWords(s: StorySay) {
   return s.lines.flatMap((line) =>
-    line.text.split(" ").map((t, i) => ({
+    wordsOf(line.text).map((t, i) => ({
       t,
       big: !!line.big,
       strong: !!line.strong,
-      delay: (line.at + i * (line.step ?? 0.07)).toFixed(2),
+      delay: (line.at + i * (line.step ?? DEFAULT_STEP)).toFixed(2),
     })),
   );
 }
@@ -35,7 +35,6 @@ function sayWords(s: StorySay) {
 /** Giờ hiện tại — chỉ gọi trong cú bấm / effect, không gọi lúc render. */
 const now = () => Date.now();
 
-/** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
 /** Lần ghé bài đầu tiên của tài liệu này (chuyển trang kiểu SPA không đặt lại). */
 let firstMountDone = false;
 
@@ -60,10 +59,8 @@ function firstEntryTime(): number {
   }
 }
 
+/** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
 const liveText = (s: StoryScreen) => (s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : "");
-
-/** Có hover thật (chuột) mới đổi nền — trên cảm ứng :hover dính sau cú chạm. */
-const HOVER_BG = "[@media(hover:hover)]:hover:bg-accent-soft";
 
 /**
  * Trình chơi bài tình huống: đồ thị các màn (kể / chọn / trò cuối), "← trước" lùi theo đúng đường đã đi.
@@ -104,15 +101,15 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
   }, []);
 
   // Đổi màn: phần giữa cuộn về đầu; focus rơi về body (nút vừa bấm đã bị gỡ) thì đưa về đầu màn; tới màn cuối thì ghi đã xem.
-  const firstVisit = useRef(true);
+  // `focusedKey` giữ key của lần ghé đã xử lý: lần chạy đầu (null) và lần chạy lại cùng key (StrictMode chạy effect hai lần) không đụng focus.
+  const focusedKey = useRef<string | null>(null);
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
     checkMore();
     if (end) markCardDone(story.id);
-    if (firstVisit.current) {
-      firstVisit.current = false;
-      return;
-    }
+    const previous = focusedKey.current;
+    focusedKey.current = key;
+    if (previous === null || previous === key) return;
     const a = document.activeElement;
     if (!a || a === document.body) (tapRef.current ?? headRef.current)?.focus({ preventScroll: true });
   }, [key, end, story.id, checkMore]);
@@ -149,7 +146,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
   /** Chạm / "tiếp →" / phím →: đang vẽ thì hiện đủ, đã hiện đủ thì sang màn kế. */
   const advance = () => {
     if (screen.kind !== "say") return;
-    const drawing = !reduced && revealedRef.current !== key && now() - enteredAt.current < screen.duration * 1000;
+    const drawing = !reduced && revealedRef.current !== key && now() - enteredAt.current < drawEndMs(screen);
     if (drawing) {
       revealedRef.current = key;
       setRevealedKey(key);
@@ -262,7 +259,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                           data-testid="story-option"
                           onClick={() => choose(o.to)}
                           onKeyDown={ignoreRepeat}
-                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none ${HOVER_BG}`}
+                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover`}
                         >
                           {o.label}
                         </button>
@@ -298,8 +295,8 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
           )}
         </div>
 
-        <footer className="h-16 flex-none border-t border-line">
-          <div className="mx-auto flex h-full w-full max-w-[440px] items-center justify-between px-4">
+        <footer className="flex-none border-t border-line pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto flex h-16 w-full max-w-[440px] items-center justify-between px-4">
             <button
               type="button"
               onClick={back}
@@ -324,7 +321,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                 type="button"
                 onClick={end ? done : advance}
                 onKeyDown={ignoreRepeat}
-                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong ${HOVER_BG}`}
+                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover active:bg-hover`}
               >
                 {end ? "xong" : "tiếp →"}
               </button>

@@ -1,8 +1,7 @@
 import Link from "next/link";
-import type { Topic } from "@/content/topics/types";
-import { isOpen } from "@/lib/topics";
+import type { TopicSummary } from "@/content/topics/types";
 
-const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
+export const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 
 /** Dòng một chủ đề: "Học tiếp" ở trang chủ đề, và danh sách ở thư viện. `label` là dòng nhỏ phía trên tên. */
 export function TopicRow({
@@ -10,11 +9,12 @@ export function TopicRow({
   label,
   done,
 }: {
-  topic: Topic;
+  topic: TopicSummary;
   label: string;
-  done?: [boolean, boolean, boolean];
+  /** undefined = không hiện tiến độ; null = chưa đọc localStorage (giữ chỗ, chưa hiện số). */
+  done?: [boolean, boolean, boolean] | null;
 }) {
-  const open = isOpen(topic);
+  const open = topic.open;
   const icon = (
     <svg
       viewBox="0 0 40 40"
@@ -47,22 +47,29 @@ export function TopicRow({
   }
 
   const count = done ? done.filter(Boolean).length : 0;
+  const loaded = done !== null;
   return (
     <Link
       href={`/chu-de/${topic.id}`}
       data-testid="topic-row"
       data-topic={topic.id}
       data-state="open"
-      className={`${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft`}
+      className={`group ${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover`}
     >
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <span className="text-[12px] text-muted">{label}</span>
+        <span className="text-[12px] text-muted group-hover:text-text">{label}</span>
         <span className="text-[18px] font-semibold leading-[1.35] text-bright">{topic.title}</span>
-        <span className="font-hand text-[19px] leading-[1.3] text-ink">{topic.hook}</span>
-        {done && (
-          <span className="mt-1 flex flex-wrap items-center gap-[5px] text-[12px] text-muted">
-            {done.map((on, i) => (
+        <span className="font-hand text-[19px] leading-[1.3] text-ink group-hover:text-ink-strong">{topic.hook}</span>
+        {done !== undefined && (
+          // Chưa đọc localStorage: giữ nguyên cỡ nhưng ẩn, để không nháy "0/3" rồi mới nhảy sang số thật.
+          <span
+            aria-hidden={loaded ? undefined : true}
+            className={`mt-1 flex flex-wrap items-center gap-[5px] text-[12px] text-muted group-hover:text-text ${
+              loaded ? "" : "invisible"
+            }`}
+          >
+            {(done ?? [false, false, false]).map((on, i) => (
               <span
                 key={i}
                 data-testid="level-dot"
@@ -70,7 +77,7 @@ export function TopicRow({
                 className={`inline-block h-[9px] w-[9px] border-[1.5px] ${on ? "border-accent bg-accent" : "border-muted"}`}
               />
             ))}
-            <span className="ml-1">3 bậc · đã hiểu {count}/3</span>
+            <span className="ml-1">3 bậc · đã hiểu {loaded ? count : "–"}/3</span>
           </span>
         )}
       </span>

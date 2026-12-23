@@ -1,5 +1,5 @@
-import type { Figure, FigurePart, Story, StoryScreen } from "@/content/topics/types";
-import { countSyllables } from "@/lib/topics";
+import type { Figure, FigurePart, Story, StoryScreen, StorySay } from "@/content/topics/types";
+import { countSyllables } from "@/lib/format";
 
 export function screenById(story: Story, id: string): StoryScreen | undefined {
   return story.screens.find((s) => s.id === id);
@@ -19,6 +19,27 @@ export function isEnd(s: StoryScreen): boolean {
 
 /** Cạnh để đi tiếp trên đường tới màn cuối: màn cuối thì không đi tiếp (bỏ cạnh again). */
 const forward = (s: StoryScreen): string[] => (isEnd(s) ? [] : nextIds(s));
+
+/** Thời lượng hoạt hình của một chữ (`.fig-word` trong app/globals.css), tính bằng ms. */
+const WORD_MS = 240;
+
+/** Mỗi dòng hiện từng tiếng, cách nhau `step` giây (mặc định 0,07). */
+export const DEFAULT_STEP = 0.07;
+
+/** Tiếng của một dòng — tách đúng như trình chơi vẽ từng ô chữ. */
+export const wordsOf = (text: string): string[] => text.split(" ");
+
+/**
+ * Mốc (ms, từ lúc vào màn) mà màn kể vẽ xong: muộn hơn `duration` nếu chữ cuối còn đang hiện
+ * (giờ chữ cuối hiện + thời lượng hoạt hình của nó).
+ */
+export function drawEndMs(s: StorySay): number {
+  const lastWord = Math.max(
+    0,
+    ...s.lines.map((l) => (l.at + (wordsOf(l.text).length - 1) * (l.step ?? DEFAULT_STEP)) * 1000 + WORD_MS),
+  );
+  return Math.max(s.duration * 1000, lastWord);
+}
 
 const textsOf = (parts: FigurePart[]): Extract<FigurePart, { kind: "text" }>[] =>
   parts.flatMap((p) => (p.kind === "group" ? textsOf(p.parts) : p.kind === "text" ? [p] : []));

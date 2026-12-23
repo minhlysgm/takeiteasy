@@ -127,14 +127,16 @@ export interface Story {
   checkedOn: string; // ISO "2026-12-23"
 }
 
-export interface Lesson {
+export interface LessonBase {
   id: string;
   title: string;
   minutes: number;
   keywords: string;
-  card?: Card; // một bài có card hoặc story, không có cả hai
-  story?: Story; // không có cả hai = đang viết
 }
+
+/** Một bài có card hoặc story, không có cả hai; không có cái nào = đang viết. */
+export type Lesson = LessonBase &
+  ({ card: Card; story?: never } | { story: Story; card?: never } | { card?: never; story?: never });
 
 export interface Level {
   lessons: Lesson[];
@@ -154,4 +156,32 @@ export interface Group {
   id: string;
   title: string;
   topics: Topic[]; // thứ tự = lộ trình gợi ý
+}
+
+// Bản gọn máy chủ gửi xuống trang chủ và trang chủ đề: không có màn của thẻ hay lời của tình huống.
+
+export interface LessonSummary {
+  id: string;
+  title: string;
+  minutes: number;
+  keywords: string;
+  published: boolean;
+  screens: string | null; // "7 màn" | "8–11 màn"; null khi chưa đăng
+}
+
+export interface TopicSummary {
+  id: string;
+  title: string;
+  hook: string;
+  keywords: string;
+  terms: string[];
+  icon: string;
+  open: boolean; // có ít nhất một bài đã đăng
+  levels: [{ lessons: LessonSummary[] }, { lessons: LessonSummary[] }, { lessons: LessonSummary[] }];
+}
+
+export interface GroupSummary {
+  id: string;
+  title: string;
+  topics: TopicSummary[];
 }

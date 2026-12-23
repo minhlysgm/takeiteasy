@@ -19,10 +19,7 @@ import {
   groups,
   isOpen,
   isPublished,
-  levelHints,
-  levelsDone,
   lessonsOf,
-  nextTopic,
   taxIncluded,
   topics,
 } from "@/lib/topics";
@@ -353,61 +350,36 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       }
     }
   });
-  it("nextTopic đi theo lộ trình, hết thì undefined", () => {
-    expect(nextTopic("thue")?.id).toBe("bhxh");
-    expect(nextTopic("gross-net")).toBeUndefined();
-  });
 });
 
-describe("bậc xong và dòng nhắc", () => {
-  const L = (id: string, open = true): Lesson => ({ id, title: id, minutes: 1, keywords: "", ...(open ? { card: card01 } : {}) });
+// levelsDone, levelHints, nextTopic: chuyển sang tests/levels.test.ts (chạy trên bản gọn TopicSummary).
+describe("bài đã đăng và chủ đề mở", () => {
+  const story = { id: "s", start: "a", screens: [], sourceTitle: "", sources: [], checkedOn: "" } as Story;
+  const L = (id: string, open = true): Lesson =>
+    open ? { id, title: id, minutes: 1, keywords: "", card: card01 } : { id, title: id, minutes: 1, keywords: "" };
+  const S = (id: string): Lesson => ({ id, title: id, minutes: 1, keywords: "", story });
   const fake = (levels: Lesson[][]): Topic => ({ ...getTopic("thue")!, levels: levels.map((lessons) => ({ lessons })) as Topic["levels"] });
 
-  it("bậc xong khi mọi bài đã đăng của bậc đều xong; bài đang viết không tính; bậc chưa có bài đăng thì chưa xong", () => {
-    const t = fake([[L("a"), L("b", false)], [L("c"), L("d")], [L("e", false)]]);
-    expect(levelsDone(t, [])).toEqual([false, false, false]);
-    expect(levelsDone(t, ["a"])).toEqual([true, false, false]);
-    expect(levelsDone(t, ["a", "c"])).toEqual([true, false, false]);
-    expect(levelsDone(t, ["a", "c", "d"])).toEqual([true, true, false]);
-  });
-  it("id lạ và id bài đang viết trong danh sách đã xem bị bỏ qua", () => {
-    const t = fake([[L("a")], [L("c", false)], [L("e", false)]]);
-    expect(levelsDone(t, ["khong-co", "c", "e"])).toEqual([false, false, false]);
-  });
-  it("dữ liệu thật: xem thẻ 1 thôi thì bậc 1 của Thuế chưa xong (còn bài 2); xem đủ bốn bài thì ba bậc xong", () => {
-    expect(levelsDone(getTopic("thue")!, ["thue-01"])).toEqual([false, false, false]);
-    expect(levelsDone(getTopic("thue")!, ["thue-01", "thue-02"])).toEqual([true, false, false]);
-    expect(levelsDone(getTopic("thue")!, ["thue-01", "thue-02", "thue-03", "thue-04"])).toEqual([true, true, true]);
-  });
-  it("dòng nhắc: chỉ ở bậc có bài mở được, chưa xong, và bậc trước chưa xong", () => {
-    const t = fake([[L("a")], [L("c")], [L("e", false)]]);
-    expect(levelHints(t, [])).toEqual([null, "nên xong bậc 1 trước, nhưng vào luôn cũng được", null]);
-    expect(levelHints(t, ["a"])).toEqual([null, null, null]);
-    const u = fake([[L("a")], [L("c")], [L("e")]]);
-    expect(levelHints(u, ["a"])).toEqual([null, null, "nên xong bậc 2 trước, nhưng vào luôn cũng được"]);
-    expect(levelHints(getTopic("thue")!, [])).toEqual([
-      null,
-      "nên xong bậc 1 trước, nhưng vào luôn cũng được",
-      "nên xong bậc 2 trước, nhưng vào luôn cũng được",
-    ]);
-  });
   it("isPublished: có card hoặc story; không có cả hai thì chưa đăng", () => {
-    const story = { id: "s", start: "a", screens: [], sourceTitle: "", sources: [], checkedOn: "" } as Story;
     expect(isPublished(L("a"))).toBe(true);
-    expect(isPublished({ ...L("b", false), story })).toBe(true);
+    expect(isPublished(S("b"))).toBe(true);
     expect(isPublished(L("c", false))).toBe(false);
   });
-  it("bài có story là bài đã đăng: bậc 1 có card đã xong + story chưa xong → bậc 1 chưa xong (đợt 2 lên)", () => {
-    const story = { id: "s", start: "a", screens: [], sourceTitle: "", sources: [], checkedOn: "" } as Story;
-    const t = fake([[L("a"), { ...L("b", false), story }], [L("c", false)], [L("e", false)]]);
-    expect(levelsDone(t, ["a"])).toEqual([false, false, false]);
-    expect(levelsDone(t, ["a", "b"])).toEqual([true, false, false]);
-    expect(isOpen(fake([[L("a", false), { ...L("b", false), story }], [], []]))).toBe(true);
+  it("chủ đề chỉ có bài tình huống đã đăng vẫn mở (đợt 2 lên)", () => {
+    expect(isOpen(fake([[L("a", false), S("b")], [], []]))).toBe(true);
+    expect(isOpen(fake([[L("a", false)], [], []]))).toBe(false);
   });
-  it("dòng nhắc không nhắc xong bậc trước khi bậc trước không có bài đăng", () => {
-    const t = fake([[L("a", false)], [L("c")], [L("e")]]);
-    expect(levelHints(t, [])).toEqual([null, null, "nên xong bậc 2 trước, nhưng vào luôn cũng được"]);
-    const t2 = fake([[L("a", false)], [L("c", false)], [L("e")]]);
-    expect(levelHints(t2, [])).toEqual([null, null, null]);
+  it("kiểu Lesson: có card thì không có story, và ngược lại", () => {
+    const both = {
+      id: "x",
+      title: "x",
+      minutes: 1,
+      keywords: "",
+      card: card01,
+      story,
+    };
+    // @ts-expect-error một bài không được có cả card lẫn story
+    const bad: Lesson = both;
+    expect(bad.id).toBe("x");
   });
 });

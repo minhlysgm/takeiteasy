@@ -2,7 +2,7 @@
 
 import { useState, type Ref } from "react";
 import type { PickScreen } from "@/content/topics/types";
-import { formatVnd } from "@/lib/topics";
+import { formatVnd } from "@/lib/format";
 
 // Chỗ ba đồng xu xanh trong hũ, theo thứ tự các món có thuế. Số chỗ = số món có thuế tối đa của một màn
 // (tests/topics.test.ts kiểm mọi thẻ theo hằng số này).

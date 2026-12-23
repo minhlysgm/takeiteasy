@@ -169,3 +169,22 @@ test("RF6 gõ rồi bấm kết quả ngay (chưa kịp ghi URL) → quay lại 
   await expect(box(page)).toHaveValue("trà sữa");
   await expect(page).toHaveURL(/\?q=tr%C3%A0%20s%E1%BB%AFa$/);
 });
+
+test("tiêu chí 9: gõ rồi ✕ rồi vào chủ đề ngay → quay lại ô tìm rỗng, URL không còn ?q=", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("route-box")).toBeVisible();
+  await page.waitForTimeout(600); // chờ hydrate
+  await box(page).fill("thue");
+  await expect(page).toHaveURL(/\?q=thue$/); // ?q= đã ghi vào URL
+  await page.getByRole("button", { name: "xoá ô tìm" }).click();
+  await row(page, "thue").click(); // chưa kịp chờ hẹn giờ nào
+  await expect(page).toHaveURL(/\/chu-de\/thue$/);
+  await page.goBack();
+  await expect(box(page)).toHaveValue("");
+  expect(new URL(page.url()).search).toBe("");
+});
+
+test("thư viện không nháy 0/3: HTML từ server không có", async ({ request }) => {
+  const html = (await (await request.get("/")).text()).replace(/<!--.*?-->/g, ""); // React chèn <!-- --> giữa các mảnh chữ
+  expect(html).not.toContain("0/3");
+});

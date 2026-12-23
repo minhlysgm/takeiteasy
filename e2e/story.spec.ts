@@ -3,7 +3,7 @@ import { story02 } from "@/content/topics/thue/story-02";
 import { story03 } from "@/content/topics/thue/story-03";
 import { story04 } from "@/content/topics/thue/story-04";
 import type { Story } from "@/content/topics/types";
-import { screenById } from "@/lib/story";
+import { drawEndMs, screenById } from "@/lib/story";
 import { goToScreen, openCard } from "./tap-helpers";
 import { back, choose, next, openStory, settled, story, through } from "./story-helpers";
 
@@ -86,6 +86,74 @@ test.describe("chuyển động bình thường", () => {
     await expect(story(page)).toHaveAttribute("data-screen", "s0");
     await page.keyboard.press("ArrowRight");
     await expect(story(page)).toHaveAttribute("data-screen", "s1");
+  });
+});
+
+test("vừa mở bài (dev chạy effect hai lần): focus không bị cướp về lớp chạm", async ({ page }) => {
+  await openStory(page, "/chu-de/thue/3");
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+});
+
+test.describe("mốc vẽ xong theo chữ cuối (tiêu chí 11)", () => {
+  // Màn kể mà chữ cuối còn đang hiện sau `duration`: tìm bằng drawEndMs trên bài 3, không gõ cứng.
+  const over = story03.screens.flatMap((x) => (x.kind === "say" && drawEndMs(x) > x.duration * 1000 ? [x] : []));
+  const target = over.find((x) => x.id === "k2");
+
+  /**
+   * Đi tới k1 bằng giảm chuyển động (mỗi chạm là sang màn), rồi trả lại chuyển động thường, chạm vào k2.
+   * `freezeClock`: đóng băng `Date.now` của trang TRƯỚC cú chạm vào k2 (nên giờ vào màn là giờ đóng băng, không trôi theo
+   * tải máy); trả về hàm đặt đồng hồ đã trôi bao nhiêu ms kể từ lúc vào k2.
+   */
+  async function toBeforeK2(page: Page, freezeClock = false): Promise<(elapsedMs: number) => Promise<void>> {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openStory(page, "/chu-de/thue/3");
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await choose(page, "Hỏi: “Chị ơi, 1 triệu kia đi đâu ạ?”", "r1c");
+    await next(page, "k1");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+    await tap(page).click(); // k1 mới ghé lại ở chuyển động thường: chạm đầu chỉ hiện đủ
+    await expect(story(page)).toHaveAttribute("data-screen", "k1");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    if (freezeClock) {
+      await page.evaluate(() => {
+        const w = window as unknown as { __t0: number; __elapsed: number };
+        w.__t0 = Date.now();
+        w.__elapsed = 0;
+        Date.now = () => w.__t0 + w.__elapsed;
+      });
+    }
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "k2");
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+    return (elapsedMs) =>
+      page.evaluate((ms) => {
+        (window as unknown as { __elapsed: number }).__elapsed = ms;
+      }, elapsedMs);
+  }
+
+  test("bài 3 có màn k2 chạy lố duration (nền của hai test dưới)", () => {
+    expect(target, `các màn lố: ${over.map((x) => x.id).join(", ")}`).toBeDefined();
+    expect(drawEndMs(target!)).toBeGreaterThan(target!.duration * 1000);
+  });
+
+  test("T11a chờ tới mốc chữ cuối + 100ms rồi chạm một lần → sang màn kế", async ({ page }) => {
+    await toBeforeK2(page);
+    await page.waitForTimeout(drawEndMs(target!) + 100);
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "k3");
+  });
+
+  test("T11b chạm sau `duration` nhưng trước chữ cuối: chỉ hiện đủ, chưa sang màn", async ({ page }) => {
+    // đồng hồ đóng băng từ trước khi vào k2: giờ vào màn = T; rồi cho trôi tới (duration + 20ms) — nằm trong khoảng (duration, drawEndMs)
+    const setElapsed = await toBeforeK2(page, true);
+    await setElapsed(target!.duration * 1000 + 20);
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "k2");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "k3");
   });
 });
 
@@ -352,5 +420,35 @@ test.describe("giảm chuyển động", () => {
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
     await page.keyboard.press("ArrowRight");
     await expect(story(page)).toHaveAttribute("data-screen", "k1");
+  });
+
+  test("T12 xem tới màn cuối bài 2 rồi ✕ (không bấm 'xong'): vẫn ghi đã xem thue-02", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/2");
+    await through(page, ["t1", "tq", "cq"]);
+    await choose(page, "Vì mọi người đã góp sẵn từ trước.", "g2");
+    await next(page, "t2");
+    await page.getByRole("link", { name: "đóng bài" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    const done = await page.evaluate(() => localStorage.getItem("tie:cards-done"));
+    expect(JSON.parse(done ?? "[]")).toContain("thue-02");
+  });
+
+  test("T13 màn endA bài 4 (strong): cả câu in đậm 600", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
+    await through(page, ["whyA", "endA"]);
+    await expect(say(page)).toHaveAttribute("data-strong", "true");
+    await expect(say(page)).toHaveCSS("font-weight", "600");
+  });
+
+  test("vùng đọc salary-live có mặt ngay khi vào màn trò cuối, trước khi chọn mức lương", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ để em tự làm.”", "r2b");
+    await through(page, ["whyB", "hB", "endB"]);
+    await page.getByRole("button", { name: "tiếp →" }).click();
+    await expect(page.getByTestId("salary-live")).toHaveAttribute("aria-live", "polite");
+    await expect(page.getByTestId("salary-live")).toBeAttached();
   });
 });

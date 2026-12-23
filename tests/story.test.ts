@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Figure, Story, StoryScreen } from "@/content/topics/types";
-import { isEnd, nextIds, screenById, storyLengths, storyProblems } from "@/lib/story";
+import { drawEndMs, isEnd, nextIds, screenById, storyLengths, storyProblems } from "@/lib/story";
+import { story03 } from "@/content/topics/thue/story-03";
 
 const fig = (size = 24): Figure => ({
   alt: "hình mẫu",
@@ -157,5 +158,30 @@ describe("tiện ích đồ thị", () => {
   });
   it("storyLengths: nhánh a dài 5 màn, nhánh b dài 4 (không tính cạnh again)", () => {
     expect(storyLengths(s)).toEqual({ min: 4, max: 5 });
+  });
+});
+
+describe("drawEndMs", () => {
+  const sayOf = (duration: number, lines: { at: number; text: string; step?: number }[]): StoryScreen =>
+    ({ kind: "say", id: "x", figure: fig(), lines, duration }) as StoryScreen;
+  const asSay = (x: StoryScreen) => {
+    if (x.kind !== "say") throw new Error("say");
+    return x;
+  };
+
+  it("dòng cuối còn đang hiện chữ sau `duration` → tính tới chữ cuối + 0,24 giây", () => {
+    // 5 tiếng, at 0.9, step 0.07 → chữ cuối hiện ở 0.9 + 4*0.07 = 1.18s, + 0.24s = 1420ms
+    expect(drawEndMs(asSay(sayOf(1, [{ at: 0.9, text: "một hai ba bốn năm" }])))).toBeCloseTo(1420, 5);
+  });
+  it("dòng ngắn xong sớm → giữ `duration`", () => {
+    expect(drawEndMs(asSay(sayOf(3, [{ at: 0.5, text: "Một câu ngắn thôi." }])))).toBe(3000);
+  });
+  it("dùng `step` của từng dòng và lấy dòng muộn nhất", () => {
+    const s = asSay(sayOf(1, [{ at: 0.2, text: "a b" }, { at: 0.5, step: 0.5, text: "a b c" }]));
+    expect(drawEndMs(s)).toBeCloseTo((0.5 + 2 * 0.5) * 1000 + 240, 5);
+  });
+  it("có màn thật của bài 3 chạy lố `duration` (để e2e tiêu chí 11 có chỗ thử)", () => {
+    const over = story03.screens.filter((x) => x.kind === "say" && drawEndMs(x) > x.duration * 1000);
+    expect(over.length).toBeGreaterThan(0);
   });
 });

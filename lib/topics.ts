@@ -1,10 +1,23 @@
+// Chỉ dùng phía máy chủ (trang, test, script): nhập toàn bộ nội dung. Component phía trình duyệt
+// nhập hàm thuần từ `lib/format`, `lib/levels` và nhận bản gọn (`summarizeGroups`) qua props.
 import { groups } from "@/content/topics";
-import type { Card, Group, Lesson, Story, Topic } from "@/content/topics/types";
+import type {
+  Card,
+  Group,
+  GroupSummary,
+  Lesson,
+  LessonSummary,
+  Story,
+  Topic,
+  TopicSummary,
+} from "@/content/topics/types";
+import { lessonsOf, type LevelNo } from "@/lib/levels";
+import { storyLengths } from "@/lib/story";
 
 export { groups };
+export { LEVEL_NAMES, lessonsOf, type LevelNo } from "@/lib/levels";
+export { countSyllables, formatDate, formatVnd, taxIncluded } from "@/lib/format";
 
-export const LEVEL_NAMES = ["Nó là gì", "Nó đụng tới mình thế nào", "Mình tự xử lý được"] as const;
-export type LevelNo = 1 | 2 | 3;
 /** number đếm từ 1, xuyên ba bậc. */
 export interface LessonRef {
   lesson: Lesson;
@@ -21,13 +34,6 @@ export function getTopic(id: string): Topic | undefined {
 
 export function groupOf(topicId: string): Group | undefined {
   return groups.find((g) => g.topics.some((t) => t.id === topicId));
-}
-
-export function lessonsOf(topic: Topic): LessonRef[] {
-  let number = 0;
-  return topic.levels.flatMap((level, i) =>
-    level.lessons.map((lesson) => ({ lesson, level: (i + 1) as LevelNo, number: ++number })),
-  );
 }
 
 /** Bài đã đăng = có thẻ chạm hoặc tình huống; không có cả hai thì còn "đang viết". */
@@ -61,52 +67,41 @@ export function allStories(): { topic: Topic; story: Story; number: number }[] {
   );
 }
 
-/** Bậc xong khi mọi bài đã đăng của bậc đều xong; bậc chưa có bài đăng thì chưa xong. */
-export function levelsDone(topic: Topic, done: string[]): [boolean, boolean, boolean] {
-  const f = (i: number) => {
-    const open = topic.levels[i].lessons.filter(isPublished);
-    return open.length > 0 && open.every((l) => done.includes(l.id));
+/** Số màn hiện ở trang chủ đề: "7 màn" (thẻ), "8 màn" / "8–11 màn" (tình huống); đang viết = null. */
+function screensOf(lesson: Lesson): string | null {
+  if (lesson.card) return `${lesson.card.screens.length} màn`;
+  if (lesson.story) {
+    const { min, max } = storyLengths(lesson.story);
+    return min === max ? `${min} màn` : `${min}–${max} màn`;
+  }
+  return null;
+}
+
+function summarizeLesson(lesson: Lesson): LessonSummary {
+  const { id, title, minutes, keywords } = lesson;
+  return { id, title, minutes, keywords, published: isPublished(lesson), screens: screensOf(lesson) };
+}
+
+/** Bản gọn của một chủ đề để gửi xuống trình duyệt: không có màn thẻ, không có lời tình huống. */
+export function summarizeTopic(topic: Topic): TopicSummary {
+  const { id, title, hook, keywords, terms, icon } = topic;
+  const [a, b, c] = topic.levels;
+  return {
+    id,
+    title,
+    hook,
+    keywords,
+    terms,
+    icon,
+    open: isOpen(topic),
+    levels: [
+      { lessons: a.lessons.map(summarizeLesson) },
+      { lessons: b.lessons.map(summarizeLesson) },
+      { lessons: c.lessons.map(summarizeLesson) },
+    ],
   };
-  return [f(0), f(1), f(2)];
 }
 
-/** Dòng nhắc ở bậc có bài mở được, chưa xong, khi bậc trước có bài đã đăng mà chưa xong. */
-export function levelHints(topic: Topic, done: string[]): [null, string | null, string | null] {
-  const d = levelsDone(topic, done);
-  const hint = (i: 1 | 2) =>
-    topic.levels[i].lessons.some(isPublished) &&
-    !d[i] &&
-    topic.levels[i - 1].lessons.some(isPublished) &&
-    !d[i - 1]
-      ? `nên xong bậc ${i} trước, nhưng vào luôn cũng được`
-      : null;
-  return [null, hint(1), hint(2)];
-}
-
-/** Chủ đề kế trong cùng nhóm. */
-export function nextTopic(topicId: string): Topic | undefined {
-  const list = groupOf(topicId)?.topics ?? [];
-  const i = list.findIndex((t) => t.id === topicId);
-  return i >= 0 ? list[i + 1] : undefined;
-}
-
-/** 12000 → "12.000đ" (tự chèn dấu chấm, không phụ thuộc locale). */
-export function formatVnd(n: number): string {
-  return `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}đ`;
-}
-
-/** "2026-12-18" → "18/12/2026". */
-export function formatDate(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
-}
-
-/** Đếm cụm cách nhau bởi khoảng trắng; dấu câu và ngoặc kép không tính, "5.000đ" là 1. */
-export function countSyllables(s: string): number {
-  return s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-}
-
-/** Tiền thuế nằm trong giá đã gồm thuế: price * rate / (100 + rate). */
-export function taxIncluded(price: number, rate: number): number {
-  return (price * rate) / (100 + rate);
+export function summarizeGroups(): GroupSummary[] {
+  return groups.map((g) => ({ id: g.id, title: g.title, topics: g.topics.map(summarizeTopic) }));
 }

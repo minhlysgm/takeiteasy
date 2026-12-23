@@ -15,5 +15,24 @@ export default defineConfig([
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }],
     },
   },
+  {
+    // Mã chạy ở trình duyệt chỉ được `import type` từ lib/topics và content/topics: kéo giá trị vào là cả kho nội dung
+    // (mọi bài, mọi hình) chui vào bundle khách. Server (app/, lib/topics.ts) mới đọc nội dung; client nhận bản tóm tắt qua props.
+    files: ["components/**/*.{ts,tsx}", "lib/format.ts", "lib/levels.ts", "lib/story.ts", "lib/search.ts", "lib/cardsDone.ts"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            { name: "@/lib/topics", allowTypeImports: true, message: "Client không import giá trị từ lib/topics (kéo cả kho nội dung vào bundle). Dùng bản tóm tắt qua props, hoặc `import type`." },
+            { name: "@/content/topics", allowTypeImports: true, message: "Client không import giá trị từ content/topics. Dùng bản tóm tắt qua props, hoặc `import type`." },
+          ],
+          patterns: [
+            { group: ["@/content/topics/**", "../**/content/topics", "../**/content/topics/**", "../**/lib/topics"], allowTypeImports: true, message: "Client chỉ được `import type` từ content/topics và lib/topics." },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores([".next/**", "out/**", "next-env.d.ts", "test-results/**", "playwright-report/**", ".ui-snaps/**"]),
 ]);

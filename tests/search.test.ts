@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { groups, suggestions } from "@/content/topics";
+import { suggestions } from "@/content/topics";
 import { fold, queryTerms, search, type SearchHit } from "@/lib/search";
+import { summarizeGroups } from "@/lib/topics";
+
+const groups = summarizeGroups();
 
 const show = (hits: SearchHit[]) => hits.map((h) => (h.kind === "topic" ? h.topic.id : `${h.topic.id}/${h.number}`));
 
@@ -53,6 +56,6 @@ describe("search trên dữ liệu thật", () => {
   it("mỗi gợi ý 'thử gõ' ra ít nhất một bài mở được", () => {
     expect(suggestions).toEqual(["thuế là gì", "trà sữa", "quỹ chung"]);
     for (const s of suggestions)
-      expect(search(s, groups).some((h) => h.kind === "lesson" && !!h.lesson.card), s).toBe(true);
+      expect(search(s, groups).some((h) => h.kind === "lesson" && h.lesson.published), s).toBe(true);
   });
 });

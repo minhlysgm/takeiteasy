@@ -1,5 +1,5 @@
-import type { Group, Lesson, Topic } from "@/content/topics/types";
-import { lessonsOf, type LevelNo } from "@/lib/topics";
+import type { GroupSummary, LessonSummary, TopicSummary } from "@/content/topics/types";
+import { lessonsOf, type LevelNo } from "@/lib/levels";
 
 /** Viết thường, bỏ dấu, đ → d. */
 export function fold(s: string): string {
@@ -27,8 +27,8 @@ export function queryTerms(q: string): string[] {
 }
 
 export type SearchHit =
-  | { kind: "topic"; topic: Topic; group: Group }
-  | { kind: "lesson"; topic: Topic; lesson: Lesson; level: LevelNo; number: number };
+  | { kind: "topic"; topic: TopicSummary; group: GroupSummary }
+  | { kind: "lesson"; topic: TopicSummary; lesson: LessonSummary; level: LevelNo; number: number };
 
 /** Mọi chữ trừ chữ cuối khớp đúng; chữ cuối chỉ cần là phần đầu (đang gõ dở). */
 function matches(terms: string[], haystack: string[]): boolean {
@@ -37,7 +37,7 @@ function matches(terms: string[], haystack: string[]): boolean {
   return terms.every((t, i) => (i < last ? set.has(t) : haystack.some((w) => w.startsWith(t))));
 }
 
-export function search(q: string, groups: Group[]): SearchHit[] {
+export function search(q: string, groups: GroupSummary[]): SearchHit[] {
   const terms = queryTerms(q);
   if (terms.length === 0) return [];
   const hits: SearchHit[] = [];
