@@ -125,6 +125,16 @@ export function PayslipGame({
   const grossVnd = digitsOnly(gross);
   const p = computePayslip({ gross: grossVnd, base: digitsOnly(shownBase), dependents });
 
+  const slipRef = useRef<HTMLDivElement>(null);
+  const showSlip = () => {
+    if (settling) return;
+    const slip = slipRef.current;
+    if (!slip) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    slip.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    slip.focus({ preventScroll: true });
+  };
+
   const stepDependents = (d: 1 | -1) => {
     if (settling) return;
     setDependents((n) => Math.min(MAX_DEPENDENTS, Math.max(0, n + d)));
@@ -141,6 +151,22 @@ export function PayslipGame({
         {screen.title}
       </h1>
       <p className="text-[14px] leading-[1.65] text-text [text-wrap:pretty]">{screen.hint}</p>
+
+      {/* Về tay ở đầu trò: lúc gõ (bàn phím che nửa dưới) vẫn thấy số đổi. Không phải vùng live — phiếu đã đọc lại rồi. */}
+      <button
+        type="button"
+        data-testid="net-top"
+        onClick={showSlip}
+        className="flex min-h-[56px] touch-manipulation items-center justify-between gap-3 border-[1.5px] border-text bg-surface px-[14px] py-2 text-left transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover"
+      >
+        <span className="flex flex-col gap-[2px]">
+          <span className="text-[15px] text-bright">Về tay</span>
+          <span className="text-[12.5px] text-muted">xem cả phiếu ↓</span>
+        </span>
+        <span data-testid="net-top-value" className="text-[26px] font-semibold tabular-nums text-accent-strong [overflow-wrap:anywhere]">
+          {dots(p.net)}
+        </span>
+      </button>
 
       <MoneyField id={grossId} label="Lương gross (trên hợp đồng), đồng/tháng" value={gross} onChange={setGross} ignore={settling} />
 
@@ -207,9 +233,11 @@ export function PayslipGame({
 
       {/* Phiếu: vùng live có sẵn từ lúc mount → đổi số là trình đọc màn hình đọc lại dòng đổi */}
       <div
+        ref={slipRef}
+        tabIndex={-1}
         data-testid="slip"
         aria-live="polite"
-        className="flex flex-col gap-[6px] border-[1.5px] border-text bg-surface px-4 pb-4 pt-[14px]"
+        className="flex scroll-mt-4 flex-col gap-[6px] border-[1.5px] border-text bg-surface px-4 pb-4 pt-[14px] focus:outline-none"
       >
         <p className="text-center font-hand text-[24px] leading-[1.2] text-ink">phiếu lương tháng này</p>
         <div aria-hidden="true" className="mb-[6px] mt-[2px] border-t border-dashed border-muted" />
