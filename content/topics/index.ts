@@ -4,6 +4,7 @@ import { story03 } from "./thue/story-03";
 import { story04 } from "./thue/story-04";
 import { story01 as grossNet01 } from "./gross-net/story-01";
 import { story02 as grossNet02 } from "./gross-net/story-02";
+import { card03 as grossNet03 } from "./gross-net/card-03";
 import type { Group, Level, Topic } from "./types";
 
 const writing = (): [Level, Level, Level] => [{ lessons: [] }, { lessons: [] }, { lessons: [] }];
@@ -105,6 +106,8 @@ const grossNet: Topic = {
     "lương đóng bảo hiểm",
     "phụ cấp",
     "trợ cấp thất nghiệp",
+    "phiếu lương",
+    "chứng từ khấu trừ thuế",
   ],
   icon: "M6 16 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M19 26 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
   levels: [
@@ -132,7 +135,18 @@ const grossNet: Topic = {
         },
       ],
     },
-    { lessons: [] },
+    {
+      lessons: [
+        {
+          id: "gross-net-03",
+          title: grossNet03.question,
+          minutes: 3,
+          keywords:
+            "phiếu lương bảng kê lương kiểm tra lương bị trừ đúng không tiền bảo hiểm trừ bao nhiêu 10,5% vssid tra cứu quá trình đóng bảo hiểm công ty có đóng bảo hiểm không etax mobile chứng từ khấu trừ thuế ủy quyền quyết toán tổng đài bhxh 1900 9068 tính lương net",
+          card: grossNet03,
+        },
+      ],
+    },
   ],
 };
 

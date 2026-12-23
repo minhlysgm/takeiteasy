@@ -25,14 +25,14 @@ describe("queryTerms", () => {
 });
 
 describe("search trên dữ liệu thật", () => {
-  it("'thuế' ra chủ đề Thuế rồi bốn bài của nó", () =>
-    expect(show(search("thuế", groups))).toEqual(["thue", "thue/1", "thue/2", "thue/3", "thue/4"]));
+  it("'thuế' ra chủ đề Thuế, bốn bài của nó, rồi bài kiểm phiếu lương (gross-net-03 có thuế bị trừ)", () =>
+    expect(show(search("thuế", groups))).toEqual(["thue", "thue/1", "thue/2", "thue/3", "thue/4", "gross-net/3"]));
   it("không dấu và chữ hoa cho cùng kết quả", () => {
     expect(show(search("thue", groups))).toEqual(show(search("thuế", groups)));
     expect(show(search("THUẾ", groups))).toEqual(show(search("thuế", groups)));
   });
-  it("'sao lương bị trừ' ra BHXH và Gross / Net", () =>
-    expect(show(search("sao lương bị trừ", groups))).toEqual(["bhxh", "gross-net"]));
+  it("'sao lương bị trừ' ra BHXH, Gross / Net và bài 'Lương về rồi, sao biết bị trừ đúng?'", () =>
+    expect(show(search("sao lương bị trừ", groups))).toEqual(["bhxh", "gross-net", "gross-net/3"]));
   it("'hoàn thuế' ra bài 4; 'trà sữa' ra bài 1", () => {
     expect(show(search("hoàn thuế", groups))).toEqual(["thue/4"]);
     expect(show(search("trà sữa", groups))).toEqual(["thue/1"]);

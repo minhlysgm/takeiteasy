@@ -375,7 +375,10 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(getLesson("bhxh", "1")).toBeUndefined();
   });
   it("allCards chỉ gồm bài đã đăng", () => {
-    expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([["thue", "thue-01", 1]]);
+    expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([
+      ["thue", "thue-01", 1],
+      ["gross-net", "gross-net-03", 3],
+    ]);
   });
   it("index đăng đúng ba tình huống Thuế (thue-02/03/04 mang story02/03/04) và gross-net-01, gross-net-02", () => {
     const thue = getTopic("thue")!;
@@ -391,12 +394,14 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       ["gross-net", "gross-net-02", 2],
     ]);
   });
-  it("gross-net-02 nằm ở bậc 2 của Gross / Net, mang story02; chủ đề có thêm ba khái niệm", () => {
+  it("gross-net-02 ở bậc 2, gross-net-03 (thẻ chạm có trò phiếu lương) ở bậc 3 của Gross / Net", () => {
     const gn = getTopic("gross-net")!;
     expect(lessonsOf(gn).map((r) => [r.number, r.level, r.lesson.id])).toEqual([
       [1, 1, "gross-net-01"],
       [2, 2, "gross-net-02"],
+      [3, 3, "gross-net-03"],
     ]);
+    expect(getLesson("gross-net", "3")?.lesson.card?.screens.at(-1)?.kind).toBe("payslip");
     expect(getLesson("gross-net", "2")?.lesson.story).toBe(grossNet02);
     expect(gn.terms).toEqual([
       "lương gross",
@@ -406,6 +411,8 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       "lương đóng bảo hiểm",
       "phụ cấp",
       "trợ cấp thất nghiệp",
+      "phiếu lương",
+      "chứng từ khấu trừ thuế",
     ]);
   });
   it("mọi tình huống đã đăng hợp lệ theo storyProblems; bài có story thì không có card và id khớp", () => {
