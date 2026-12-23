@@ -13,10 +13,13 @@ for (const { topic, card, number } of allCards()) {
     await openCard(page, `/chu-de/${topic.id}/${number}`);
     for (let n = 1; n <= card.screens.length; n++) {
       await expect(page.getByTestId("tap-card")).toHaveAttribute("data-screen", String(n));
-      if (card.screens[n - 1].kind === "say") {
+      const kind = card.screens[n - 1].kind;
+      if (kind === "say") {
         expect(await labelProblems(page.getByTestId("figure")), `màn ${n}`).toEqual([]);
-      } else {
+      } else if (kind === "pick") {
         await expect(page.getByTestId("pick-jar")).toBeVisible();
+      } else {
+        await expect(page.getByTestId("payslip")).toBeVisible();
       }
       if (n < card.screens.length) await page.getByRole("button", { name: "tiếp →" }).click();
     }

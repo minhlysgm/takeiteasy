@@ -11,10 +11,31 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 |---|---|---|---|---|---|---|---|
 | gross-net-01 | 1 | tình huống | Deal lương 20 triệu, là 20 triệu nào? | ⑦ trên web | 2026-12-23 | 9c3c3f8 | `content/topics/gross-net/story-01.ts` |
 | gross-net-02 | 2 | tình huống | Ghi lương bảo hiểm 6 triệu, mình mất gì? | ⑦ trên web | 2026-12-23 | ccb0c0f | `content/topics/gross-net/story-02.ts` |
+| gross-net-03 | 3 | thẻ chạm | Lương về rồi, sao biết bị trừ đúng? (tạm) | ② dàn ý — chờ trò "Phiếu lương" (task code) | | | |
 
 ## Bài đang làm
 
-(chưa có — dàn ý và nhật ký của gross-net-01, gross-net-02 xem trong lịch sử git của file này)
+### gross-net-03 · Lương về rồi, sao biết bị trừ đúng? (tên tạm)
+- Bậc · kiểu: 3 · Mình tự xử lý được — thẻ chạm, kết bằng trò "Phiếu lương của bạn" (Minh chốt 2026-12-23)
+- Câu hỏi gốc: lương về tài khoản rồi, làm sao tự kiểm công ty trừ bảo hiểm, thuế có đúng không, và có đóng thật không?
+- Vướng: chủ đề Gross / Net chưa có trò nào áp vào đời người đọc (quy tắc 5); trò hợp nhất là "phiếu lương của bạn"
+  (nhập gross + lương đóng bảo hiểm → ra số bảo hiểm, thuế, net để so với phiếu thật) — `content/topics/types.ts` chưa có
+  kiểu trò này → việc code. Hỏi Minh.
+- Dàn ý (Minh chốt 2026-12-23, giữ nguyên), mỗi màn một hình + một câu:
+  1. Lương về rồi, làm sao biết công ty trừ đúng?
+  2. Mở phiếu lương: tìm ba dòng — lương gross, tiền bảo hiểm trừ, tiền thuế trừ.
+  3. Bảo hiểm: lương đóng bảo hiểm × 10,5%. Ghi 20 triệu thì trừ 2,1 triệu. Lệch thì hỏi.
+  4. Lương đóng bảo hiểm thấp hơn lương thật? Đó là chuyện ở bài 2.
+  5. Công ty có đóng thật không? Mở ứng dụng VssID của BHXH: xem từng tháng công ty đóng trên mức lương bao nhiêu.
+  6. Thuế: thuế tạm trừ mỗi tháng; cuối năm xin công ty chứng từ khấu trừ, hoặc xem trên eTax Mobile.
+  7. Thấy lệch: hỏi HR/kế toán trước; vẫn không ổn thì báo cơ quan BHXH (kênh nào — tra).
+  8. Trò cuối (nếu làm): "Phiếu lương của bạn".
+- Khái niệm mới: phiếu lương, VssID (ứng dụng), quá trình đóng bảo hiểm.
+- Con số / điều cần tra: quyền người lao động được biết thông tin đóng bảo hiểm, công ty phải cung cấp (Luật BHXH 2024);
+  VssID là ứng dụng chính thức của BHXH Việt Nam, mục xem quá trình đóng (trang baohiemxahoi.gov.vn); kênh phản ánh khi
+  công ty không đóng / đóng thiếu (luật + trang chính thức); công ty phải trả phiếu lương / thông báo bảng kê lương
+  (Bộ luật Lao động); chứng từ khấu trừ thuế.
+- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý; chọn làm trò "Phiếu lương của bạn" trước (task code theo skill `workflow`), bài chờ — xong task thì sang ③
 
 ## Chữ Minh — đừng sửa
 

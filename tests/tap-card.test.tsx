@@ -4,7 +4,7 @@ import { TapCard } from "@/components/card/TapCard";
 import { getCardsDone } from "@/lib/cardsDone";
 import { card01 } from "@/content/topics/thue/card-01";
 import { getTopic } from "@/lib/topics";
-import type { SayScreen } from "@/content/topics/types";
+import type { Card, SayScreen } from "@/content/topics/types";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -201,6 +201,65 @@ describe("TapCard (thẻ 1)", () => {
     key("Escape");
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(btn);
+    expect(at()).toBe("1");
+  });
+});
+
+describe("TapCard với màn payslip (trò phiếu lương)", () => {
+  const payslipCard: Card = {
+    ...card01,
+    id: "thu-payslip",
+    screens: [
+      card01.screens[0],
+      { kind: "payslip", title: "Phiếu lương của bạn", hint: "Gõ lương của bạn vào." },
+    ],
+  };
+  const gross = () => screen.getByLabelText("Lương gross (trên hợp đồng), đồng/tháng") as HTMLInputElement;
+
+  beforeEach(() => {
+    localStorage.clear();
+    push.mockReset();
+    vi.useFakeTimers();
+    render(<TapCard topic={topic} card={payslipCard} level={3} />);
+  });
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
+
+  it("vào màn trò khi focus ở body → focus tiêu đề; vùng live đọc 'màn 2/2: <tiêu đề>'", () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    tap();
+    expect(at()).toBe("2");
+    const title = screen.getByRole("heading", { level: 1, name: "Phiếu lương của bạn" });
+    expect(title.getAttribute("tabindex")).toBe("-1");
+    expect(document.activeElement).toBe(title);
+    expect(screen.getByTestId("card-live").textContent).toBe("màn 2/2: Phiếu lương của bạn");
+  });
+
+  it("lờ thao tác trong 700ms đầu, sau đó mới nhận", () => {
+    next();
+    expect(root().getAttribute("data-settling")).toBe("true");
+    fireEvent.change(gross(), { target: { value: "30.000.0001" } });
+    expect(gross().value).toBe("20.000.000");
+    fireEvent.click(screen.getByRole("button", { name: "thêm một người phụ thuộc" }));
+    expect(screen.getByLabelText("Người phụ thuộc (con, cha mẹ… đã đăng ký)").textContent).toBe("0");
+
+    settle();
+    fireEvent.change(gross(), { target: { value: "30000000" } });
+    expect(gross().value).toBe("30.000.000");
+    fireEvent.click(screen.getByRole("button", { name: "thêm một người phụ thuộc" }));
+    expect(screen.getByLabelText("Người phụ thuộc (con, cha mẹ… đã đăng ký)").textContent).toBe("1");
+    expect(screen.getByTestId("slip-net").textContent).toBe("26.592.500");
+  });
+
+  it("phím ← khi đang gõ trong ô số: chỉ dời con trỏ, không lùi màn", () => {
+    next();
+    settle();
+    gross().focus();
+    fireEvent.keyDown(gross(), { key: "ArrowLeft" });
+    expect(at()).toBe("2");
+    fireEvent.keyDown(window, { key: "ArrowLeft" });
     expect(at()).toBe("1");
   });
 });

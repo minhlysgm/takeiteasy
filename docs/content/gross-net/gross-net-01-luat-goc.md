@@ -204,3 +204,19 @@ Kiểm với G = 22.611.000:
 4. **Nghị quyết UBTVQH về giảm trừ gia cảnh** (Luật 109 Điều 10 khoản 2) → 15,5 triệu đổi thì phải tính lại 17.780.000 và 22.611.000.
 5. **Sửa đổi toàn diện Luật BHXH giai đoạn 2027–2028** (Bộ Nội vụ đã nói sẽ nghiên cứu) — tra lại tỷ lệ 8%.
 6. Nghị định sửa NĐ 188/2025 (đang có dự thảo, phần ngân sách hỗ trợ) — kiểm xem có đụng khoản 1 Điều 6 không.
+
+---
+
+## Bổ sung cho trò phiếu lương
+
+Soát thêm ngày 2026-12-23 cho mức giảm trừ **người phụ thuộc** (trò phiếu lương có ô "người phụ thuộc"). Đọc hai chỗ, đều từ bản gốc:
+
+- **Luật Thuế TNCN 109/2025/QH15, Điều 10 khoản 1 điểm b** (đọc trong văn bản hợp nhất 192/2026/VBHN-LQ-VPQH, https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/192-vbhn-vpqh.signed.pdf, có lớp chữ):
+  > "b) Mức giảm trừ đối với mỗi người phụ thuộc là 6,2 triệu đồng/tháng."
+- **Nghị quyết 110/2025/UBTVQH15** (17/10/2025, https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/nq110cuaubtvqh.pdf, bản scan 1 trang — đã render ảnh và nhìn trực tiếp), Điều 1 điểm b:
+  > "b) Mức giảm trừ đối với mỗi người phụ thuộc là 6,2 triệu đồng/tháng."
+  Điều 2 khoản 1: hiệu lực từ 01/01/2026, áp dụng từ kỳ tính thuế năm 2026. (NQ này căn cứ Luật TNCN 04/2007; Luật 109/2025 giữ nguyên đúng con số khi đưa vào Điều 10.)
+
+**Kết luận:** 6.200.000 đồng/người phụ thuộc/tháng — khớp con số trò dùng, không lệch. Giảm trừ bản thân 15.500.000 cũng khớp cùng văn bản (điểm a). Chưa thấy văn bản nào đổi cho 2027 (xem Điểm 5).
+
+Nguồn cho tấm "nguồn": "Điều 10 khoản 1 điểm b, Luật Thuế thu nhập cá nhân số 109/2025/QH15"; "Điều 1 điểm b, Nghị quyết số 110/2025/UBTVQH15".

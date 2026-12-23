@@ -52,13 +52,20 @@ export interface PickScreen {
   jarAlt: string;
 }
 
-export type Screen = SayScreen | PickScreen;
+/** Trò cuối: gõ lương gross (và lương đóng bảo hiểm, số người phụ thuộc), xem phiếu lương và tiền về tay. Số liệu tính ở `lib/payslip.ts`; nguồn luật là `PAYSLIP_SOURCES`. */
+export interface PayslipScreen {
+  kind: "payslip";
+  title: string;
+  hint: string;
+}
+
+export type Screen = SayScreen | PickScreen | PayslipScreen;
 
 export interface Card {
   id: string;
   question: string;
   minutes: number;
-  rate: number; // % thuế đang dùng
+  rate?: number; // % thuế đang dùng; bắt buộc khi thẻ có màn "pick"
   screens: Screen[];
   sourceTitle: string;
   sources: string[];
