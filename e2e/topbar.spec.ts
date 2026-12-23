@@ -71,4 +71,12 @@ test("TC7 viewport-fit=cover và chân trang chừa vạch đáy iPhone", async 
   await page.goto("/chu-de/thue/3");
   await expect(page.getByTestId("story-body")).toBeVisible();
   expect(await footerClass("story")).toContain("safe-area-inset-bottom");
+
+  // Tấm "nguồn" cũng kéo tới sát đáy → đáy phải chừa vạch home; khi inset = 0 vẫn 28px như cũ
+  await openCard(page, "/chu-de/thue/1");
+  await page.getByRole("button", { name: "nguồn" }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible();
+  expect(await sheet.getAttribute("class")).toContain("safe-area-inset-bottom");
+  expect(await sheet.evaluate((el) => getComputedStyle(el).paddingBottom)).toBe("28px");
 });
