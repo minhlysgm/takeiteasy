@@ -79,6 +79,13 @@ describe("phần đọc sách tiếng Anh đã gỡ", () => {
     for (const word of banned) expect(text).not.toContain(word);
   });
 
+  it("token màu chết không còn", () => {
+    expect(readFileSync(join(ROOT, "lib/theme.css"), "utf8")).not.toContain("--danger");
+    const tw = readFileSync(join(ROOT, "tailwind.config.ts"), "utf8");
+    expect(tw).not.toContain("danger");
+    expect(tw).not.toMatch(/\bsel:/);
+  });
+
   it(".env.example không còn", () => {
     expect(existsSync(join(ROOT, ".env.example"))).toBe(false);
   });

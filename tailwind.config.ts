@@ -9,7 +9,7 @@ const config: Config = {
         bg: "var(--bg)", surface: "var(--surface)", text: "var(--text)",
         bright: "var(--bright)", muted: "var(--muted)", line: "var(--line)",
         accent: "var(--accent)", "accent-soft": "var(--accent-soft)", "accent-strong": "var(--accent-strong)", hover: "var(--hover)", ink: "var(--ink)", "ink-strong": "var(--ink-strong)",
-        danger: "var(--danger)", sel: "var(--sel)", scrim: "var(--scrim)",
+        scrim: "var(--scrim)",
       },
       fontFamily: {
         mono: ["var(--font-mono)", "SF Mono", "Menlo", "monospace"],

@@ -14,7 +14,6 @@
   --focus: #3fb950; /* viền focus bàn phím */
   --ink: #e3b341;
   --ink-strong: #f0c667;
-  --danger: #f85149;
   --sel: #24415e;
   --scrim: rgba(2, 6, 10, 0.55);
 }
@@ -33,7 +32,6 @@
   --focus: #1c1917; /* gần đen: tách khỏi xanh của accent và cam của ink */
   --ink: #a34a08; /* ≥ 4.5:1 trên cả --bg lẫn --surface (thanh mẹo) */
   --ink-strong: #92400e;
-  --danger: #b91c1c;
   --sel: #d3e3f5;
   --scrim: rgba(41, 37, 36, 0.35);
 }

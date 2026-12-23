@@ -23,7 +23,7 @@ Tên hiển thị trên web: **Người thú vị**. Kiến thức đời sống
 | `npm run lint` | ESLint (flat config `eslint.config.mjs`), cảnh báo cũng tính là hỏng |
 | `npm run verify` | type-check + lint + unit + build + e2e — **bắt buộc xanh trước khi báo "xong"** |
 | `npm run deploy:wait` | Chờ Vercel deploy xong commit hiện tại, in URL — `-- --env preview\|production` |
-| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 5 kịch bản: thư viện → chủ đề → bài (thẻ chạm + tình huống), tìm kiếm, không lỗi console, bài 1 ở 390px (Production: `https://takeiteasy-navy.vercel.app`) |
+| `npm run smoke -- <URL>` | Kiểm nhanh bản đã deploy — 6 kịch bản: thư viện → chủ đề → bài (thẻ chạm + tình huống), tìm kiếm, không lỗi console, bài 1 ở 390px, link cũ chuyển về trang chủ (Production: `https://takeiteasy-navy.vercel.app`) |
 | `npm run ui:snap` | Chụp màn hình desktop/mobile × sáng/tối vào `.ui-snaps/` |
 
 ## Cấu trúc
