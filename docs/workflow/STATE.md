@@ -5,9 +5,10 @@
 
 ## Đang làm
 
-_(trống)_
+**Task: "Người thú vị" đợt 2 — ba bài tình huống của Thuế** · Cỡ **L · UI** · nhánh `task/nguoi-thu-vi-dot-2` · **Trạm ② Làm rõ** (Minh "ok làm đợt 2" 2026-12-23)
 
-_(đề xuất kế: **[L · UI] Người thú vị đợt 2** — backlog 0d: trình chơi tình huống + ba bài Thuế cắt từ bản 3 + đọc luật gốc; spec `2026-12-22-nguoi-thu-vi-thu-vien-design.md` mục "Đợt 2" (tiêu chí 18–28), Minh còn phải duyệt ba câu vá ở mục H; ghi chép thảo luận + chữ của Minh + điểm luật cần đối chiếu ở `docs/superpowers/specs/2026-12-22-nguoi-thu-vi-lich-su-thao-luan.md`. Vụn vặt hoãn từ ⑥ đợt 1 ở backlog 0f. **Nhớ:** sau 01/01/2027 tra lại mức thuế GTGT — backlog 0a.)_
+- Spec đã duyệt chung cho hai đợt: `docs/superpowers/specs/2026-12-22-nguoi-thu-vi-thu-vien-design.md` mục G (trình chơi), H (cắt ba bài + ba câu vá), I (đọc luật gốc), tiêu chí 18–28. Câu chữ bản 3 + đồ thị màn nằm trong `docs/superpowers/specs/2026-12-22-tinh-huong-thue-mockup.dc.html` (biến `N`, `KQ`); ghi chép + chữ của Minh: `…-lich-su-thao-luan.md`.
+- Đang làm: một agent đọc văn bản luật gốc (6 điểm mục I + soát trò cuối), kết quả ghi ở scratchpad `luat-thue-dot2.md` → gom với ba câu vá mục H thành một lượt hỏi Minh → plan đợt 2.
 
 ## Backlog
 0a. **[S] Tra lại mức thuế GTGT sau 01/01/2027** — thẻ thuế 1 dạy 10%; tới 21/12/2026 chưa có văn bản gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026). Nếu có gia hạn: hỏi Minh đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000) và câu chữ; nếu không: chỉ cập nhật `checkedOn` + dòng nguồn 3 trong `content/topics/thue/card-01.ts`. Kèm việc của Minh: nhìn hoá đơn KOI thật, bấm thử thẻ trên iPhone thật.
