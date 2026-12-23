@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent 
 import { useRouter } from "next/navigation";
 import type { Story, StoryScreen, StorySay, Topic } from "@/content/topics/types";
 import type { LevelNo } from "@/lib/levels";
-import { isEnd, screenById } from "@/lib/story";
+import { DEFAULT_STEP, drawEndMs, isEnd, screenById, wordsOf } from "@/lib/story";
 import { markCardDone } from "@/lib/cardsDone";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { Figure } from "@/components/card/Figure";
@@ -23,11 +23,11 @@ const ignoreRepeat = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
 /** Mỗi tiếng của lời là một ô riêng, hiện ở giây `line.at + i * step`. */
 function sayWords(s: StorySay) {
   return s.lines.flatMap((line) =>
-    line.text.split(" ").map((t, i) => ({
+    wordsOf(line.text).map((t, i) => ({
       t,
       big: !!line.big,
       strong: !!line.strong,
-      delay: (line.at + i * (line.step ?? 0.07)).toFixed(2),
+      delay: (line.at + i * (line.step ?? DEFAULT_STEP)).toFixed(2),
     })),
   );
 }
@@ -35,7 +35,6 @@ function sayWords(s: StorySay) {
 /** Giờ hiện tại — chỉ gọi trong cú bấm / effect, không gọi lúc render. */
 const now = () => Date.now();
 
-/** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
 /** Lần ghé bài đầu tiên của tài liệu này (chuyển trang kiểu SPA không đặt lại). */
 let firstMountDone = false;
 
@@ -60,6 +59,7 @@ function firstEntryTime(): number {
   }
 }
 
+/** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
 const liveText = (s: StoryScreen) => (s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : "");
 
 /**
@@ -101,15 +101,15 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
   }, []);
 
   // Đổi màn: phần giữa cuộn về đầu; focus rơi về body (nút vừa bấm đã bị gỡ) thì đưa về đầu màn; tới màn cuối thì ghi đã xem.
-  const firstVisit = useRef(true);
+  // `focusedKey` giữ key của lần ghé đã xử lý: lần chạy đầu (null) và lần chạy lại cùng key (StrictMode chạy effect hai lần) không đụng focus.
+  const focusedKey = useRef<string | null>(null);
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
     checkMore();
     if (end) markCardDone(story.id);
-    if (firstVisit.current) {
-      firstVisit.current = false;
-      return;
-    }
+    const previous = focusedKey.current;
+    focusedKey.current = key;
+    if (previous === null || previous === key) return;
     const a = document.activeElement;
     if (!a || a === document.body) (tapRef.current ?? headRef.current)?.focus({ preventScroll: true });
   }, [key, end, story.id, checkMore]);
@@ -146,7 +146,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
   /** Chạm / "tiếp →" / phím →: đang vẽ thì hiện đủ, đã hiện đủ thì sang màn kế. */
   const advance = () => {
     if (screen.kind !== "say") return;
-    const drawing = !reduced && revealedRef.current !== key && now() - enteredAt.current < screen.duration * 1000;
+    const drawing = !reduced && revealedRef.current !== key && now() - enteredAt.current < drawEndMs(screen);
     if (drawing) {
       revealedRef.current = key;
       setRevealedKey(key);
