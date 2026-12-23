@@ -8,6 +8,11 @@ Tên hiển thị trên web: **Người thú vị**. Kiến thức đời sống
 - Chủ dự án là **Minh**: nói tiếng Việt, xưng "tui". Trả lời tiếng Việt, ngắn gọn, đời thường.
 - Minh **không nhớ cú pháp**. Khi Minh nói "tiếp", "task tiếp theo", "làm tiếp", "ok/duyệt",
   "đang tới đâu rồi", hoặc mô tả task mới → **đọc `docs/workflow/STATE.md` rồi dùng skill `workflow`**.
+- Minh nói về **nội dung một bài** (câu chữ, ý, hình): "bài mới", "viết bài", "viết tiếp", "sửa bài <id>" → dùng skill `viet-bai`,
+  **không** dùng `workflow`. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là `workflow`.
+  "ok/duyệt/chốt/ổn" thuộc về **câu hỏi gần nhất** trong cuộc trò chuyện: `viet-bai` vừa hỏi hoặc vừa gửi link (bài ở ②–⑥) → `viet-bai`;
+  `workflow` vừa hỏi → `workflow`. Session mới chưa hỏi gì: chỉ một bên đang chờ (`docs/workflow/STATE.md`, hoặc `SO-BAI.md`
+  kể cả trên nhánh `bai/*`) thì theo bên đó; cả hai cùng chờ → hỏi Minh "ok cho cái nào?".
 - Quy trình 7 trạm: ① Nhận task → ② Làm rõ → ③ Chốt spec → ④ Plan → ⑤ Build → ⑥ Kiểm thử & soi UI → ⑦ Nghiệm thu.
   Push = Vercel deploy: ⑥ push nhánh → smoke bản Preview → gửi link cho Minh; ⑦ Minh "ok" → merge, push `main`
   → smoke Production. Chi tiết (kèm bảng model cho sub-agent) trong `.claude/skills/workflow/SKILL.md`.
@@ -34,6 +39,7 @@ Tên hiển thị trên web: **Người thú vị**. Kiến thức đời sống
 - `lib/` còn lại: `useTheme` (sáng/tối), `useMediaQuery`, `breakpoints`, `useSheetBehavior` (tấm trượt), localStorage khoá `tie:*`
 - `next.config.mjs` — `redirects()`: link cũ của phần đọc sách tiếng Anh (đã gỡ: kệ sách và màn đọc) chuyển về `/`
 - `scripts/deploy/` — `deploy:wait`, `smoke` · `e2e/smoke/*.smoke.ts` — bộ smoke (config riêng `playwright.smoke.config.ts`, `npm run e2e` không nhặt)
+- `docs/content/<chủ đề>/SO-BAI.md` — sổ bài: mỗi bài đang ở đâu (ý, dàn ý, đã trên web chưa), skill `viet-bai` đọc và ghi vào đây
 - `docs/superpowers/specs|plans/` — spec & plan đã duyệt · `docs/workflow/STATE.md` — trạng thái + backlog (cũ: `DA-XONG.md`)
 
 ## Thẻ chạm (kiến thức đời sống)

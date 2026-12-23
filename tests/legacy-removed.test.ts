@@ -109,7 +109,7 @@ describe("phần đọc sách tiếng Anh đã gỡ", () => {
     },
   );
 
-  it.each([".claude/skills/bien-tap", "docs/content"])("%s không còn", (p) => {
+  it.each([".claude/skills/bien-tap", "docs/content/the-subtle-art"])("%s không còn", (p) => {
     expect(existsSync(join(ROOT, p))).toBe(false);
   });
 
