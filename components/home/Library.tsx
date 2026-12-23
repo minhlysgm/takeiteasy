@@ -6,7 +6,7 @@ import { TopicRow } from "@/components/topic/TopicRow";
 import type { Group, Topic } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
 import { search, type SearchHit } from "@/lib/search";
-import { LEVEL_NAMES, isOpen, levelsDone } from "@/lib/topics";
+import { LEVEL_NAMES, isOpen, isPublished, levelsDone } from "@/lib/topics";
 
 const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 const DASHED_BOX = "flex flex-col gap-[6px] border-[1.5px] border-dashed px-[14px]";
@@ -25,7 +25,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
     </svg>
   );
 
-  if (!lesson.card) {
+  if (!isPublished(lesson)) {
     return (
       <div
         data-testid="lesson-hit"

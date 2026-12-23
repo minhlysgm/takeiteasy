@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
 import type { Group, Topic } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
-import { LEVEL_NAMES, lessonsOf, levelHints, levelsDone, nextTopic } from "@/lib/topics";
+import { storyLengths } from "@/lib/story";
+import { LEVEL_NAMES, isPublished, lessonsOf, levelHints, levelsDone, nextTopic } from "@/lib/topics";
 import { TopicRow } from "./TopicRow";
 
 const BTN =
@@ -67,6 +68,15 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
                 {level.lessons.map((lesson, j) => {
                   const ref = refs.find((r) => r.lesson.id === lesson.id)!;
                   const seen = done.includes(lesson.id);
+                  const published = isPublished(lesson);
+                  const len = lesson.story ? storyLengths(lesson.story) : null;
+                  const count = lesson.card
+                    ? `${lesson.card.screens.length} màn`
+                    : len
+                      ? len.min === len.max
+                        ? `${len.min} màn`
+                        : `${len.min}–${len.max} màn`
+                      : "";
                   return (
                     <div
                       key={lesson.id}
@@ -76,15 +86,15 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
                     >
                       <span
                         className={`text-[16.5px] font-semibold leading-[1.45] [overflow-wrap:anywhere] ${
-                          lesson.card ? "text-bright" : "text-text"
+                          published ? "text-bright" : "text-text"
                         }`}
                       >
                         {lesson.title}
                       </span>
-                      {lesson.card ? (
+                      {published ? (
                         <>
                           <span className="text-[12.5px] text-muted">
-                            {lesson.card.screens.length} màn · chừng {lesson.minutes} phút
+                            {count} · chừng {lesson.minutes} phút
                           </span>
                           <Link
                             href={`/chu-de/${topic.id}/${ref.number}`}

@@ -1,5 +1,5 @@
 import { groups } from "@/content/topics";
-import type { Card, Group, Lesson, Topic } from "@/content/topics/types";
+import type { Card, Group, Lesson, Story, Topic } from "@/content/topics/types";
 
 export { groups };
 
@@ -30,9 +30,14 @@ export function lessonsOf(topic: Topic): LessonRef[] {
   );
 }
 
-/** Có ít nhất một bài có card. */
+/** Bài đã đăng = có thẻ chạm hoặc tình huống; không có cả hai thì còn "đang viết". */
+export function isPublished(lesson: Lesson): boolean {
+  return !!(lesson.card || lesson.story);
+}
+
+/** Có ít nhất một bài đã đăng. */
 export function isOpen(topic: Topic): boolean {
-  return lessonsOf(topic).some((r) => r.lesson.card);
+  return lessonsOf(topic).some((r) => isPublished(r.lesson));
 }
 
 /** index là chuỗi lấy từ URL; chỉ nhận dạng /^[1-9]\d*$/; trả cả bài đang viết. */
@@ -50,20 +55,29 @@ export function allCards(): { topic: Topic; card: Card; number: number }[] {
   );
 }
 
+export function allStories(): { topic: Topic; story: Story; number: number }[] {
+  return topics.flatMap((topic) =>
+    lessonsOf(topic).flatMap((r) => (r.lesson.story ? [{ topic, story: r.lesson.story, number: r.number }] : [])),
+  );
+}
+
 /** Bậc xong khi mọi bài đã đăng của bậc đều xong; bậc chưa có bài đăng thì chưa xong. */
 export function levelsDone(topic: Topic, done: string[]): [boolean, boolean, boolean] {
   const f = (i: number) => {
-    const open = topic.levels[i].lessons.filter((l) => l.card);
+    const open = topic.levels[i].lessons.filter(isPublished);
     return open.length > 0 && open.every((l) => done.includes(l.id));
   };
   return [f(0), f(1), f(2)];
 }
 
-/** Dòng nhắc ở bậc có bài mở được, chưa xong, khi bậc trước chưa xong. */
+/** Dòng nhắc ở bậc có bài mở được, chưa xong, khi bậc trước có bài đã đăng mà chưa xong. */
 export function levelHints(topic: Topic, done: string[]): [null, string | null, string | null] {
   const d = levelsDone(topic, done);
   const hint = (i: 1 | 2) =>
-    topic.levels[i].lessons.some((l) => l.card) && !d[i] && !d[i - 1]
+    topic.levels[i].lessons.some(isPublished) &&
+    !d[i] &&
+    topic.levels[i - 1].lessons.some(isPublished) &&
+    !d[i - 1]
       ? `nên xong bậc ${i} trước, nhưng vào luôn cũng được`
       : null;
   return [null, hint(1), hint(2)];

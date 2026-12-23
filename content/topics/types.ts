@@ -63,12 +63,74 @@ export interface Card {
   checkedOn: string; // ISO "2026-12-18"
 }
 
+/** Một dòng kể: hiện ở giây `at`, gõ ra `step` giây mỗi tiếng (mặc định 0.07). */
+export interface StoryLine {
+  at: number;
+  text: string;
+  step?: number;
+  big?: true;
+}
+
+/** Màn kể: hình + lời. Không có `next` = màn cuối. `duration` = giây tới lúc hình và lời vẽ xong. */
+export interface StorySay {
+  kind: "say";
+  id: string;
+  figure: Figure;
+  lines: StoryLine[];
+  duration: number;
+  strong?: true;
+  next?: string;
+}
+
+/** Màn chọn nhánh: 2–3 phương án, mỗi phương án dẫn tới một màn. */
+export interface StoryChoice {
+  kind: "choice";
+  id: string;
+  question: string;
+  prompt: string;
+  options: { label: string; to: string }[];
+}
+
+export interface SalaryOption {
+  label: string;
+  self: string;
+  summary: string;
+}
+
+/** Trò cuối của tình huống: chọn mức lương, so tự quyết toán với uỷ quyền. Luôn là màn cuối. */
+export interface StoryGame {
+  kind: "salary-game";
+  id: string;
+  title: string;
+  intro: string;
+  options: SalaryOption[];
+  defaultIndex: number;
+  selfLabel: string;
+  delegateLabel: string;
+  delegateResult: string;
+  note: string;
+  again: { label: string; to: string };
+}
+
+export type StoryScreen = StorySay | StoryChoice | StoryGame;
+
+/** Tình huống rẽ nhánh: đồ thị các màn, đi từ `start` tới một màn cuối. */
+export interface Story {
+  id: string;
+  start: string;
+  screens: StoryScreen[];
+  sourceTitle: string;
+  sources: string[];
+  checkedOn: string; // ISO "2026-12-23"
+}
+
 export interface Lesson {
   id: string;
   title: string;
   minutes: number;
   keywords: string;
-  card?: Card; // không có card = đang viết
+  card?: Card; // một bài có card hoặc story, không có cả hai
+  story?: Story; // không có cả hai = đang viết
 }
 
 export interface Level {

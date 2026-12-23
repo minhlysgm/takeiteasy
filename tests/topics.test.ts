@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { COIN_SPOTS } from "@/components/card/PickGame";
 import { card01 } from "@/content/topics/thue/card-01";
-import type { Card, FigurePart, Lesson, PickScreen, SayScreen, Topic } from "@/content/topics/types";
+import type { Card, FigurePart, Lesson, PickScreen, SayScreen, Story, Topic } from "@/content/topics/types";
 import {
   allCards,
   countSyllables,
@@ -13,6 +13,7 @@ import {
   getTopic,
   groups,
   isOpen,
+  isPublished,
   levelHints,
   levelsDone,
   lessonsOf,
@@ -352,5 +353,24 @@ describe("bậc xong và dòng nhắc", () => {
     const u = fake([[L("a")], [L("c")], [L("e")]]);
     expect(levelHints(u, ["a"])).toEqual([null, null, "nên xong bậc 2 trước, nhưng vào luôn cũng được"]);
     expect(levelHints(getTopic("thue")!, [])).toEqual([null, null, null]);
+  });
+  it("isPublished: có card hoặc story; không có cả hai thì chưa đăng", () => {
+    const story = { id: "s", start: "a", screens: [], sourceTitle: "", sources: [], checkedOn: "" } as Story;
+    expect(isPublished(L("a"))).toBe(true);
+    expect(isPublished({ ...L("b", false), story })).toBe(true);
+    expect(isPublished(L("c", false))).toBe(false);
+  });
+  it("bài có story là bài đã đăng: bậc 1 có card đã xong + story chưa xong → bậc 1 chưa xong (đợt 2 lên)", () => {
+    const story = { id: "s", start: "a", screens: [], sourceTitle: "", sources: [], checkedOn: "" } as Story;
+    const t = fake([[L("a"), { ...L("b", false), story }], [L("c", false)], [L("e", false)]]);
+    expect(levelsDone(t, ["a"])).toEqual([false, false, false]);
+    expect(levelsDone(t, ["a", "b"])).toEqual([true, false, false]);
+    expect(isOpen(fake([[L("a", false), { ...L("b", false), story }], [], []]))).toBe(true);
+  });
+  it("dòng nhắc không nhắc xong bậc trước khi bậc trước không có bài đăng", () => {
+    const t = fake([[L("a", false)], [L("c")], [L("e")]]);
+    expect(levelHints(t, [])).toEqual([null, null, "nên xong bậc 2 trước, nhưng vào luôn cũng được"]);
+    const t2 = fake([[L("a", false)], [L("c", false)], [L("e")]]);
+    expect(levelHints(t2, [])).toEqual([null, null, null]);
   });
 });
