@@ -36,6 +36,30 @@ function sayWords(s: StorySay) {
 const now = () => Date.now();
 
 /** Chỉ màn kể được đọc qua vùng aria-live; màn chọn / trò cuối đã được đọc khi focus rơi vào tiêu đề h1. */
+/** Lần ghé bài đầu tiên của tài liệu này (chuyển trang kiểu SPA không đặt lại). */
+let firstMountDone = false;
+
+/**
+ * Mốc bắt đầu vẽ màn đầu. Mở thẳng bài (tải cứng đúng đường dẫn này): hình vẽ từ lúc trang hiện ra, sớm hơn lúc React
+ * nạp xong rất nhiều trên máy chậm → lấy giờ bắt đầu tải trang để cú chạm sau khi hình vẽ xong không bị nuốt.
+ * Vào bài từ link trong ứng dụng (đã ở trong trang lâu, `performance.now()` không đặt lại) → lấy giờ lúc vào bài.
+ * Thiếu API nào thì dùng giờ lúc vào bài.
+ */
+function firstEntryTime(): number {
+  const mounted = now();
+  const first = !firstMountDone;
+  firstMountDone = true;
+  if (!first) return mounted;
+  try {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (!nav || new URL(nav.name).pathname !== location.pathname) return mounted;
+    const start = mounted - performance.now();
+    return Number.isFinite(start) ? start : mounted;
+  } catch {
+    return mounted;
+  }
+}
+
 const liveText = (s: StoryScreen) => (s.kind === "say" ? s.lines.map((l) => l.text).join(" ") : "");
 
 /** Có hover thật (chuột) mới đổi nền — trên cảm ứng :hover dính sau cú chạm. */
@@ -75,9 +99,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
   }, []);
 
   useEffect(() => {
-    // Màn đầu: hình bắt đầu vẽ từ lúc trang hiện ra (CSS chạy từ lần vẽ đầu), không phải lúc React nạp xong —
-    // máy chậm hai mốc này cách nhau xa → tính từ lúc bắt đầu tải trang để cú chạm sau khi hình vẽ xong không bị nuốt.
-    enteredAt.current = Date.now() - performance.now();
+    enteredAt.current = firstEntryTime();
     setReady(true);
   }, []);
 

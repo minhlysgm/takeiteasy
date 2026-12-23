@@ -36,6 +36,19 @@ test.describe("chuyển động bình thường", () => {
     await expect(story(page)).toHaveAttribute("data-revealed", "false");
   });
 
+  test("T19b vào bài bằng link từ trang chủ đề (đã ở trong trang lâu): chạm đầu chỉ hiện đủ, chưa sang màn", async ({ page }) => {
+    await page.goto("/chu-de/thue");
+    // ở trang lâu hơn thời lượng vẽ màn đầu (5,5s) trước khi bấm vào bài — giờ tải trang cũ hơn nhiều so với lúc vào bài
+    await page.waitForFunction(() => performance.now() > 6500);
+    await page.locator('[data-lesson="thue-03"]').getByRole("link", { name: "bắt đầu →" }).click();
+    await expect(page.locator('[data-testid="story"][data-ready="true"]')).toBeVisible();
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+  });
+
   test("J + K màn kể: bản chữ cho trình đọc là cả câu, từng chữ bị ẩn; vùng aria-live đọc đúng lời màn kể", async ({ page }) => {
     await openStory(page, "/chu-de/thue/3");
     await expect(page.getByTestId("story-say-sr")).toHaveText(sayOf(story03, "s0"));
