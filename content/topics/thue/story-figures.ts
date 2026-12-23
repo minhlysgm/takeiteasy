@@ -19,7 +19,7 @@ export const figMinh: Figure = {
     { kind: "text", text: "công ty F", x: 292, y: 204, size: 20, tone: "text", anchor: "middle", at: 3.1, enter: "sweep" },
     { kind: "group", enter: "pop", at: 4.7, parts: [
       { kind: "path", d: "M88 211 L212 211 A4 4 0 0 1 216 215 L216 245 A4 4 0 0 1 212 249 L88 249 A4 4 0 0 1 84 245 L84 215 A4 4 0 0 1 88 211 Z", tone: "ink" },
-      { kind: "text", text: "7.000.000đ", x: 150, y: 237, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600 },
+      { kind: "text", text: "7.000.000đ", x: 150, y: 237.5, size: 20, tone: "ink", anchor: "middle", font: "mono", weight: 600 },
     ] },
   ],
 };
@@ -258,10 +258,10 @@ export const figChat: Figure = {
     { kind: "text", text: "khách hàng", x: 180, y: 34, size: 20, tone: "text", anchor: "middle", at: 0.4, enter: "sweep" },
     { kind: "path", d: "M44 48 L316 48", tone: "text", at: 0.5 },
     { kind: "path", d: "M92 56 L306 56 A12 12 0 0 1 318 68 L318 108 A12 12 0 0 1 306 120 L92 120 A12 12 0 0 1 80 108 L80 68 A12 12 0 0 1 92 56 Z", tone: "text", at: 1 },
-    { kind: "text", text: "Chị ơi em gửi file báo giá,", x: 94, y: 83, size: 20, tone: "text", at: 1.2, enter: "sweep" },
+    { kind: "text", text: "Chị ơi em gửi file báo giá,", x: 94, y: 84, size: 20, tone: "text", at: 1.2, enter: "sweep" },
     { kind: "text", text: "chị kiểm tra nhé", x: 94, y: 107, size: 20, tone: "text", at: 1.6, enter: "sweep" },
     { kind: "path", d: "M54 130 L280 130 A12 12 0 0 1 292 142 L292 160 A12 12 0 0 1 280 172 L54 172 A12 12 0 0 1 42 160 L42 142 A12 12 0 0 1 54 130 Z", tone: "ink", at: 2.2 },
-    { kind: "text", text: "Chị chuyển rồi, em check nghe", x: 56, y: 157, size: 20, tone: "text", at: 2.4, enter: "sweep" },
+    { kind: "text", text: "Chị chuyển rồi, em check nghe", x: 56, y: 158, size: 20, tone: "text", at: 2.4, enter: "sweep" },
   ],
 };
 
@@ -272,10 +272,10 @@ export const figChatNoti: Figure = {
   parts: [
     { kind: "path", d: "M46 6 L314 6 A16 16 0 0 1 330 22 L330 238 A16 16 0 0 1 314 254 L46 254 A16 16 0 0 1 30 238 L30 22 A16 16 0 0 1 46 6 Z", tone: "text" },
     { kind: "path", d: "M92 56 L306 56 A12 12 0 0 1 318 68 L318 108 A12 12 0 0 1 306 120 L92 120 A12 12 0 0 1 80 108 L80 68 A12 12 0 0 1 92 56 Z", tone: "text" },
-    { kind: "text", text: "Chị ơi em gửi file báo giá,", x: 94, y: 83, size: 20, tone: "text" },
+    { kind: "text", text: "Chị ơi em gửi file báo giá,", x: 94, y: 84, size: 20, tone: "text" },
     { kind: "text", text: "chị kiểm tra nhé", x: 94, y: 107, size: 20, tone: "text" },
     { kind: "path", d: "M54 130 L280 130 A12 12 0 0 1 292 142 L292 160 A12 12 0 0 1 280 172 L54 172 A12 12 0 0 1 42 160 L42 142 A12 12 0 0 1 54 130 Z", tone: "ink" },
-    { kind: "text", text: "Chị chuyển rồi, em check nghe", x: 56, y: 157, size: 20, tone: "text" },
+    { kind: "text", text: "Chị chuyển rồi, em check nghe", x: 56, y: 158, size: 20, tone: "text" },
     { kind: "group", enter: "fall", at: 0.2, parts: [
       { kind: "path", d: "M46 12 L314 12 A8 8 0 0 1 322 20 L322 46 A8 8 0 0 1 314 54 L46 54 A8 8 0 0 1 38 46 L38 20 A8 8 0 0 1 46 12 Z", tone: "accent", bg: true },
       { kind: "text", text: "Tài khoản: +9.000.000đ", x: 180, y: 39, size: 20, tone: "accent-strong", anchor: "middle", font: "mono", weight: 600 },

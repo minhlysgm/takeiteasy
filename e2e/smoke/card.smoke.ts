@@ -25,17 +25,17 @@ async function openCardAndGoTo(page: Page, n: number) {
   await page.goto("/");
   await topicRow(page).click();
   await expect(page).toHaveURL(TOPIC);
-  await page.getByRole("link", { name: "bắt đầu →" }).click();
+  await page.locator('[data-lesson="thue-01"]').getByRole("link", { name: "bắt đầu →" }).click();
   await expect(page).toHaveURL(LESSON_1);
   await expect(page.locator('[data-testid="tap-card"][data-ready="true"]')).toBeVisible();
   await forwardTo(page, n);
 }
 
-/** Xong bài 1 thì về trang chủ đề: bậc 1 đã xong, tiến độ 1/3 bậc. */
-async function expectTopicLevel1Done(page: Page) {
+/** Xong bài 1 thì về trang chủ đề: bài 1 thành "đọc lại"; bậc 1 còn bài 2 (tình huống) nên chưa xong. */
+async function expectLesson1Done(page: Page) {
   await expect(page).toHaveURL(TOPIC);
-  await expect(page.locator('[data-testid="level"][data-level="1"]')).toHaveAttribute("data-done", "true");
-  await expect(page.getByTestId("topic-progress")).toContainText("đã hiểu 1/3 bậc");
+  await expect(page.locator('[data-lesson="thue-01"]').getByRole("link", { name: "đọc lại" })).toBeVisible();
+  await expect(page.getByTestId("topic-progress")).toContainText("đã hiểu 0/3 bậc");
 }
 
 /** Màn 7: chọn cà phê, xe, bữa trưa → thuế 12.000đ. */
@@ -50,7 +50,7 @@ test("thư viện → chủ đề → bài 1 → màn 7 → xong → về trang 
   await openCardAndGoTo(page, 7);
   await pickThree(page);
   await page.getByRole("button", { name: "xong" }).click();
-  await expectTopicLevel1Done(page);
+  await expectLesson1Done(page);
 });
 
 test("thư viện → gõ tìm → bài", async ({ page }) => {
@@ -82,7 +82,7 @@ test("không có lỗi đỏ qua thư viện → chủ đề → bài 1", async 
   await forwardTo(page, 7);
   await pickThree(page);
   await page.getByRole("button", { name: "xong" }).click();
-  await expectTopicLevel1Done(page);
+  await expectLesson1Done(page);
   await page.waitForLoadState("networkidle").catch(() => {});
 
   expect(errors).toEqual([]);

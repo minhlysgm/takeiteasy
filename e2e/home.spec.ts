@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { goToScreen } from "./tap-helpers";
+import { choose, next, openStory, settled, through } from "./story-helpers";
 
 const row = (page: Page, id: string) => page.locator(`[data-testid="topic-row"][data-topic="${id}"]`);
 const box = (page: Page) => page.getByRole("searchbox", { name: "tìm chủ đề hoặc câu hỏi" });
@@ -39,7 +40,7 @@ test("TC3+TC4 gõ 'thuế' / 'thue' / 'THUẾ': cùng kết quả, hộp 'Mới 
     await expect(page.getByTestId("route-box")).toHaveCount(0);
   }
   await expect(page.locator('[data-lesson="thue-04"]')).toContainText("Thuế · bậc 3 · mình tự xử lý được");
-  await expect(page.locator('[data-lesson="thue-04"]')).toHaveAttribute("data-state", "draft");
+  await expect(page.locator('[data-lesson="thue-04"]')).toHaveAttribute("data-state", "open");
 });
 
 test("TC5 'sao lương bị trừ' ra BHXH và Gross / Net, đều đang viết", async ({ page }) => {
@@ -98,10 +99,17 @@ test("TC8 mỗi gợi ý 'thử gõ' điền đúng chữ và ra kết quả có
   }
 });
 
-test("TC10 xem xong thẻ 1 rồi về thư viện: 'đã hiểu 1/3', một ô tô đặc", async ({ page }) => {
+test("TC10 xem xong thẻ 1 và bài 2 rồi về thư viện: 'đã hiểu 1/3', một ô tô đặc", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/chu-de/thue/1");
   await expect(page.locator('[data-testid="tap-card"][data-ready="true"]')).toBeVisible();
   await goToScreen(page, 7);
+  await page.getByRole("button", { name: "xong" }).click();
+  await openStory(page, "/chu-de/thue/2");
+  await through(page, ["t1", "tq", "cq"]);
+  await choose(page, "Vì nhà nước có sẵn tiền rồi.", "g1");
+  await next(page, "t2");
+  await settled(page);
   await page.getByRole("button", { name: "xong" }).click();
   await page.getByRole("link", { name: "về thư viện" }).click();
   await expect(row(page, "thue")).toContainText("3 bậc · đã hiểu 1/3");

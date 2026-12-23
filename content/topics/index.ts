@@ -1,4 +1,7 @@
 import { card01 } from "./thue/card-01";
+import { story02 } from "./thue/story-02";
+import { story03 } from "./thue/story-03";
+import { story04 } from "./thue/story-04";
 import type { Group, Level, Topic } from "./types";
 
 const writing = (): [Level, Level, Level] => [{ lessons: [] }, { lessons: [] }, { lessons: [] }];
@@ -26,6 +29,7 @@ const thue: Topic = {
           title: "Thuế là gì, sao tui phải đóng?",
           minutes: 2,
           keywords: "thuế là gì sao phải đóng quỹ chung tiền thuế đi đâu bắt buộc xây trường bệnh viện",
+          story: story02,
         },
       ],
     },
@@ -37,6 +41,7 @@ const thue: Topic = {
           minutes: 3,
           keywords:
             "làm thêm job ngoài freelance bị trừ 10% khấu trừ thuế tạm tính 9 triệu chuyển thiếu tiền đặt cọc",
+          story: story03,
         },
       ],
     },
@@ -48,6 +53,7 @@ const thue: Topic = {
           minutes: 3,
           keywords:
             "quyết toán thuế uỷ quyền ủy quyền tự làm hoàn thuế lấy lại tiền etax mobile chứng từ khấu trừ",
+          story: story04,
         },
       ],
     },

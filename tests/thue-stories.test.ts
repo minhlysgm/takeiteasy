@@ -17,7 +17,7 @@ const linesOf = (story: Story, id: string): string[] => {
   return s.lines.map((l) => l.text);
 };
 
-describe("ba bài tình huống Thuế (chưa đăng ký)", () => {
+describe("ba bài tình huống Thuế", () => {
   it.each(stories)("%s hợp lệ theo storyProblems", (_id, story) => {
     expect(storyProblems(story)).toEqual([]);
   });

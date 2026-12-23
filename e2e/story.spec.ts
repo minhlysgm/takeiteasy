@@ -1,0 +1,295 @@
+import { test, expect, type Page } from "@playwright/test";
+import { story02 } from "@/content/topics/thue/story-02";
+import { story03 } from "@/content/topics/thue/story-03";
+import { story04 } from "@/content/topics/thue/story-04";
+import type { Story } from "@/content/topics/types";
+import { screenById } from "@/lib/story";
+import { goToScreen, openCard } from "./tap-helpers";
+import { back, choose, next, openStory, settled, story, through } from "./story-helpers";
+
+// Bài tình huống — tiêu chí 18–25, 27 và Review Focus 1, 2, 3, 5 (spec 2026-12-22-nguoi-thu-vi-thu-vien-design.md).
+
+const TOPIC = /\/chu-de\/thue$/;
+const tap = (page: Page) => page.getByRole("button", { name: "câu tiếp theo" });
+const say = (page: Page) => page.getByTestId("story-say");
+const sayOf = (s: Story, id: string) => {
+  const x = screenById(s, id);
+  if (x?.kind !== "say") throw new Error(`${s.id} màn ${id} không phải màn kể`);
+  return x.lines.map((l) => l.text).join(" ");
+};
+
+test.describe("chuyển động bình thường", () => {
+  test("T19 chạm lúc đang vẽ: hiện đủ, chưa sang màn; chạm nữa mới sang", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+  });
+
+  test("RF1 bấm đúp lớp chạm ngay khi vào: lần 1 hiện đủ, lần 2 sang s1 — không nhảy tới s2", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await tap(page).dblclick();
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+    await page.waitForTimeout(300);
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+    // lùi về s0 là lần ghé mới: vẽ lại, chạm lần đầu chỉ hiện đủ
+    await page.getByRole("button", { name: "← trước" }).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+    await expect(story(page)).toHaveAttribute("data-revealed", "false");
+  });
+
+  test("RF1 giữ Enter trên lớp chạm: chỉ nhận lần đầu (hiện đủ), không sang màn", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await tap(page).focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+  });
+
+  test("phím → lúc đang vẽ cũng chỉ hiện đủ; lần nữa mới sang", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await page.keyboard.press("ArrowRight");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+    await page.keyboard.press("ArrowRight");
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+  });
+});
+
+test.describe("giảm chuyển động", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("T18 mở bài 2, 3, 4: đúng màn đầu, đúng lời, đúng tên bài, thanh trên ghi chủ đề · bậc", async ({ page }) => {
+    for (const [path, s, title, level] of [
+      ["/chu-de/thue/2", story02, "Thuế là gì, sao tui phải đóng?", 1],
+      ["/chu-de/thue/3", story03, "Làm thêm 10 triệu, sao về có 9?", 2],
+      ["/chu-de/thue/4", story04, "Cuối năm: uỷ quyền hay tự quyết toán?", 3],
+    ] as const) {
+      await openStory(page, path);
+      await expect(story(page)).toHaveAttribute("data-screen", s.start);
+      await expect(say(page)).toHaveText(sayOf(s, s.start));
+      await expect(page.getByTestId("story-title")).toHaveText(title);
+      await expect(page.locator("header")).toContainText(`Thuế · bậc ${level}`);
+      await expect(page).toHaveTitle(`${title} — Người thú vị`);
+    }
+    await expect(say(page)).toContainText("Nhắc lại chút:");
+    await openStory(page, "/chu-de/thue/2");
+    await expect(say(page)).toHaveText("“Thuế là gì? Sao tui phải đóng?”");
+  });
+
+  test("T27 + RF5 chạm một lần là sang màn ngay; lời hiện đủ, không vẽ dần", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    await tap(page).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+    const names = await page.locator("[data-testid='story-say'] .fig-word").evaluateAll((els) =>
+      els.map((e) => getComputedStyle(e).animationName),
+    );
+    expect(names.length).toBeGreaterThan(5);
+    expect(new Set(names)).toEqual(new Set(["none"]));
+  });
+
+  test("giữ Enter trên lớp chạm (giảm chuyển động): chỉ sang một màn", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await tap(page).focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+    await page.waitForTimeout(200);
+    await expect(story(page)).toHaveAttribute("data-screen", "s1");
+  });
+
+  test("T20 màn chọn: không có 'tiếp →', phím → không làm gì; bấm phương án → đúng màn", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await expect(page.getByRole("button", { name: "tiếp →" })).toHaveCount(0);
+    // nút "tiếp →" vừa bấm bị gỡ → focus về đầu màn chọn, không rơi về body
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1, name: "“1 triệu của tui đâu?”" })).toBeVisible();
+    await expect(page.getByTestId("story-body").getByText("Minh nên làm gì?")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(story(page)).toHaveAttribute("data-screen", "c1");
+    await choose(page, "Thôi kệ, chắc là phí gì đó.", "r1b");
+  });
+
+  test("T21 + RF2 '← trước' lùi đúng đường đã đi; màn đầu thì nút không bấm được", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await expect(page.getByRole("button", { name: "← trước" })).toBeDisabled();
+    await page.keyboard.press("ArrowLeft");
+    await expect(story(page)).toHaveAttribute("data-screen", "s0");
+    await expect(page).toHaveURL(/\/chu-de\/thue\/3$/);
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await choose(page, "Thôi kệ, chắc là phí gì đó.", "r1b");
+    await back(page, "c1");
+    // RF2: chọn r1a, lùi, chọn r1c → đi đúng lối mới, lùi tiếp theo đúng đường mới
+    await choose(page, "Nhắn đòi: “Chị ơi, bên chị chuyển thiếu 1 triệu”", "r1a");
+    await back(page, "c1");
+    await choose(page, "Hỏi: “Chị ơi, 1 triệu kia đi đâu ạ?”", "r1c");
+    await next(page, "k1");
+    await back(page, "r1c");
+    await back(page, "c1");
+    await page.keyboard.press("ArrowLeft");
+    await expect(story(page)).toHaveAttribute("data-screen", "s3");
+  });
+
+  test("T22 bài 4: lối uỷ quyền, lối tự làm, lối hỏi lại — cả ba tới trò cuối", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
+    await through(page, ["whyA", "endA"]);
+    await expect(say(page)).toContainText("Minh phải tự quyết toán.");
+    await next(page, "game");
+    await expect(page.getByRole("heading", { level: 1, name: "Còn lương của bạn thì sao?" })).toBeVisible();
+
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ để em tự làm.”", "r2b");
+    await through(page, ["whyB", "hB", "endB"]);
+    await expect(page.getByTestId("figure")).toContainText("+1.000.000đ");
+    await next(page, "game");
+
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Tự làm có khó không chị?”", "e1");
+    await next(page, "c2b");
+    await expect(page.getByTestId("story-body").getByText("Giờ thì Minh nên trả lời sao?")).toBeVisible();
+    await settled(page);
+    const opts = page.getByTestId("story-option");
+    await expect(opts).toHaveCount(2);
+    expect(await opts.allTextContents()).toEqual(["“Dạ em uỷ quyền, cho khoẻ.”", "“Dạ để em tự làm.”"]);
+    await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
+    await through(page, ["whyA", "endA", "game"]);
+  });
+
+  test("whyA: dòng 'Thuế thật: 0 đồng.' in đậm, các dòng khác không", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ em uỷ quyền, cho khoẻ.”", "r2a");
+    await next(page, "whyA");
+    const weights = await page.locator("[data-testid='story-say'] .fig-word").evaluateAll((els) =>
+      els.map((e) => [e.textContent, getComputedStyle(e).fontWeight]),
+    );
+    const bold = weights.filter(([, w]) => Number(w) >= 600).map(([t]) => t);
+    expect(bold).toEqual(["Thuế", "thật:", "0", "đồng."]);
+  });
+
+  test("T23 + RF3 trò cuối: bốn mức lương; 'quay lại chọn nhánh kia' rồi '← trước' về màn chị nhân sự", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ để em tự làm.”", "r2b");
+    await through(page, ["whyB", "hB", "endB", "game"]);
+    await settled(page);
+    const game = screenById(story04, "game");
+    if (game?.kind !== "salary-game") throw new Error("game");
+    await expect(page.getByRole("button", { name: "20 triệu" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("salary-self")).toHaveText(game.options[1].self);
+    await expect(page.getByTestId("salary-result")).toContainText("Nếu tự quyết toán");
+    await expect(page.getByTestId("salary-result")).toContainText("Nếu uỷ quyền cho công ty");
+    await expect(page.getByTestId("salary-result")).toContainText("1 triệu giữ nguyên");
+    const want = ["được trả lại cả 1.000.000đ", "được trả lại 500.000đ", "không thêm, không bớt", "phải nộp thêm 1.000.000đ"];
+    for (const [i, label] of ["10 triệu", "20 triệu", "40 triệu", "60 triệu"].entries()) {
+      await page.getByRole("button", { name: label }).click();
+      await expect(page.getByTestId("salary-self")).toHaveText(want[i]);
+      await expect(page.getByTestId("salary-summary")).toHaveText(game.options[i].summary);
+      await expect(page.getByRole("button", { name: label })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator('[data-testid="salary-option"][aria-pressed="true"]')).toHaveCount(1);
+    }
+    await expect(page.getByText("Tính cho người chưa có người phụ thuộc.")).toBeVisible();
+    await page.getByRole("button", { name: "quay lại chọn nhánh kia" }).click();
+    await expect(story(page)).toHaveAttribute("data-screen", "c2b");
+    await back(page, "s4");
+    await back(page, "q0");
+  });
+
+  test("T24 xem hết bốn bài: trang chủ đề 3/3 bậc, ba số bậc ✓; thư viện tô đặc ba ô", async ({ page }) => {
+    await openCard(page);
+    await goToScreen(page, 7);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 0/3 bậc"); // bậc 1 còn bài 2
+
+    await openStory(page, "/chu-de/thue/2");
+    await through(page, ["t1", "tq", "cq"]);
+    await choose(page, "Vì mọi người đã góp sẵn từ trước.", "g2");
+    await next(page, "t2");
+    await expect(page.getByRole("button", { name: "tiếp →" })).toHaveCount(0);
+    await settled(page);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 1/3 bậc");
+
+    await openStory(page, "/chu-de/thue/3");
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await choose(page, "Hỏi: “Chị ơi, 1 triệu kia đi đâu ạ?”", "r1c");
+    await through(page, ["k1", "k2", "k3"]);
+    await settled(page);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 2/3 bậc");
+
+    await openStory(page, "/chu-de/thue/4");
+    await through(page, ["q0", "s4", "c2"]);
+    await choose(page, "“Dạ để em tự làm.”", "r2b");
+    await through(page, ["whyB", "hB", "endB", "game"]);
+    await settled(page);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 3/3 bậc");
+    for (const n of [1, 2, 3]) {
+      const lv = page.locator(`[data-testid="level"][data-level="${n}"]`);
+      await expect(lv).toHaveAttribute("data-done", "true");
+      await expect(lv).toContainText("✓");
+    }
+    await page.goto("/");
+    const row = page.locator('[data-testid="topic-row"][data-topic="thue"]');
+    await expect(row).toContainText("3 bậc · đã hiểu 3/3");
+    await expect(row.locator('[data-testid="level-dot"][data-on="true"]')).toHaveCount(3);
+  });
+
+  test("tới màn cuối mới tính là xong; ✕ giữa chừng không tính", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/2");
+    await through(page, ["t1", "tq"]);
+    await page.getByRole("link", { name: "đóng bài" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    await expect(page.locator('[data-lesson="thue-02"]').getByRole("link", { name: "bắt đầu →" })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("tie:cards-done"))).toBeNull();
+  });
+
+  test("T25 'nguồn': dòng nguồn + ngày kiểm lại; Esc đóng, focus về nút; tấm mở thì phím mũi tên không đổi màn", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/4");
+    await next(page, "q0");
+    const btn = page.getByRole("button", { name: "nguồn" });
+    await btn.click();
+    const dialog = page.getByRole("dialog", { name: story04.sourceTitle });
+    await expect(dialog).toBeVisible();
+    await expect(page.getByTestId("source-line")).toHaveCount(story04.sources.length);
+    expect(await page.getByTestId("source-line").count()).toBeGreaterThan(0);
+    await expect(page.getByTestId("source-checked")).toContainText("23/12/2026");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowLeft");
+    await expect(story(page)).toHaveAttribute("data-screen", "q0");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(btn).toBeFocused();
+    await expect(story(page)).toHaveAttribute("data-screen", "q0");
+  });
+
+  test("bàn phím: chọn phương án bằng Enter → màn kể mới, focus không rơi về body", async ({ page }) => {
+    await openStory(page, "/chu-de/thue/3");
+    await through(page, ["s1", "s2", "s3", "c1"]);
+    await settled(page);
+    await page.getByRole("button", { name: "Thôi kệ, chắc là phí gì đó.", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(story(page)).toHaveAttribute("data-screen", "r1b");
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+    await page.keyboard.press("ArrowRight");
+    await expect(story(page)).toHaveAttribute("data-screen", "k1");
+  });
+});
