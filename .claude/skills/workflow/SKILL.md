@@ -92,12 +92,10 @@ Cập nhật STATE sau mỗi task con. Xong → sang ⑥ luôn.
 
 **Lệnh báo lỗi → dừng, báo Minh nguyên lời nhắn, không chạy lặp, không sửa code:**
 - `smoke` thoát **4** = bản deploy bị Vercel khoá đăng nhập. Nhờ Minh tắt Vercel Authentication (Vercel → Settings →
-  Deployment Protection) — không phải sửa code; lưu ý cho Minh: tắt rồi người ngoài cũng gọi được tra nghĩa trên bản
-  Preview, vẫn bị trần $9 và 30 lượt/giờ chặn. Minh "ok" = đã tắt → chạy lại smoke; vẫn 4 → báo lại.
+  Deployment Protection) — không phải sửa code. Minh "ok" = đã tắt → chạy lại smoke; vẫn 4 → báo lại.
   Không bỏ qua bước Preview.
 - `smoke` thoát **5** (không vào được URL) hoặc `deploy:wait` thoát khác 0 (1 Vercel báo hỏng · 2 quá giờ ·
   3 GitHub lỗi / hết lượt hỏi · 4 commit chưa push · 64 lỗi git) → báo lời nhắn của lệnh + đề xuất bước kế.
-- Smoke xanh nhưng tra nghĩa **skipped** (bị giới hạn lượt) → ghi rõ trong báo cáo là lần này chưa kiểm được tra nghĩa.
 
 **⑦ Nghiệm thu** _(cổng: Minh duyệt)_ — Báo cáo ngắn: làm được gì, bằng chứng (output test, ảnh
 chụp, link Preview), những quyết định bạn tự chọn, và một dòng "sub-agent: N haiku · N sonnet · N opus".

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -81,5 +81,38 @@ describe("phần đọc sách tiếng Anh đã gỡ", () => {
 
   it(".env.example không còn", () => {
     expect(existsSync(join(ROOT, ".env.example"))).toBe(false);
+  });
+
+  it.each(["CLAUDE.md", ".claude/skills/workflow/SKILL.md", ".claude/skills/ui-review/SKILL.md"])(
+    "%s không còn nhắc phần đọc sách",
+    (file) => {
+      const text = readFileSync(join(ROOT, file), "utf8").toLowerCase();
+      for (const word of [
+        "/sach",
+        "/read/",
+        "components/reader",
+        "bien-tap",
+        "tra nghĩa",
+        "npm run audio",
+        "npm run content",
+        "content/books",
+      ]) {
+        expect(text, `${file} còn chứa "${word}"`).not.toContain(word);
+      }
+    },
+  );
+
+  it.each([".claude/skills/bien-tap", "docs/content"])("%s không còn", (p) => {
+    expect(existsSync(join(ROOT, p))).toBe(false);
+  });
+
+  it("không còn spec/plan cũ của phần đọc sách", () => {
+    const old = ["2026-08-25-", "2026-11-05-", "2026-11-06-"];
+    for (const dir of ["plans", "specs"]) {
+      const left = readdirSync(join(ROOT, "docs/superpowers", dir)).filter((f) =>
+        old.some((prefix) => f.startsWith(prefix)),
+      );
+      expect(left, `docs/superpowers/${dir} còn file cũ`).toEqual([]);
+    }
   });
 });
