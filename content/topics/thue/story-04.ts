@@ -185,7 +185,7 @@ export const story04: Story = {
     "Điều 68 khoản 2 điểm a, Nghị định số 253/2026/NĐ-CP (hoàn thuế khi thuế đã nộp lớn hơn thuế phải nộp)",
     "Điều 10 khoản 5 điểm a và điểm c, Nghị định số 252/2026/NĐ-CP ngày 30/06/2026 (hạn nộp hồ sơ quyết toán: cuối tháng thứ 3 và cuối tháng thứ 4 sau năm dương lịch)",
     "Điều 22 khoản 1 điểm b, Thông tư số 89/2026/TT-BTC ngày 30/06/2026 (giấy ủy quyền quyết toán mẫu 08/UQ-QTT-TNCN)",
-    "Phụ lục I điểm 7.1.c.2, Thông tư số 89/2026/TT-BTC (thành phần hồ sơ quyết toán của cá nhân, có bản sao chứng từ khấu trừ) — nếu truyện nói đến chứng từ",
+    "Phụ lục I điểm 7.1.c.2, Thông tư số 89/2026/TT-BTC (thành phần hồ sơ quyết toán của cá nhân, có bản sao chứng từ khấu trừ)",
     "Trò cuối: lương mỗi tháng trừ 15,5 triệu rồi tính theo biểu 5 bậc; job ngoài 10 triệu đã khấu trừ 1 triệu. Có trừ bảo hiểm bắt buộc thì bốn kết quả vẫn như vậy.",
   ],
   checkedOn: "2026-12-23",

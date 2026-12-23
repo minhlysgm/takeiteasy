@@ -132,6 +132,16 @@ describe("ba bài tình huống Thuế (chưa đăng ký)", () => {
     expect(game.again).toEqual({ label: "quay lại chọn nhánh kia", to: "c2b" });
   });
 
+  it("nguồn: đủ số dòng, không lọt ghi chú biên tập", () => {
+    expect(stories.map(([, s]) => s.sources.length)).toEqual([2, 3, 10]);
+    for (const [, story] of stories) {
+      for (const line of story.sources) {
+        expect(line).not.toContain("nếu truyện");
+        expect(line).not.toContain(" — ");
+      }
+    }
+  });
+
   it("nguồn: không trích văn bản hết hiệu lực", () => {
     for (const [, story] of stories) {
       expect(story.sourceTitle).toBe("Số và luật lấy ở đâu?");
