@@ -230,6 +230,7 @@ test("Về tay ở đầu trò: trên ô gross, bằng số của phiếu, đổ
   await open(page);
   const top = page.getByTestId("net-top");
   await expect(top).toContainText("Về tay");
+  await expect(top).toHaveAccessibleName("Về tay 17.780.000, xem cả phiếu");
   await expect(page.getByTestId("net-top-value")).toHaveText("17.780.000");
   await expect(slip(page, "net")).toHaveText("17.780.000");
   // nằm trên ô lương gross
@@ -249,7 +250,9 @@ test("chạm 'Về tay' ở đầu trò thì phiếu cuộn vào khung nhìn (39
   await open(page);
   await expect(page.getByTestId("slip")).not.toBeInViewport({ ratio: 0.5 });
   await page.getByTestId("net-top").click();
-  await expect(page.getByTestId("slip")).toBeInViewport({ ratio: 0.5 });
+  await expect(page.getByTestId("slip")).toBeFocused();
+  // phiếu hiện trọn trong khung thẻ (không chỉ lộ một góc)
+  await expect(page.getByTestId("slip")).toBeInViewport({ ratio: 1 });
 });
 
 /** Chiều cao các ô nhập và nút −/+; font-size tính ra của mọi chữ trong trò. */

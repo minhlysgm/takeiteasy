@@ -156,6 +156,7 @@ export function PayslipGame({
       <button
         type="button"
         data-testid="net-top"
+        aria-label={`Về tay ${dots(p.net)}, xem cả phiếu`}
         onClick={showSlip}
         className="flex min-h-[56px] touch-manipulation items-center justify-between gap-3 border-[1.5px] border-text bg-surface px-[14px] py-2 text-left transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover"
       >
@@ -237,7 +238,7 @@ export function PayslipGame({
         tabIndex={-1}
         data-testid="slip"
         aria-live="polite"
-        className="flex scroll-mt-4 flex-col gap-[6px] border-[1.5px] border-text bg-surface px-4 pb-4 pt-[14px] focus:outline-none"
+        className="flex scroll-mt-4 flex-col gap-[6px] border-[1.5px] border-text bg-surface px-4 pb-4 pt-[14px]"
       >
         <p className="text-center font-hand text-[24px] leading-[1.2] text-ink">phiếu lương tháng này</p>
         <div aria-hidden="true" className="mb-[6px] mt-[2px] border-t border-dashed border-muted" />
