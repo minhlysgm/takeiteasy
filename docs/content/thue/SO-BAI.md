@@ -15,7 +15,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 | thue-04 | 3 | tình huống | Cuối năm: uỷ quyền hay tự quyết toán? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-04.ts` |
 | thue-05 | 2 | thẻ chạm | Tăng lương mà nhảy bậc thuế, có bị lỗ không? | ⑦ trên web | 2026-12-23 | 0b640fd | `content/topics/thue/card-05.ts` |
 | thue-06 | 3 | thẻ chạm | Nuôi mẹ ở quê, có được bớt thuế không? | ⑦ trên web | 2026-12-23 | 7707aac | `content/topics/thue/card-06.ts` |
-| thue-07 | 2 | thẻ chạm | Thưởng Tết có bị trừ thuế không? | ④ nháp | | | `content/topics/thue/card-07.ts` |
+| thue-07 | 2 | thẻ chạm | Thưởng Tết có bị trừ thuế không? | ⑥ soát | | | `content/topics/thue/card-07.ts` |
 
 Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-figures.ts`. Commit là commit merge vào `main`.
 
@@ -46,6 +46,7 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
 - Nhánh: `bai/thue-07` · link Preview: https://takeiteasy-7k0yyu3gt-minhly-3677s-projects.vercel.app/chu-de/thue/5
 - Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "thưởng Tết có bị trừ thuế") · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
   · 2026-12-23 ③ tra luật xong · 2026-12-23 ④ nháp: 7 màn kể + trò phiếu lương, verify xanh (vitest 360 / e2e 156, e2e cổng 3107)
+  · 2026-12-23 ⑤ Minh: "ổn rồi", không sửa chữ · 2026-12-23 ⑥ soát: đọc lại 7 màn, verify xanh (vitest 360 / e2e 156); Minh dặn soát xong lên web luôn
 
 <!-- Mẫu cho một bài đang làm — chép xuống dưới, điền dần theo trạm:
 ### thue-05 · <tên tạm>
