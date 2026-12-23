@@ -25,17 +25,17 @@ async function openCardAndGoTo(page: Page, n: number) {
   await page.goto("/");
   await topicRow(page).click();
   await expect(page).toHaveURL(TOPIC);
-  await page.getByRole("link", { name: "bắt đầu →" }).click();
+  await page.locator('[data-lesson="thue-01"]').getByRole("link", { name: "bắt đầu →" }).click();
   await expect(page).toHaveURL(LESSON_1);
   await expect(page.locator('[data-testid="tap-card"][data-ready="true"]')).toBeVisible();
   await forwardTo(page, n);
 }
 
-/** Xong bài 1 thì về trang chủ đề: bậc 1 đã xong, tiến độ 1/3 bậc. */
-async function expectTopicLevel1Done(page: Page) {
+/** Xong bài 1 thì về trang chủ đề: bài 1 thành "đọc lại"; bậc 1 còn bài 2 (tình huống) nên chưa xong. */
+async function expectLesson1Done(page: Page) {
   await expect(page).toHaveURL(TOPIC);
-  await expect(page.locator('[data-testid="level"][data-level="1"]')).toHaveAttribute("data-done", "true");
-  await expect(page.getByTestId("topic-progress")).toContainText("đã hiểu 1/3 bậc");
+  await expect(page.locator('[data-lesson="thue-01"]').getByRole("link", { name: "đọc lại" })).toBeVisible();
+  await expect(page.getByTestId("topic-progress")).toContainText("đã hiểu 0/3 bậc");
 }
 
 /** Màn 7: chọn cà phê, xe, bữa trưa → thuế 12.000đ. */
@@ -50,7 +50,7 @@ test("thư viện → chủ đề → bài 1 → màn 7 → xong → về trang 
   await openCardAndGoTo(page, 7);
   await pickThree(page);
   await page.getByRole("button", { name: "xong" }).click();
-  await expectTopicLevel1Done(page);
+  await expectLesson1Done(page);
 });
 
 test("thư viện → gõ tìm → bài", async ({ page }) => {
@@ -82,8 +82,40 @@ test("không có lỗi đỏ qua thư viện → chủ đề → bài 1", async 
   await forwardTo(page, 7);
   await pickThree(page);
   await page.getByRole("button", { name: "xong" }).click();
-  await expectTopicLevel1Done(page);
+  await expectLesson1Done(page);
   await page.waitForLoadState("networkidle").catch(() => {});
 
   expect(errors).toEqual([]);
+});
+
+// T28 — bài tình huống (bài 4 của Thuế): nhánh "tự làm" → trò cuối → "xong". Giảm chuyển động để một lần chạm là sang màn.
+test.describe("bài tình huống", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("T28 bài 4 → nhánh tự làm → trò lương 40 triệu → xong → về trang chủ đề", async ({ page }) => {
+    const story = page.getByTestId("story");
+    const settled = () => expect(story).not.toHaveAttribute("data-settling", "true");
+    const next = async (to: string) => {
+      await page.getByRole("button", { name: "tiếp →" }).click();
+      await expect(story).toHaveAttribute("data-screen", to);
+    };
+
+    await page.goto("/chu-de/thue/4");
+    await expect(page.locator('[data-testid="story"][data-ready="true"]')).toBeVisible();
+    await expect(story).toHaveAttribute("data-screen", "n0");
+    for (const to of ["q0", "s4", "c2"]) await next(to);
+
+    await settled();
+    await page.getByRole("button", { name: "“Dạ để em tự làm.”", exact: true }).click();
+    await expect(story).toHaveAttribute("data-screen", "r2b");
+    for (const to of ["whyB", "hB", "endB", "game"]) await next(to);
+
+    await expect(page.getByRole("heading", { level: 1, name: "Còn lương của bạn thì sao?" })).toBeVisible();
+    await settled();
+    await page.getByRole("button", { name: "40 triệu" }).click();
+    await expect(page.getByTestId("salary-self")).toContainText("không thêm, không bớt");
+
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+  });
 });

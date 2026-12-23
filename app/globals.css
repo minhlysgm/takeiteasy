@@ -45,6 +45,20 @@ body { background: var(--bg); color: var(--text); }
 .fig-fade { animation: fig-fade 0.4s ease-out backwards; }
 .fig-slide { animation: fig-slide 0.7s ease-out backwards; }
 .fig-fall { animation: fig-fall 0.7s ease-in backwards; }
+@keyframes fig-sweep {
+  from { clip-path: inset(-30% 100% -30% -5%); opacity: 0; }
+  12% { opacity: 1; }
+  to { clip-path: inset(-30% -5% -30% -5%); opacity: 1; }
+}
+@keyframes fig-pop { from { opacity: 0; transform: scale(1.9); } to { opacity: 1; transform: none; } }
+@keyframes fig-word { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.fig-sweep { animation: fig-sweep 0.45s linear backwards; }
+.fig-pop { animation: fig-pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; transform-box: fill-box; transform-origin: center; }
+.fig-word { animation: fig-word 0.24s ease-out backwards; }
+/* đang vẽ mà chạm → hiện đủ ngay (player đặt data-revealed="true" lên tổ tiên) */
+[data-revealed="true"] .fig-pen, [data-revealed="true"] .fig-fade, [data-revealed="true"] .fig-slide,
+[data-revealed="true"] .fig-fall, [data-revealed="true"] .fig-sweep, [data-revealed="true"] .fig-pop,
+[data-revealed="true"] .fig-word { animation: none; }
 .fig-coin { transition: transform 0.45s cubic-bezier(0.5, 0, 0.9, 0.6), opacity 0.15s; }
 
 /* thẻ chạm: tấm "nguồn" trượt lên — components/card/SourceSheet dùng */
@@ -59,7 +73,7 @@ body { background: var(--bg); color: var(--text); }
   .arrow-draw { animation: none; stroke-dashoffset: 0; }
   .reveal, .reveal-1, .reveal-2, .reveal-3 { animation: none; opacity: 1; }
   .animate-passage-in { animation: none; }
-  .fig-pen, .fig-fade, .fig-slide, .fig-fall { animation: none; }
+  .fig-pen, .fig-fade, .fig-slide, .fig-fall, .fig-sweep, .fig-pop, .fig-word { animation: none; }
   .fig-coin { transition: none; }
   .sheet-up { animation: none; }
 }

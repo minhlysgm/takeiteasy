@@ -4,6 +4,8 @@ import type { Figure as FigureData, FigurePart, Tone } from "@/content/topics/ty
 const mau = (tone: Tone) => `var(--${tone})`;
 const tre = (at: number): CSSProperties => ({ animationDelay: `${at}s` });
 const FONT_TAY = 'var(--font-hand), "Comic Sans MS", cursive';
+const FONT_MONO = 'var(--font-mono), "SF Mono", Menlo, monospace';
+const LOP_CHU = { slide: "fig-slide", sweep: "fig-sweep", pop: "fig-pop" } as const;
 
 /** Vẽ một phần của hình; `at` = giây bắt đầu chuyển động, không có `at` = hiện sẵn. */
 function Part({ part }: { part: FigurePart }) {
@@ -13,7 +15,7 @@ function Part({ part }: { part: FigurePart }) {
         <path
           data-part="path"
           d={part.d}
-          fill={part.solid ? mau(part.tone) : "none"}
+          fill={part.solid ? mau(part.tone) : part.bg ? "var(--surface)" : "none"}
           stroke={mau(part.tone)}
           strokeWidth={2.4}
           strokeLinecap="round"
@@ -39,11 +41,12 @@ function Part({ part }: { part: FigurePart }) {
           x={part.x}
           y={part.y}
           fill={mau(part.tone)}
-          fontFamily={FONT_TAY}
+          fontFamily={part.font === "mono" ? FONT_MONO : FONT_TAY}
+          fontWeight={part.weight}
           fontSize={part.size}
           textAnchor={part.anchor}
           {...(part.at !== undefined && {
-            className: part.enter === "slide" ? "fig-slide" : "fig-fade",
+            className: part.enter ? LOP_CHU[part.enter] : "fig-fade",
             style: tre(part.at),
           })}
         >
@@ -52,7 +55,7 @@ function Part({ part }: { part: FigurePart }) {
       );
     case "group":
       return (
-        <g className="fig-fall" style={tre(part.at)}>
+        <g className={part.enter === "pop" ? "fig-pop" : "fig-fall"} style={tre(part.at)}>
           {part.parts.map((p, i) => (
             <Part key={i} part={p} />
           ))}

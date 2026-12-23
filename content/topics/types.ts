@@ -1,8 +1,8 @@
-export type Tone = "text" | "ink" | "accent"; // → token --text / --ink / --accent
+export type Tone = "text" | "ink" | "accent" | "accent-strong"; // → token --text / --ink / --accent / --accent-strong
 
 /** `at` = giây bắt đầu chuyển động; không có `at` = hiện sẵn, không chuyển động. */
 export type FigurePart =
-  | { kind: "path"; d: string; tone: Tone; solid?: true; at?: number } // nét; solid = tô đặc cùng màu (đồng xu)
+  | { kind: "path"; d: string; tone: Tone; solid?: true; bg?: true; at?: number } // nét; solid = tô đặc cùng màu (đồng xu); bg = tô nền --surface (khung đè lên nét khác)
   | { kind: "fill"; d: string; tone: Tone; opacity: number; at?: number } // mảng tô không viền
   | {
       kind: "text";
@@ -12,10 +12,12 @@ export type FigurePart =
       size: number;
       tone: Tone;
       anchor?: "middle";
+      font?: "mono"; // mặc định chữ tay
+      weight?: 600;
       at?: number;
-      enter?: "slide"; // chỉ có tác dụng khi có `at`; không có `at` thì đứng yên
+      enter?: "slide" | "sweep" | "pop"; // chỉ có tác dụng khi có `at`; không có `at` thì đứng yên
     }
-  | { kind: "group"; enter: "fall"; at: number; parts: FigurePart[] };
+  | { kind: "group"; enter: "fall" | "pop"; at: number; parts: FigurePart[] };
 
 export interface Figure {
   alt: string;
@@ -63,12 +65,75 @@ export interface Card {
   checkedOn: string; // ISO "2026-12-18"
 }
 
+/** Một dòng kể: hiện ở giây `at`, gõ ra `step` giây mỗi tiếng (mặc định 0.07). */
+export interface StoryLine {
+  at: number;
+  text: string;
+  step?: number;
+  big?: true;
+  strong?: true; // in đậm riêng dòng này (từ kiểu 'dam' của đoạn lời trong mockup); `strong` của cả màn vẫn giữ nguyên
+}
+
+/** Màn kể: hình + lời. Không có `next` = màn cuối. `duration` = giây tới lúc hình và lời vẽ xong. */
+export interface StorySay {
+  kind: "say";
+  id: string;
+  figure: Figure;
+  lines: StoryLine[];
+  duration: number;
+  strong?: true;
+  next?: string;
+}
+
+/** Màn chọn nhánh: 2–3 phương án, mỗi phương án dẫn tới một màn. */
+export interface StoryChoice {
+  kind: "choice";
+  id: string;
+  question: string;
+  prompt: string;
+  options: { label: string; to: string }[];
+}
+
+export interface SalaryOption {
+  label: string;
+  self: string;
+  summary: string;
+}
+
+/** Trò cuối của tình huống: chọn mức lương, so tự quyết toán với uỷ quyền. Luôn là màn cuối. */
+export interface StoryGame {
+  kind: "salary-game";
+  id: string;
+  title: string;
+  intro: string;
+  options: SalaryOption[];
+  defaultIndex: number;
+  selfLabel: string;
+  delegateLabel: string;
+  delegateResult: string;
+  note: string;
+  again: { label: string; to: string };
+}
+
+export type StoryScreen = StorySay | StoryChoice | StoryGame;
+
+/** Tình huống rẽ nhánh: đồ thị các màn, đi từ `start` tới một màn cuối. */
+export interface Story {
+  id: string;
+  start: string;
+  screens: StoryScreen[];
+  sourceTitle: string;
+  sources: string[];
+  checkedOn: string; // ISO "2026-12-23"
+}
+
 export interface Lesson {
   id: string;
   title: string;
   minutes: number;
   keywords: string;
-  card?: Card; // không có card = đang viết
+  card?: Card; // một bài có card hoặc story, không có cả hai
+  story?: Story; // không có cả hai = đang viết
 }
 
 export interface Level {

@@ -24,7 +24,7 @@ const ignoreRepeat = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
  * Khung thẻ chạm: mỗi lần chạm phần giữa (hoặc "tiếp →", phím →) là sang màn kế.
  * Màn đang xem không nằm trong URL, không lưu; chỉ ghi "đã xem" khi tới màn cuối.
  */
-export function TapCard({ topic, card, level }: { topic: Topic; card: Card; level: LevelNo }) {
+export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "title">; card: Card; level: LevelNo }) {
   const router = useRouter();
   const topicHref = `/chu-de/${topic.id}`;
   const [at, setAt] = useState(1); // số màn, đếm từ 1
@@ -215,7 +215,7 @@ export function TapCard({ topic, card, level }: { topic: Topic; card: Card; leve
 
       {sourceOpen && (
         <SourceSheet
-          card={card}
+          source={card}
           onClose={() => setSourceOpen(false)}
           returnFocus={() => sourceBtnRef.current}
         />
