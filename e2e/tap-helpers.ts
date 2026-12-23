@@ -57,7 +57,7 @@ export async function labelProblems(svg: Locator): Promise<string[]> {
         out.push(`chữ "${t.textContent}" ra ngoài khung`);
       for (const u of texts.slice(i + 1)) {
         const c = u.getBBox();
-        // cùng quy tắc labelClashes (scripts/content/cards.ts): giao ngang (nới 2) và giao dọc > 35% dòng thấp hơn
+        // quy tắc chữ chồng chữ (lấy từ công cụ soát thẻ đã gỡ): giao ngang (nới 2) và giao dọc > 35% dòng thấp hơn
         const overlapY = Math.min(b.y + b.height, c.y + c.height) - Math.max(b.y, c.y);
         if (b.x < c.x + c.width + 2 && c.x < b.x + b.width + 2 && overlapY > 0.35 * Math.min(b.height, c.height))
           out.push(`chữ "${t.textContent}" chồng lên chữ "${u.textContent}"`);

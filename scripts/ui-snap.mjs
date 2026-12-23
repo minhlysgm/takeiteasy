@@ -1,7 +1,6 @@
 // Chụp màn hình để soi UI: mỗi route × (desktop, mobile) × (dark, light).
 // Dùng:  npm run ui:snap                       → các route mặc định
-//        npm run ui:snap -- / /sach            → route tuỳ chọn
-// Thêm "#explain" vào route reader để chụp cả lúc bật chế độ giải thích.
+//        npm run ui:snap -- / /chu-de/thue    → route tuỳ chọn
 // Thêm "#m<N>" vào route thẻ chạm (/chu-de/...) để chụp màn N: bấm "tiếp →" N − 1 lần; "#m7" bấm thêm cả 4 ô món.
 // Thêm ">>chữ nút" vào cuối route để bấm lần lượt các nút đó sau khi tải (theo tên nút, chờ 1,5 giây cho hình vẽ xong rồi chụp),
 //   ví dụ "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo" = bài tình huống, bấm hai lần. Bài tình huống lờ cú bấm ~700ms
@@ -26,9 +25,6 @@ const routes = process.argv.slice(2).length
       "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
       // bài 4 nhánh "tự làm" → trò cuối (n0→q0→s4→c2, chọn, r2b→whyB→hB→endB→game)
       "/chu-de/thue/4>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>“Dạ để em tự làm.”>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo>>câu tiếp theo",
-      "/sach",
-      "/read/the-subtle-art/ch01/1",
-      "/read/the-subtle-art/ch01/1#explain",
     ];
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 const themes = ["dark", "light"];
@@ -70,10 +66,6 @@ try {
         }, theme);
         const page = await ctx.newPage();
         await page.goto(BASE + path, { waitUntil: "networkidle" });
-        if (await page.getByTestId("translation-col").count()) {
-          await page.keyboard.press("Shift"); // phím bất kỳ = bỏ qua hiệu ứng gõ chữ
-          if (flag === "explain") await page.keyboard.press("e");
-        }
         const screenNo = /^m(\d+)$/.exec(flag ?? "")?.[1];
         if (screenNo) {
           await page.locator('[data-testid="tap-card"][data-ready="true"]').waitFor();

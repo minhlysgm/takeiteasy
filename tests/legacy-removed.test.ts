@@ -67,4 +67,19 @@ describe("phần đọc sách tiếng Anh đã gỡ", () => {
     expect(pkg.scripts?.audio).toBeUndefined();
     expect(pkg.scripts?.content).toBeUndefined();
   });
+
+  it.each([
+    ["app/globals.css", ["animate-blink", "arrow-draw", "sketch-gate", "animate-passage-in"]],
+    ["tailwind.config.ts", ["2col", "caption-in"]],
+    ["lib/breakpoints.ts", ["DOCK_QUERY"]],
+    ["scripts/ui-snap.mjs", ["/sach", "/read/"]],
+    [".gitignore", ["content-src"]],
+  ])("%s không còn dấu vết phần cũ", (file, banned) => {
+    const text = readFileSync(join(ROOT, file), "utf8");
+    for (const word of banned) expect(text).not.toContain(word);
+  });
+
+  it(".env.example không còn", () => {
+    expect(existsSync(join(ROOT, ".env.example"))).toBe(false);
+  });
 });
