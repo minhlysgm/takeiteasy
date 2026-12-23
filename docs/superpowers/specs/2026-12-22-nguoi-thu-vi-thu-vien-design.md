@@ -175,6 +175,13 @@ Cắt ra thì hở ba chỗ. Claude đề nghị vá như sau, **chờ Minh duy�
 3. **Bài 2 và bài 3 không có trò cuối.** Màn cuối là lời kể + nút "xong". Quy tắc "màn cuối là một trò" đổi thành:
    mỗi **chủ đề** có ít nhất một trò áp vào đời người đọc (Thuế có hai: trò ly trà sữa ở bài 1, trò mức lương ở bài 4).
 
+**Minh đã duyệt (2026-12-23):** cả ba câu vá trên, và thêm một chỗ:
+
+4. **Bài 2 mở bằng "Thuế là gì? Sao tui phải đóng?"** — bỏ hai chữ "Khoan đã." (nó nối từ chuyện 9 triệu, nay ở bài 3).
+   Claude tự chọn kèm theo: hình của màn này chỉ giữ Minh + dấu "?", bỏ mũi tên "1.000.000đ đi nộp thuế" (cùng lý do).
+
+Quy tắc số 5 trong CLAUDE.md đổi theo câu vá 3. Bài 4 vì có màn nhắc lại nên đi qua 8–11 màn tuỳ lối.
+
 Quy tắc nội dung cho tình huống: mỗi màn một hình, **tối đa 35 tiếng** (bản 3 đã đạt: 27 màn, không màn nào vượt);
 được vài câu ngắn trong một màn; tên và giá thật, số chẵn; con số luật nào cũng có nguồn trong tấm nguồn.
 
@@ -190,6 +197,22 @@ Chỗ nào lệch thì **báo Minh trước khi sửa câu chữ**:
 - Tự quyết toán trên eTax Mobile: có cần tờ chứng từ khấu trừ thuế không, tiền hoàn về tài khoản thế nào.
 - Biểu thuế theo bậc, để soát bốn kết quả của trò cuối (10 triệu: hoàn cả 1 triệu · 20: hoàn 500.000đ ·
   40: vừa đủ · 60: nộp thêm 1 triệu).
+
+**Kết quả đọc luật gốc (2026-12-23)** — chi tiết, trích nguyên văn, đường dẫn: `docs/superpowers/specs/2026-12-23-thue-dot-2-luat-goc.md`.
+Mọi con số trong bản 3 **khớp** văn bản gốc, không phải sửa câu chữ:
+
+- Giảm trừ bản thân 15,5 triệu/tháng (186 triệu/năm), áp từ kỳ tính thuế 2026 — Luật 109/2025/QH15 Điều 10.1.a, NQ 110/2025/UBTVQH15.
+- Khấu trừ 10% khi trả từ 5 triệu/lần cho người không ký HĐLĐ (≥ 3 tháng) — NĐ 253/2026/NĐ-CP Điều 50.2; khoản 10 triệu
+  tháng 8/2026 có bị khấu trừ.
+- Hạn quyết toán: tổ chức cuối tháng 3, cá nhân tự làm cuối tháng 4 (rơi ngày nghỉ thì lùi) — NĐ 252/2026/NĐ-CP Điều 10.5.
+- Uỷ quyền: Minh được uỷ quyền (NĐ 253 Điều 51.2.b); phần đã khấu trừ 10% ở nơi khác "không phải quyết toán" (51.1.b,
+  ngưỡng nay là bình quân ≤ 15 triệu/tháng, không còn 10) → muốn hoàn thì tự quyết toán. Câu "công ty chỉ tính lại phần
+  lương" là cách nói của truyện, không đặt trong ngoặc như lời luật.
+- eTax Mobile điền sẵn số liệu, có mục đính kèm chứng từ, điền tài khoản nhận hoàn (hướng dẫn của ngành Thuế, không phải
+  điều luật); hồ sơ chuẩn có bản sao chứng từ khấu trừ (TT 89/2026/TT-BTC Phụ lục I 7.1.c.2) → màn "ba việc" giữ "xin chứng từ".
+- Biểu thuế 5 bậc 5/10/20/30/35% (mốc 10/30/60/100 triệu/tháng) — Luật 109 Điều 9.2, áp cả năm 2026 (Điều 29.2).
+  Bốn kết quả trò cuối khớp; tính thêm bảo hiểm bắt buộc thì bốn kết quả vẫn y nguyên.
+- Claude tự chọn: tấm nguồn của bài 4 ghi rõ trò cuối "chưa tính bảo hiểm, không có người phụ thuộc".
 
 ## Ngoài phạm vi (ghi backlog)
 
@@ -255,8 +278,8 @@ Mỗi tiêu chí một test (e2e trong `e2e/home*.spec.ts`, `e2e/topic*.spec.ts`
 
 ## Tiêu chí nghiệm thu — đợt 2
 
-18. Khi mở `/chu-de/thue/2`, `/3`, `/4` thì vào đúng bài, màn đầu đúng nguyên văn bản 3 (bài 4: màn nhắc lại nếu
-    Minh duyệt câu vá 2).
+18. Khi mở `/chu-de/thue/2`, `/3`, `/4` thì vào đúng bài, màn đầu đúng nguyên văn bản 3 đã vá (bài 2: "Thuế là gì?
+    Sao tui phải đóng?"; bài 4: màn nhắc lại).
 19. Khi chạm lúc hình đang vẽ thì hình và lời hiện đủ ngay và **chưa** sang màn; chạm lần nữa mới sang.
 20. Khi tới màn chọn thì không có nút "tiếp"; bấm một phương án thì sang đúng màn của phương án đó.
 21. Khi bấm "← trước" sau một màn chọn thì về lại màn chọn; ở màn đầu thì nút "← trước" không bấm được.
