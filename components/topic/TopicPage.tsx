@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
 import type { GroupSummary, TopicSummary } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
@@ -14,7 +14,8 @@ const BTN =
 export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupSummary }) {
   // null = chưa đọc localStorage (bản server và lần render đầu): chưa hiện số bậc, chưa hiện ✓, khỏi nháy "0/3".
   const [done, setDone] = useState<string[] | null>(null);
-  useEffect(() => setDone(getCardsDone()), []);
+  // useLayoutEffect (như Library): đọc trước khi trình duyệt vẽ, nên số bậc và ✓ hiện ngay lần vẽ đầu.
+  useLayoutEffect(() => setDone(getCardsDone()), []);
 
   const total = group.topics.length;
   const order = group.topics.findIndex((t) => t.id === topic.id) + 1;
