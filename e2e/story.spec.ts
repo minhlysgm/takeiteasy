@@ -100,8 +100,12 @@ test.describe("mốc vẽ xong theo chữ cuối (tiêu chí 11)", () => {
   const over = story03.screens.flatMap((x) => (x.kind === "say" && drawEndMs(x) > x.duration * 1000 ? [x] : []));
   const target = over.find((x) => x.id === "k2");
 
-  /** Đi tới k1 bằng giảm chuyển động (mỗi chạm là sang màn), rồi trả lại chuyển động thường, đứng ở k1 đã hiện đủ. */
-  async function toBeforeK2(page: Page): Promise<void> {
+  /**
+   * Đi tới k1 bằng giảm chuyển động (mỗi chạm là sang màn), rồi trả lại chuyển động thường, chạm vào k2.
+   * `freezeClock`: đóng băng `Date.now` của trang TRƯỚC cú chạm vào k2 (nên giờ vào màn là giờ đóng băng, không trôi theo
+   * tải máy); trả về hàm đặt đồng hồ đã trôi bao nhiêu ms kể từ lúc vào k2.
+   */
+  async function toBeforeK2(page: Page, freezeClock = false): Promise<(elapsedMs: number) => Promise<void>> {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openStory(page, "/chu-de/thue/3");
     await through(page, ["s1", "s2", "s3", "c1"]);
@@ -112,9 +116,21 @@ test.describe("mốc vẽ xong theo chữ cuối (tiêu chí 11)", () => {
     await tap(page).click(); // k1 mới ghé lại ở chuyển động thường: chạm đầu chỉ hiện đủ
     await expect(story(page)).toHaveAttribute("data-screen", "k1");
     await expect(story(page)).toHaveAttribute("data-revealed", "true");
+    if (freezeClock) {
+      await page.evaluate(() => {
+        const w = window as unknown as { __t0: number; __elapsed: number };
+        w.__t0 = Date.now();
+        w.__elapsed = 0;
+        Date.now = () => w.__t0 + w.__elapsed;
+      });
+    }
     await tap(page).click();
     await expect(story(page)).toHaveAttribute("data-screen", "k2");
     await expect(story(page)).toHaveAttribute("data-revealed", "false");
+    return (elapsedMs) =>
+      page.evaluate((ms) => {
+        (window as unknown as { __elapsed: number }).__elapsed = ms;
+      }, elapsedMs);
   }
 
   test("bài 3 có màn k2 chạy lố duration (nền của hai test dưới)", () => {
@@ -130,12 +146,9 @@ test.describe("mốc vẽ xong theo chữ cuối (tiêu chí 11)", () => {
   });
 
   test("T11b chạm sau `duration` nhưng trước chữ cuối: chỉ hiện đủ, chưa sang màn", async ({ page }) => {
-    await toBeforeK2(page);
-    // đóng băng đồng hồ của trang ở (duration + 20ms) kể từ lúc vào k2 — nằm trong khoảng (duration, drawEndMs)
-    await page.evaluate((elapsed) => {
-      const t0 = Date.now();
-      Date.now = () => t0 + elapsed;
-    }, target!.duration * 1000 + 20);
+    // đồng hồ đóng băng từ trước khi vào k2: giờ vào màn = T; rồi cho trôi tới (duration + 20ms) — nằm trong khoảng (duration, drawEndMs)
+    const setElapsed = await toBeforeK2(page, true);
+    await setElapsed(target!.duration * 1000 + 20);
     await tap(page).click();
     await expect(story(page)).toHaveAttribute("data-screen", "k2");
     await expect(story(page)).toHaveAttribute("data-revealed", "true");
