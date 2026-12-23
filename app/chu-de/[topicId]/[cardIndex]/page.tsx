@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
 import { TapCard } from "@/components/card/TapCard";
 import { StoryPlayer } from "@/components/story/StoryPlayer";
 import { getLesson, getTopic, isOpen, isPublished } from "@/lib/topics";
+
+// viewport-fit=cover: để iPhone cho vẽ tới sát đáy; chân trang bài (TapCard, StoryPlayer) và tấm "nguồn" chừa vạch home bằng safe-area-inset-bottom
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 interface Props {
   params: Promise<{ topicId: string; cardIndex: string }>;

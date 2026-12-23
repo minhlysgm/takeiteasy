@@ -20,8 +20,9 @@ export const metadata: Metadata = {
   description: "Những khái niệm ai cũng nghe mà ít người hiểu, giải thích bằng hình vẽ và con số thật.",
 };
 
-// viewport-fit=cover: để iPhone cho vẽ tới sát đáy, chân trang tự chừa vạch home bằng safe-area-inset-bottom
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+// viewport-fit=cover KHÔNG đặt ở đây: nó chỉ có ở trang bài (app/chu-de/[topicId]/[cardIndex]/page.tsx), nơi chân trang
+// đã chừa safe-area. Màn đọc sách tiếng Anh chưa chừa → để cover thì nút chui xuống dưới tai thỏ khi xoay ngang.
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

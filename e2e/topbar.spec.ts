@@ -64,13 +64,23 @@ for (const width of [390, 320]) {
 }
 
 test("TC7 viewport-fit=cover và chân trang chừa vạch đáy iPhone", async ({ page }) => {
+  const viewportMeta = page.locator('meta[name="viewport"]');
   await openCard(page, "/chu-de/thue/1");
-  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+  await expect(viewportMeta).toHaveAttribute("content", /viewport-fit=cover/);
   const footerClass = (testid: string) => page.getByTestId(testid).locator("footer").getAttribute("class");
   expect(await footerClass("tap-card")).toContain("safe-area-inset-bottom");
   await page.goto("/chu-de/thue/3");
   await expect(page.getByTestId("story-body")).toBeVisible();
+  await expect(viewportMeta).toHaveAttribute("content", /viewport-fit=cover/);
   expect(await footerClass("story")).toContain("safe-area-inset-bottom");
+
+  // Chỉ trang bài (có chân trang chừa vạch đáy) mới tràn tới tai thỏ; các trang khác — kể cả màn đọc sách tiếng Anh chưa
+  // chừa safe-area ở hai bên — giữ viewport thường để nút không chui xuống dưới tai thỏ khi xoay ngang.
+  for (const path of ["/", "/chu-de/thue", "/sach"]) {
+    await page.goto(path);
+    await expect(viewportMeta).toHaveAttribute("content", /width=device-width/);
+    expect(await viewportMeta.getAttribute("content")).not.toContain("viewport-fit");
+  }
 
   // Tấm "nguồn" cũng kéo tới sát đáy → đáy phải chừa vạch home; khi inset = 0 vẫn 28px như cũ
   await openCard(page, "/chu-de/thue/1");
