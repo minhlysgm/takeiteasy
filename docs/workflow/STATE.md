@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-_(trống — gõ "tiếp" để chọn task kế)_ · đề xuất sau task này: backlog 14 (skill biên tập thẻ chạm/bài tình huống) — cần có trước khi viết tiếp bài mới cho chủ đề Thuế (0b).
+**Task: Skill viết bài (thẻ chạm + bài tình huống)** (backlog 14) · Cỡ **M** · **Trạm ④ Plan** (Minh duyệt spec 2026-12-23; Minh nhận 2026-12-23; ② Minh chọn: bấm thử trên Preview thật, skill đi trọn tới lên web, luật đọc văn bản gốc, sổ bài riêng mỗi chủ đề `docs/content/<chủ đề>/SO-BAI.md`; spec `docs/superpowers/specs/2026-12-23-skill-viet-bai-design.md` · nhánh `task/skill-viet-bai`) — ① đã đọc: skill `bien-tap` cũ (git `b43960f:.claude/skills/bien-tap/`), `content/topics/types.ts` + `index.ts`, luật nội dung đang tự kiểm ở `tests/topics.test.ts` (`cardProblems`) + `tests/story.test.ts` (`storyProblems`), cách làm đợt 1–2 (`docs/superpowers/specs/2026-12-22-nguoi-thu-vi-lich-su-thao-luan.md`, `2026-12-23-thue-dot-2-luat-goc.md`). Tên skill không được là `bien-tap` (test `tests/legacy-removed.test.ts` cấm) → tạm `viet-bai`.
 
 Việc ngoài code còn dở: xoá DB Upstash `takeiteasy-lookup` (tạo thẳng trên upstash.com 2026-11-05) — tài khoản Upstash Minh đăng nhập 2026-12-23 trong `playwright-login` không có DB nào, chắc DB nằm ở tài khoản khác; chờ Minh đăng nhập đúng tài khoản. (Trên Vercel Storage chỉ có `thidau-feedback` của project `thidau-fe` — không phải của takeiteasy, không xoá.) Khoá Anthropic `vercel-lookup` đã xoá 2026-12-23.
 
