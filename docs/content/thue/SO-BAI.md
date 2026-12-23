@@ -39,7 +39,7 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
 - Luật: `docs/content/thue/thue-05-luat-goc.md` — mọi số khớp văn bản gốc. Chữ đổi theo luật: "nấc" → "bậc" (Điều 9
   khoản 2 gọi là bậc), màn 2 thêm "chưa kể người phụ thuộc" (Điều 10 còn giảm trừ người phụ thuộc). Bài vào bậc 2 sau
   thue-03 nên link đổi: bài này là `/chu-de/thue/4`, thue-04 lùi xuống `/chu-de/thue/5`.
-- Nhánh: `bai/thue-05` · link Preview: (chờ deploy)
+- Nhánh: `bai/thue-05` · link Preview: https://takeiteasy-29jnjfqg7-minhly-3677s-projects.vercel.app/chu-de/thue/4
 - Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "thuế bậc thang" trong ý cho bài sau) · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
   · 2026-12-23 ③ tra luật xong (`thue-05-luat-goc.md`) · 2026-12-23 ④ nháp: 7 màn kể + trò phiếu lương, verify xanh (vitest 358 / e2e 154)
 
