@@ -28,7 +28,15 @@ describe("skill viet-bai", () => {
     expect(description).toContain(word);
   });
 
-  it.each(["①", "②", "③", "④", "⑤", "⑥", "⑦"])("có trạm %s", (station) => {
+  it.each([
+    "**① Nhận ý**",
+    "**② Dàn ý**",
+    "**③ Tra luật**",
+    "**④ Nháp trên Preview**",
+    "**⑤ Minh sửa**",
+    "**⑥ Soát**",
+    "**⑦ Lên web**",
+  ])("có tiêu đề trạm %s", (station) => {
     expect(text).toContain(station);
   });
 
@@ -44,6 +52,13 @@ describe("skill viet-bai", () => {
     "Bước 0",
     "đã trên web",
     "văn bản gốc",
+    // sổ trên nhánh bài: commit ngay, Bước 0 đọc cả nhánh bai/*, ⑦ phải sạch trước khi sang main
+    "commit sổ ngay",
+    "git branch --list 'bai/*'",
+    "git show bai/<id bài>:docs/content/<chủ đề>/SO-BAI.md",
+    "git status",
+    "Một lúc chỉ một bài ở ④–⑥",
+    "câu hỏi gần nhất",
   ])("có nhắc %s", (needle) => {
     expect(text).toContain(needle);
   });
@@ -80,6 +95,10 @@ describe("sổ bài Thuế", () => {
     const line = text.split("\n").find((l) => l.includes(id) && l.includes("trên web"));
     expect(line, `không có dòng nào ghi ${id} trên web`).toBeDefined();
   });
+
+  it("không nói sai là web không đổi chữ Minh", () => {
+    expect(text).not.toContain("không đổi chữ");
+  });
 });
 
 describe("chỉ đường sang skill viet-bai", () => {
@@ -93,12 +112,19 @@ describe("chỉ đường sang skill viet-bai", () => {
     expect(read(".claude/skills/workflow/SKILL.md")).toContain("viet-bai");
   });
 
-  it("\"ok\" ở cổng của bài đi sang viet-bai (có tiebreak)", () => {
+  it("\"ok\" theo câu hỏi gần nhất, bài chờ Minh ở ②–⑥ (có tiebreak)", () => {
+    for (const p of ["CLAUDE.md", ".claude/skills/workflow/SKILL.md"]) {
+      const text = read(p);
+      expect(text, p).toContain("câu hỏi gần nhất");
+      expect(text, p).toContain("②–⑥");
+      expect(text, p).toContain("bai/*");
+      expect(text, p).toContain("ok cho cái nào?");
+    }
     expect(read("CLAUDE.md")).toContain("ok/duyệt/chốt");
-    expect(read("CLAUDE.md")).toContain("đang chờ Minh ở ②/⑥");
-    expect(read(".claude/skills/workflow/SKILL.md")).toContain("đang chờ Minh ở ②/⑥");
     const head = frontmatter(read(SKILL));
-    expect(head).toContain('"ok"/"duyệt"/"chốt" khi bài đang chờ Minh ở ② hoặc ⑥');
+    expect(head).toContain('"ok"/"ổn"/"duyệt"/"chốt"');
+    expect(head).toContain("②–⑥");
+    expect(head).toContain("câu hỏi gần nhất");
   });
 
   it("backlog không còn mục skill biên tập cũ", () => {

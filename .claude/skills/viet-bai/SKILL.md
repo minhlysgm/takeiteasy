@@ -1,6 +1,6 @@
 ---
 name: viet-bai
-description: Quy trình viết một bài (thẻ chạm hoặc bài tình huống) của takeiteasy, từ ý của Minh tới lúc bài lên web. Dùng MỖI KHI Minh nói "bài mới", "viết bài", "viết bài 5 cho Thuế", "viết tiếp", "bài đang viết tới đâu", "biên tập", "sửa bài thue-03", "ok"/"duyệt"/"chốt" khi bài đang chờ Minh ở ② hoặc ⑥, hoặc góp ý câu chữ / ý / hình của một bài. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là skill `workflow`.
+description: Quy trình viết một bài (thẻ chạm hoặc bài tình huống) của takeiteasy, từ ý của Minh tới lúc bài lên web. Dùng MỖI KHI Minh nói "bài mới", "viết bài", "viết bài 5 cho Thuế", "viết tiếp", "bài đang viết tới đâu", "biên tập", "sửa bài thue-03", "ok"/"ổn"/"duyệt"/"chốt" khi câu hỏi gần nhất là của skill này (vừa hỏi hoặc vừa gửi link, bài đang chờ Minh ở ②–⑥), hoặc góp ý câu chữ / ý / hình của một bài. Chỉ "tiếp" trơn (không nói tới bài) thì vẫn là skill `workflow`.
 ---
 
 # Viết bài
@@ -22,11 +22,16 @@ nhớ: bài nào đang ở đâu thì đọc trong sổ bài.
 `id` bài = `<id chủ đề>-<2 số>`, ví dụ `thue-05`. Chủ đề Thuế có sẵn sổ ở `docs/content/thue/SO-BAI.md`; chủ đề chưa
 có sổ thì tạo sổ mới theo đúng khung đó. Tiến độ bài ghi vào sổ bài, không ghi vào `docs/workflow/STATE.md`
 (STATE chỉ lo việc code). Trạm ①–③ chỉ sửa sổ và file luật gốc, chưa commit; tới ④ tạo nhánh thì các thay đổi
-đó đi theo sang nhánh `bai/<id bài>`.
+đó đi theo sang nhánh `bai/<id bài>`. Từ ④ trở đi, trên nhánh bài, ghi sổ xong là **commit sổ ngay**
+(`chore: sổ bài — <id bài> …`), push cùng lần push kế: sổ không bao giờ dơ khi sang trạm khác.
+Một lúc chỉ một bài ở ④–⑥: hai nhánh `bai/*` cùng sửa bảng bài thì tới ⑦ sẽ đụng nhau.
 
 ## Bước 0 — luôn làm trước
 
 1. Đọc sổ bài của chủ đề Minh nhắc. Minh không nói chủ đề → xem các sổ trong `docs/content/` tìm bài đang dở.
+   Bài ở ④–⑥ chỉ ghi trên nhánh của nó, nên chạy thêm `git branch --list 'bai/*'` và
+   `git branch -r --list 'origin/bai/*'`; mỗi nhánh có thì đọc sổ trên nhánh đó:
+   `git show bai/<id bài>:docs/content/<chủ đề>/SO-BAI.md` (chỉ có trên GitHub thì `origin/bai/<id bài>:…`).
 2. Có bài đang dở (trạng thái ①–⑥) → **làm tiếp từ trạm ghi trong sổ**, không làm lại trạm trước trừ khi Minh bảo.
    Bài ở ④–⑥ thì chuyển sang nhánh `bai/<id bài>` của nó (đang có thay đổi chưa commit ở nhánh khác → hỏi Minh trước).
 3. Báo Minh 1–2 dòng: bài nào, đang ở trạm nào, mình sắp làm gì. Minh chỉ hỏi tiến độ ("bài đang viết tới đâu")
@@ -37,7 +42,8 @@ có sổ thì tạo sổ mới theo đúng khung đó. Tiến độ bài ghi và
 **① Nhận ý** — Đọc sổ bài (bảng bài + "Ý cho bài sau"). Xác định chủ đề; bậc (1 Nó là gì · 2 Nó đụng tới mình thế nào ·
 3 Mình tự xử lý được); kiểu bài (thẻ chạm / tình huống); ý có trùng bài cũ không (trùng → nói rõ trùng bài
 nào, đề xuất góc khác). Bài cần kiểu màn hay trò chơi mà `content/topics/types.ts` chưa có → đó là việc code: nói
-Minh, đưa vào backlog theo skill `workflow`, bài chờ. Ghi sổ: dòng mới `① nhận ý` + mục bài trong "Bài đang làm".
+Minh, đưa vào backlog theo skill `workflow`, bài chờ. `id` bài = số lớn nhất trong sổ trên `main` **và** trong các
+nhánh `bai/*` (Bước 0), cộng 1. Ghi sổ: dòng mới `① nhận ý` + mục bài trong "Bài đang làm".
 
 **② Dàn ý** _(cổng: Minh chốt)_ — Viết vào sổ rồi gửi Minh trong chat:
 - câu hỏi gốc của người đọc (thành tên bài);
@@ -57,28 +63,35 @@ Số lệch dàn ý, hoặc luật sắp đổi → báo Minh kèm đề xuất,
 "Luật đã tra" của sổ. Bài không có số luật nào → ghi một dòng vào sổ rồi đi tiếp.
 
 **④ Nháp trên Preview** —
-1. `git checkout main && git pull --ff-only && git checkout -b bai/<id bài>`.
+1. Đang có bài khác ở ④–⑥ → dừng ở ③, báo Minh, chờ bài kia lên web. `git status`: chỉ được dơ sổ bài + file luật
+   gốc; có file khác → hỏi Minh. Rồi `git checkout main && git pull --ff-only && git checkout -b bai/<id bài>`.
 2. Viết file bài + hình trong `content/topics/<chủ đề>/` theo bài cũ cùng kiểu; `sources` + `checkedOn` lấy từ file
    luật gốc. Đăng ký vào `levels[n].lessons` trong `content/topics/index.ts` (`title`, `minutes`, `keywords` có cả
    từ người ta hay gõ); khái niệm mới thêm vào `terms` của chủ đề.
 3. Test nội dung xanh: `npx vitest run tests/topics.test.ts tests/story.test.ts` và
    `npx playwright test e2e/card-figures.spec.ts` (chạy trên mọi bài đã đăng ký: số tiếng mỗi màn, chữ chạm nét…).
-4. Commit `git add <file>…` (file bài, `content/topics/index.ts`, sổ bài, file luật gốc), `feat: bài <id bài> — nháp`.
+4. Ghi sổ `④ nháp` + nhánh. Commit `git add <file>…` (file bài, `content/topics/index.ts`, sổ bài, file luật gốc),
+   `feat: bài <id bài> — nháp`.
 5. `git push -u origin bai/<id bài>` → `npm run deploy:wait -- --env preview` → gửi Minh link bài:
-   `<URL Preview>/chu-de/<id chủ đề>/<thứ tự bài trong chủ đề, đếm từ 1>`. Ghi sổ `④ nháp` + nhánh + link.
+   `<URL Preview>/chu-de/<id chủ đề>/<thứ tự bài trong chủ đề, đếm từ 1>`. Ghi link vào sổ, commit sổ ngay.
+   Số trong link là thứ tự trên cả ba bậc, không phải số trong id: chèn bài vào bậc giữa thì link các bài sau bị
+   đẩy số lên (bài đã học giữ theo id nên không mất) — khi đó báo Minh.
 
 **⑤ Minh sửa** — Minh viết lại câu nào → dùng **đúng chữ Minh**, chép câu đó vào "Chữ Minh — đừng sửa" của sổ.
 Minh chỉ nói chỗ chưa ổn ("màn này khó hiểu") → đề xuất 1–2 cách viết, Minh chọn. Mỗi vòng: sửa → test nội dung →
-commit → push → `npm run deploy:wait -- --env preview` → link mới + một dòng nhật ký. Minh nói ổn → sang ⑥.
+commit → push → `npm run deploy:wait -- --env preview` → link mới + một dòng nhật ký vào sổ, commit sổ ngay.
+Minh nói ổn → sang ⑥.
 
 **⑥ Soát** _(cổng: Minh duyệt)_ —
 1. Đọc lại từng màn như người đọc lần đầu: ở đây họ sẽ hỏi gì? Câu hỏi nào còn treo thì trả lời ngay màn đó hoặc màn kế.
 2. `npm run verify`, dán kết quả thật. Bước 1–2 có sửa gì → commit, push, `npm run deploy:wait -- --env preview` lại
    để có Preview của commit mới nhất. Rồi mới `npm run smoke -- <URL Preview>`.
-3. Gửi Minh một tin: link bài, kết quả verify + smoke, câu nào Claude tự viết mà Minh chưa đọc kỹ, chỗ còn băn khoăn.
-4. Chờ Minh "duyệt" / "ok". Ghi sổ `⑥ soát`.
+3. Ghi sổ `⑥ soát`, commit sổ ngay. Gửi Minh một tin: link bài, kết quả verify + smoke, câu nào Claude tự viết mà
+   Minh chưa đọc kỹ, chỗ còn băn khoăn.
+4. Chờ Minh "duyệt" / "ok".
 
-**⑦ Lên web** — Minh "ok" một lần → làm như trạm ⑦ của skill `workflow`, thay `task/<slug>` bằng `bai/<id bài>`:
+**⑦ Lên web** — Minh "ok" một lần → trước hết `git status` phải sạch: sổ còn dơ → commit
+`chore: sổ bài — <id bài> …` rồi push nhánh. Sau đó làm như trạm ⑦ của skill `workflow`, thay `task/<slug>` bằng `bai/<id bài>`:
 merge `--no-ff` vào `main`, push, `npm run deploy:wait -- --env production`, `npm run smoke -- https://takeiteasy-navy.vercel.app`.
 Xanh → trên `main` ghi sổ `⑦ trên web` + ngày + commit merge, chuyển mục bài khỏi "Bài đang làm", commit
 `chore: sổ bài — <id bài> đã trên web`, push `main`, xoá nhánh (GitHub trước, rồi máy). Không sửa STATE.

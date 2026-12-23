@@ -17,7 +17,7 @@ Minh **không cần nhớ cú pháp**. Mọi bước được điều khiển b�
 |---|---|
 | mô tả task mới | Nếu đang có task dở → hỏi: cất task dở vào backlog hay làm task mới sau? Rồi vào **Trạm ①** |
 | "tiếp" / "task tiếp theo" / "làm tiếp" | Đang có task → làm trạm hiện tại (hoặc trạm kế nếu cổng đã duyệt). Không có task → đề xuất task ghi ở dòng "đề xuất sau task này" của STATE (không có thì task đầu Backlog), kèm 1 câu lý do, hỏi "làm cái này nhé?" |
-| "ok" / "duyệt" / "chốt" | Ngay sau khi `viet-bai` vừa hỏi (dàn ý ②, soát ⑥), hoặc khi `docs/content/*/SO-BAI.md` có bài đang chờ Minh ở ②/⑥ → dùng skill `viet-bai`. Không có thì: đang có cổng → đánh dấu đã duyệt trong STATE → sang trạm kế. Sau câu "làm cái này nhé?" → nhận task, vào **Trạm ①**. Sau câu hỏi có phương án → lấy các phương án "(Khuyên dùng)" |
+| "ok" / "duyệt" / "chốt" / "ổn" | Thuộc về **câu hỏi gần nhất** trong cuộc trò chuyện: `viet-bai` vừa hỏi hoặc vừa gửi link (bài ở ②–⑥) → dùng skill `viet-bai`. Session mới chưa hỏi gì: chỉ một bên đang chờ (STATE, hoặc `docs/content/*/SO-BAI.md` kể cả trên nhánh `bai/*`) thì theo bên đó; cả hai cùng chờ → hỏi Minh "ok cho cái nào?". Thuộc về workflow thì: đang có cổng → đánh dấu đã duyệt trong STATE → sang trạm kế. Sau câu "làm cái này nhé?" → nhận task, vào **Trạm ①**. Sau câu hỏi có phương án → lấy các phương án "(Khuyên dùng)" |
 | nói về nội dung một bài (câu chữ, ý, hình; "bài mới", "viết bài", "sửa bài …") | Dùng skill `viet-bai`, không mở task ở đây |
 | "đang tới đâu rồi" | Báo 3 dòng: task, trạm, đang chờ ai làm gì |
 | "thêm vào backlog …" | Ghi vào Backlog kèm nhãn cỡ [S/M/L] và [UI] nếu có, không làm gì thêm |

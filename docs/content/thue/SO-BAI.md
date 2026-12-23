@@ -34,8 +34,9 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
 ## Chữ Minh — đừng sửa
 
 Chép nguyên từ `docs/superpowers/specs/2026-12-22-nguoi-thu-vi-lich-su-thao-luan.md` (chỗ đánh dấu "chữ của Minh").
-Trên web chỉ đổi ngoặc kép thẳng thành ngoặc cong và ngắt dòng theo nhịp chữ chạy, không đổi chữ. Muốn sửa câu nào
-thì hỏi Minh trước.
+Dưới đây giữ nguyên lời Minh. Trên web có đổi chút ít: ngoặc kép thẳng thành ngoặc cong, ngắt dòng theo nhịp chữ
+chạy, thêm dấu chấm cuối câu (vd. thue-02), và có câu Claude viết nối tiếp chữ Minh (thue-04: "Minh mở ứng dụng eTax
+Mobile, khai cả lương lẫn job ngoài."). Muốn sửa câu nào của Minh thì hỏi Minh trước.
 
 **thue-03 · Làm thêm 10 triệu, sao về có 9?**
 - Đây là Minh. Minh là Lập trình viên (dân trong ngành gọi là Dev) ở công ty F, với mức lương mà người người "ao ước".. 7 TRIỆU 1 THÁNG!
