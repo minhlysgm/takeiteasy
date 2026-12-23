@@ -241,11 +241,11 @@ export const card01: Card = {
   sources: [
     "55.000đ = 50.000đ tiền trà sữa + 5.000đ thuế 10%.",
     "Giá: KOI Thé, size S, theo bảng giá trên trang AEON MALL Tân Phú Celadon. Mỗi quán có thể khác.",
-    "Thuế 10%: Điều 9, Luật Thuế giá trị gia tăng 48/2024/QH15. Tới hết 31/12/2026 đang được giảm còn 8% (Nghị quyết 204/2025/QH15).",
+    "Thuế 10%: Điều 9, Luật Thuế giá trị gia tăng 48/2024/QH15. Mức giảm còn 8% (Nghị quyết 204/2025/QH15) áp dụng tới hết 31/12/2026. Tới 14/12/2026 chưa có văn bản nào gia hạn, nên từ 01/01/2027 trà sữa về lại thuế 10%.",
     "Thuế là khoản bắt buộc: Điều 4, Luật Quản lý thuế 108/2025/QH15.",
     "Vài thứ không có thuế này: rau, cá do người nuôi trồng tự bán; khám chữa bệnh; học phí (Điều 5, Luật 48/2024/QH15).",
     "Màn cuối: cà phê, xe công nghệ, bữa trưa tính thuế 10%. Rau do người trồng tự bán, hoặc người bán có doanh thu từ 500 triệu một năm trở xuống, thì không chịu thuế này (Điều 5, Luật 48/2024/QH15).",
     "Tiểu học công lập không thu học phí: Điều 99, Luật Giáo dục 2019. Từ năm học 2025-2026 miễn cho cả mầm non tới lớp 12: Nghị quyết 217/2025/QH15.",
   ],
-  checkedOn: "2026-12-21",
+  checkedOn: "2026-12-23",
 };
