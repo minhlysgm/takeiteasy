@@ -2,17 +2,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
-import type { Group, Topic } from "@/content/topics/types";
+import type { GroupSummary, TopicSummary } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
-import { storyLengths } from "@/lib/story";
-import { LEVEL_NAMES, isPublished, lessonsOf, levelHints, levelsDone, nextTopic } from "@/lib/topics";
+import { LEVEL_NAMES, lessonsOf, levelHints, levelsDone, nextTopic } from "@/lib/levels";
 import { TopicRow } from "./TopicRow";
 
 const BTN =
   "inline-flex min-h-[44px] touch-manipulation items-center justify-center border-[1.5px] px-[14px] text-[14px] transition-colors duration-150 motion-reduce:transition-none hover:bg-accent-soft";
 
 /** Trang một chủ đề: ba bậc, từng bài trong bậc, khái niệm sẽ gặp, chủ đề kế. */
-export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
+export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupSummary }) {
   // Lần render đầu coi như chưa xem để khớp bản server; đọc localStorage sau khi mount.
   const [done, setDone] = useState<string[]>([]);
   useEffect(() => setDone(getCardsDone()), []);
@@ -22,7 +21,7 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
   const levelDone = levelsDone(topic, done);
   const hints = levelHints(topic, done);
   const refs = lessonsOf(topic);
-  const next = nextTopic(topic.id);
+  const next = nextTopic(group, topic.id);
   const nextOrder = next ? group.topics.findIndex((t) => t.id === next.id) + 1 : 0;
 
   return (
@@ -68,15 +67,7 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
                 {level.lessons.map((lesson, j) => {
                   const ref = refs.find((r) => r.lesson.id === lesson.id)!;
                   const seen = done.includes(lesson.id);
-                  const published = isPublished(lesson);
-                  const len = lesson.story ? storyLengths(lesson.story) : null;
-                  const count = lesson.card
-                    ? `${lesson.card.screens.length} màn`
-                    : len
-                      ? len.min === len.max
-                        ? `${len.min} màn`
-                        : `${len.min}–${len.max} màn`
-                      : "";
+                  const published = lesson.published;
                   return (
                     <div
                       key={lesson.id}
@@ -94,7 +85,7 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
                       {published ? (
                         <>
                           <span className="text-[12.5px] text-muted">
-                            {count} · chừng {lesson.minutes} phút
+                            {lesson.screens} · chừng {lesson.minutes} phút
                           </span>
                           <Link
                             href={`/chu-de/${topic.id}/${ref.number}`}

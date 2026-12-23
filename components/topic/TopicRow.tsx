@@ -1,6 +1,5 @@
 import Link from "next/link";
-import type { Topic } from "@/content/topics/types";
-import { isOpen } from "@/lib/topics";
+import type { TopicSummary } from "@/content/topics/types";
 
 const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 
@@ -10,11 +9,11 @@ export function TopicRow({
   label,
   done,
 }: {
-  topic: Topic;
+  topic: TopicSummary;
   label: string;
   done?: [boolean, boolean, boolean];
 }) {
-  const open = isOpen(topic);
+  const open = topic.open;
   const icon = (
     <svg
       viewBox="0 0 40 40"

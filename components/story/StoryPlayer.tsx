@@ -2,7 +2,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Story, StoryScreen, StorySay, Topic } from "@/content/topics/types";
-import type { LevelNo } from "@/lib/topics";
+import type { LevelNo } from "@/lib/levels";
 import { isEnd, screenById } from "@/lib/story";
 import { markCardDone } from "@/lib/cardsDone";
 import { useMediaQuery } from "@/lib/useMediaQuery";

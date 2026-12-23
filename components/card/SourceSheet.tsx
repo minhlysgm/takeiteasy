@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { formatDate } from "@/lib/topics";
+import { formatDate } from "@/lib/format";
 import { useSheetBehavior } from "@/lib/useSheetBehavior";
 
 /** Phần nguồn của một bài (thẻ chạm `Card` hay tình huống `Story` đều có đủ ba trường này). */

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { TopBar } from "@/components/card/TopBar";
 import { TopicRow } from "@/components/topic/TopicRow";
-import type { Group, Topic } from "@/content/topics/types";
+import type { GroupSummary, TopicSummary } from "@/content/topics/types";
 import { getCardsDone } from "@/lib/cardsDone";
 import { search, type SearchHit } from "@/lib/search";
-import { LEVEL_NAMES, isOpen, isPublished, levelsDone } from "@/lib/topics";
+import { LEVEL_NAMES, levelsDone } from "@/lib/levels";
 
 const FRAME = "flex w-full items-start gap-3 border-[1.5px] px-[14px] py-[14px]";
 const DASHED_BOX = "flex flex-col gap-[6px] border-[1.5px] border-dashed px-[14px]";
@@ -25,7 +25,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
     </svg>
   );
 
-  if (!isPublished(lesson)) {
+  if (!lesson.published) {
     return (
       <div
         data-testid="lesson-hit"
@@ -69,7 +69,7 @@ function LessonHit({ hit }: { hit: Extract<SearchHit, { kind: "lesson" }> }) {
 }
 
 /** Trang chủ: thư viện chủ đề, có ô tìm theo chủ đề và bài. */
-export function Library({ groups, suggestions }: { groups: Group[]; suggestions: string[] }) {
+export function Library({ groups, suggestions }: { groups: GroupSummary[]; suggestions: string[] }) {
   // Lần render đầu coi như chưa xem, chưa tìm để khớp bản server; đọc localStorage và ?q= sau khi mount.
   const [done, setDone] = useState<string[]>([]);
   const [q, setQ] = useState("");
@@ -119,12 +119,12 @@ export function Library({ groups, suggestions }: { groups: Group[]; suggestions:
   const searching = trimmed !== "";
   const hits = searching ? search(q, groups) : [];
 
-  const row = (topic: Topic, group: Group) => (
+  const row = (topic: TopicSummary, group: GroupSummary) => (
     <TopicRow
       key={topic.id}
       topic={topic}
       label={group.title}
-      done={isOpen(topic) ? levelsDone(topic, done) : undefined}
+      done={topic.open ? levelsDone(topic, done) : undefined}
     />
   );
   const route = groups.flatMap((g) => g.topics).map((t, i) => `${i + 1} ${t.title}`);

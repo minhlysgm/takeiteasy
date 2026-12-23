@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Card, Topic } from "@/content/topics/types";
-import type { LevelNo } from "@/lib/topics";
+import type { LevelNo } from "@/lib/levels";
 import { markCardDone } from "@/lib/cardsDone";
 import { Figure } from "./Figure";
 import { PickGame } from "./PickGame";

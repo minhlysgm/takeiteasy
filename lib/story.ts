@@ -1,5 +1,5 @@
 import type { Figure, FigurePart, Story, StoryScreen } from "@/content/topics/types";
-import { countSyllables } from "@/lib/topics";
+import { countSyllables } from "@/lib/format";
 
 export function screenById(story: Story, id: string): StoryScreen | undefined {
   return story.screens.find((s) => s.id === id);

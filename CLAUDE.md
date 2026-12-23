@@ -33,7 +33,8 @@ do takeiteasy viết; các "chunk" đáng học được gạch chân, có ghi c
 ## Cấu trúc
 
 - `app/` — route: `/` (thư viện: nhóm → chủ đề + ô tìm, `components/home/Library.tsx`), `/chu-de/[topicId]` (trang chủ đề ba bậc, `components/topic/`), `/chu-de/[topicId]/[cardIndex]` (một bài: thẻ chạm hoặc tình huống), `/sach` (kệ sách cũ), `/read/[bookId]/[chapterId]/[passageIndex]` — màn đọc nằm ở `layout.tsx` của chương (`ChapterReader`) để sống xuyên các đoạn; page chỉ kiểm số đoạn
-- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/story/` — StoryPlayer, SalaryGame (bài tình huống rẽ nhánh) · `lib/story.ts` · `components/home/` — Library · `lib/search.ts` (tìm chủ đề/bài, gõ không dấu cũng ra) · `content/topics/<chủ đề>/` — dữ liệu bài (thẻ chạm, tình huống) · `lib/topics.ts`, `lib/cardsDone.ts` (`tie:cards-done`)
+- `components/card/` — Figure, PickGame, TapCard, SourceSheet, TopBar · `components/story/` — StoryPlayer, SalaryGame (bài tình huống rẽ nhánh) · `lib/story.ts` · `components/home/` — Library · `lib/search.ts` (tìm chủ đề/bài, gõ không dấu cũng ra) · `content/topics/<chủ đề>/` — dữ liệu bài (thẻ chạm, tình huống) · `lib/topics.ts` (chỉ phía máy chủ: nhập cả nội dung, `summarizeGroups`/`summarizeTopic` làm bản gọn gửi xuống trang chủ, trang chủ đề), `lib/cardsDone.ts` (`tie:cards-done`)
+- `lib/format.ts`, `lib/levels.ts` — hàm thuần (định dạng tiền/ngày, đếm tiếng; bậc xong, dòng nhắc, chủ đề kế), không nhập nội dung: component phía trình duyệt nhập từ đây, **không nhập `lib/topics`** (kẻo kéo lời mọi bài vào JS)
 - `components/reader/` — PassageView (màn đọc, phím tắt), AnnotationLayer, ChunkDrawer, SelectionPopup / SelectionDock
 - `components/shelf/` — BookShelf · `lib/` — content, progress (localStorage `tie:*`), theme, speech, selection, useTextSelection, useMediaQuery
 - `content/books/<book>/` — dữ liệu sách (passage, chunk, ví dụ)
