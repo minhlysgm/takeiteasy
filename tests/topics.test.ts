@@ -7,6 +7,7 @@ import type { Card, FigurePart, Lesson, PickScreen, SayScreen, Story, Topic } fr
 import { story02 } from "@/content/topics/thue/story-02";
 import { story03 } from "@/content/topics/thue/story-03";
 import { story04 } from "@/content/topics/thue/story-04";
+import { story02 as grossNet02 } from "@/content/topics/gross-net/story-02";
 import { storyProblems } from "@/lib/story";
 import {
   allCards,
@@ -327,7 +328,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
   it("allCards chỉ gồm bài đã đăng", () => {
     expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([["thue", "thue-01", 1]]);
   });
-  it("index đăng đúng ba tình huống Thuế (thue-02/03/04 mang story02/03/04) và gross-net-01", () => {
+  it("index đăng đúng ba tình huống Thuế (thue-02/03/04 mang story02/03/04) và gross-net-01, gross-net-02", () => {
     const thue = getTopic("thue")!;
     const byId = new Map(lessonsOf(thue).map((r) => [r.lesson.id, r.lesson]));
     expect(byId.get("thue-02")?.story).toBe(story02);
@@ -338,6 +339,24 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       ["thue", "thue-03", 3],
       ["thue", "thue-04", 4],
       ["gross-net", "gross-net-01", 1],
+      ["gross-net", "gross-net-02", 2],
+    ]);
+  });
+  it("gross-net-02 nằm ở bậc 2 của Gross / Net, mang story02; chủ đề có thêm ba khái niệm", () => {
+    const gn = getTopic("gross-net")!;
+    expect(lessonsOf(gn).map((r) => [r.number, r.level, r.lesson.id])).toEqual([
+      [1, 1, "gross-net-01"],
+      [2, 2, "gross-net-02"],
+    ]);
+    expect(getLesson("gross-net", "2")?.lesson.story).toBe(grossNet02);
+    expect(gn.terms).toEqual([
+      "lương gross",
+      "lương net",
+      "bảo hiểm bắt buộc",
+      "giảm trừ bản thân",
+      "lương đóng bảo hiểm",
+      "phụ cấp",
+      "trợ cấp thất nghiệp",
     ]);
   });
   it("mọi tình huống đã đăng hợp lệ theo storyProblems; bài có story thì không có card và id khớp", () => {
