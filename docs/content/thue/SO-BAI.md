@@ -42,12 +42,12 @@ Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-fig
   giấy tờ, từ tháng nào được trừ; đăng ký trễ được tính bù khi quyết toán không, tính từ tháng nào; thuế ví dụ 16,2 tr và 10 tr.
 - Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "đăng ký người phụ thuộc" cho bậc 3) · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
   · 2026-12-23 ③ tra luật xong (`thue-06-luat-goc.md`; Claude đọc lại NĐ 253 Điều 48 khoản 2 trong bản Công báo) · ③ Minh chọn
-  ba sửa theo luật (dưới) · 2026-12-23 ④ nháp: 8 màn kể + trò phiếu lương
+  ba sửa theo luật (dưới) · 2026-12-23 ④ nháp: 8 màn kể + trò phiếu lương, verify xanh (vitest 359 / e2e 155, e2e chạy cổng 3107 vì 3000 bận)
 - Sửa theo luật (Minh chọn 2026-12-23): màn 1 bỏ số lương 20 triệu (lương 20 tr chỉ ra phần tính thuế ~2,4 tr), màn 4 nói
   thẳng phần tính thuế 16,2 tr; tiền gửi mẹ 3 tr → 2 tr (3 tr là đúng ngưỡng thu nhập); màn 2 bỏ "vợ chồng", nói ngưỡng
   bình quân ≤ 3 tr/tháng (TT 87/2026 Điều 3 khoản 1); màn 7 "giấy ủy quyền" + căn cước mẹ + giấy khai sinh, làm một lần, bỏ
   "từ tháng sau"; màn 8 hạn đăng ký trước 31/12 của năm đó (NĐ 253 Điều 48 khoản 2 điểm a), không nói chuyện quá hạn.
-- Nhánh: `bai/thue-06` · link Preview: (chờ deploy). Bài vào cuối bậc 3 nên là `/chu-de/thue/6`, không bài nào đổi số.
+- Nhánh: `bai/thue-06` · link Preview: https://takeiteasy-cj4mkx84n-minhly-3677s-projects.vercel.app/chu-de/thue/6. Bài vào cuối bậc 3 nên là `/chu-de/thue/6`, không bài nào đổi số.
 
 <!-- Mẫu cho một bài đang làm — chép xuống dưới, điền dần theo trạm:
 ### thue-05 · <tên tạm>
