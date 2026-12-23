@@ -34,13 +34,16 @@ export interface Payslip {
 const SELF_DEDUCTION = 15_500_000;
 /** Giảm trừ mỗi người phụ thuộc/tháng. Luật 109/2025 Điều 10 khoản 1 điểm b; NQ 110/2025/UBTVQH15. */
 const DEPENDENT_DEDUCTION = 6_200_000;
-/** Trần lương đóng BHXH, BHYT = 20 × lương cơ sở 2.530.000. Luật BHXH 41/2024 Điều 31 khoản 1 điểm đ; NĐ 161/2026. */
+/**
+ * Trần lương đóng BHXH, BHYT = 20 × mức tham chiếu = 20 × lương cơ sở 2.530.000.
+ * Luật BHXH 41/2024 Điều 31 khoản 1 điểm đ, Điều 141 khoản 13; Luật BHYT Điều 14 khoản 5 (sửa đổi bởi Luật 51/2024/QH15); NĐ 161/2026.
+ */
 const BHXH_CAP = 50_600_000;
 /** Trần lương đóng BHTN = 20 × lương tối thiểu vùng I 5.700.000. Luật Việc làm 74/2025 Điều 34 khoản 2; NĐ 399/2026. */
 const BHTN_CAP = 114_000_000;
 /** Người lao động đóng BHXH 8%. Luật BHXH 41/2024 Điều 33 khoản 1 điểm a. (phần trăm × 10 để dùng số nguyên) */
 const BHXH_PER_MILLE = 80;
-/** BHYT 1,5% (4,5% × 1/3). NĐ 188/2025 Điều 6 khoản 1 điểm a; Luật BHYT Điều 13 khoản 1 điểm a. */
+/** BHYT 1,5% (4,5% × 1/3). NĐ 188/2025 Điều 6 khoản 1 điểm a; Luật BHYT Điều 13 khoản 1 điểm a (sửa đổi bởi Luật 51/2024/QH15). */
 const BHYT_PER_MILLE = 15;
 /** BHTN 1%. NĐ 374/2025 Điều 4 khoản 1. */
 const BHTN_PER_MILLE = 10;
@@ -58,9 +61,10 @@ export const PAYSLIP_CHECKED_ON = "2026-12-23";
 
 export const PAYSLIP_SOURCES: readonly string[] = [
   "Điều 33 khoản 1 điểm a, Luật Bảo hiểm xã hội số 41/2024/QH15 (người lao động đóng 8% vào quỹ hưu trí và tử tuất)",
-  "Điều 6 khoản 1 điểm a, Nghị định số 188/2025/NĐ-CP, và Điều 13 khoản 1 điểm a, Luật Bảo hiểm y tế (BHYT 4,5%, người lao động đóng một phần ba = 1,5%)",
+  "Điều 6 khoản 1 điểm a, Nghị định số 188/2025/NĐ-CP, và Điều 13 khoản 1 điểm a, Luật Bảo hiểm y tế (sửa đổi bởi Luật số 51/2024/QH15) (BHYT 4,5%, người lao động đóng một phần ba = 1,5%)",
   "Điều 4 khoản 1, Nghị định số 374/2025/NĐ-CP (người lao động đóng BHTN 1%)",
-  "Điều 31 khoản 1 điểm đ, Luật Bảo hiểm xã hội số 41/2024/QH15 và Điều 3 khoản 2, Nghị định số 161/2026/NĐ-CP (lương đóng BHXH, BHYT tối đa 20 lần lương cơ sở = 50,6 triệu)",
+  "Điều 31 khoản 1 điểm đ và Điều 141 khoản 13, Luật Bảo hiểm xã hội số 41/2024/QH15, và Điều 3 khoản 2, Nghị định số 161/2026/NĐ-CP (lương đóng BHXH tối đa 20 lần mức tham chiếu; mức tham chiếu bằng lương cơ sở 2,53 triệu → 50,6 triệu)",
+  "Điều 14 khoản 5, Luật Bảo hiểm y tế (sửa đổi bởi Luật số 51/2024/QH15) (lương đóng BHYT tối đa 20 lần mức tham chiếu, cũng là 50,6 triệu)",
   "Điều 34 khoản 2, Luật Việc làm số 74/2025/QH15 và Điều 3, Nghị định số 399/2026/NĐ-CP (lương đóng BHTN tối đa 20 lần lương tối thiểu vùng; vùng I = 114 triệu)",
   "Điều 10 khoản 1 điểm a và b, Luật Thuế thu nhập cá nhân số 109/2025/QH15, và Điều 1, Nghị quyết số 110/2025/UBTVQH15 (giảm trừ bản thân 15,5 triệu, mỗi người phụ thuộc 6,2 triệu/tháng)",
   "Điều 9 khoản 2, Luật Thuế thu nhập cá nhân số 109/2025/QH15 (biểu thuế lũy tiến từng phần: 5%, 10%, 20%, 30%, 35%)",

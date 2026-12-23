@@ -68,6 +68,14 @@ describe("computePayslip", () => {
     expect(at(115_500_001).topRate).toBe(35);
   });
 
+  it("gross 120 triệu, lương đóng 120 triệu: BHTN chạm trần 114 triệu, BHXH/BHYT chạm trần 50,6 triệu", () => {
+    const p = computePayslip({ gross: tr(120), base: tr(120), dependents: 0 });
+    expect(p.bhtn).toBe(1_140_000);
+    expect(p.bhxh).toBe(4_048_000);
+    expect(p.bhyt).toBe(759_000);
+    expect(p.capped).toBe(true);
+  });
+
   it("lương đóng bảo hiểm lớn hơn gross", () => {
     const p = computePayslip({ gross: tr(20), base: tr(25), dependents: 0 });
     expect(p.baseAboveGross).toBe(true);
@@ -103,6 +111,12 @@ describe("nguồn", () => {
   it("có ít nhất 6 dòng nguồn, mỗi dòng ghi Điều", () => {
     expect(PAYSLIP_SOURCES.length).toBeGreaterThanOrEqual(6);
     for (const s of PAYSLIP_SOURCES) expect(s).toContain("Điều");
+  });
+  it("trần BHXH/BHYT dẫn đủ điều luật: Điều 141 khoản 13 (mức tham chiếu), BHYT Điều 14 khoản 5, Luật 51/2024/QH15", () => {
+    const all = PAYSLIP_SOURCES.join("\n");
+    expect(all).toContain("Điều 141 khoản 13, Luật Bảo hiểm xã hội số 41/2024/QH15");
+    expect(all).toContain("Điều 14 khoản 5, Luật Bảo hiểm y tế (sửa đổi bởi Luật số 51/2024/QH15)");
+    expect(all).toContain("Điều 13 khoản 1 điểm a, Luật Bảo hiểm y tế (sửa đổi bởi Luật số 51/2024/QH15)");
   });
   it("ngày kiểm đúng dạng YYYY-MM-DD", () => {
     expect(PAYSLIP_CHECKED_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/);
