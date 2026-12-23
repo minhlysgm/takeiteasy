@@ -81,3 +81,19 @@ describe("sổ bài Thuế", () => {
     expect(line, `không có dòng nào ghi ${id} trên web`).toBeDefined();
   });
 });
+
+describe("chỉ đường sang skill viet-bai", () => {
+  it("CLAUDE.md nhắc skill viet-bai và sổ SO-BAI.md", () => {
+    const text = read("CLAUDE.md");
+    expect(text).toContain("viet-bai");
+    expect(text).toContain("SO-BAI.md");
+  });
+
+  it("skill workflow chỉ sang viet-bai", () => {
+    expect(read(".claude/skills/workflow/SKILL.md")).toContain("viet-bai");
+  });
+
+  it("backlog không còn mục skill biên tập cũ", () => {
+    expect(read("docs/workflow/STATE.md")).not.toContain("Skill biên tập thẻ chạm");
+  });
+});

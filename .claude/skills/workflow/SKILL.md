@@ -18,6 +18,7 @@ Minh **không cần nhớ cú pháp**. Mọi bước được điều khiển b�
 | mô tả task mới | Nếu đang có task dở → hỏi: cất task dở vào backlog hay làm task mới sau? Rồi vào **Trạm ①** |
 | "tiếp" / "task tiếp theo" / "làm tiếp" | Đang có task → làm trạm hiện tại (hoặc trạm kế nếu cổng đã duyệt). Không có task → đề xuất task ghi ở dòng "đề xuất sau task này" của STATE (không có thì task đầu Backlog), kèm 1 câu lý do, hỏi "làm cái này nhé?" |
 | "ok" / "duyệt" / "chốt" | Đang có cổng → đánh dấu đã duyệt trong STATE → sang trạm kế. Sau câu "làm cái này nhé?" → nhận task, vào **Trạm ①**. Sau câu hỏi có phương án → lấy các phương án "(Khuyên dùng)" |
+| nói về nội dung một bài (câu chữ, ý, hình; "bài mới", "viết bài", "sửa bài …") | Dùng skill `viet-bai`, không mở task ở đây |
 | "đang tới đâu rồi" | Báo 3 dòng: task, trạm, đang chờ ai làm gì |
 | "thêm vào backlog …" | Ghi vào Backlog kèm nhãn cỡ [S/M/L] và [UI] nếu có, không làm gì thêm |
 
