@@ -5,11 +5,11 @@
 
 ## Đang làm
 
-**Task: "Người thú vị" đợt 2 — ba bài tình huống của Thuế** · Cỡ **L · UI** · nhánh `task/nguoi-thu-vi-dot-2` · **Trạm ④ Plan** (Minh "ok làm đợt 2" 2026-12-23; ② xong cùng ngày)
+**Task: "Người thú vị" đợt 2 — ba bài tình huống của Thuế** · Cỡ **L · UI** · nhánh `task/nguoi-thu-vi-dot-2` · **Trạm ⑤ Build** (Minh duyệt plan 2026-12-23)
 
 - Spec đã duyệt chung cho hai đợt: `docs/superpowers/specs/2026-12-22-nguoi-thu-vi-thu-vien-design.md` mục G (trình chơi), H (cắt ba bài + ba câu vá), I (đọc luật gốc), tiêu chí 18–28. Câu chữ bản 3 + đồ thị màn nằm trong `docs/superpowers/specs/2026-12-22-tinh-huong-thue-mockup.dc.html` (biến `N`, `KQ`); ghi chép + chữ của Minh: `…-lich-su-thao-luan.md`.
-- ② xong (2026-12-23): đọc luật gốc → mọi số trong bản 3 khớp (`docs/superpowers/specs/2026-12-23-thue-dot-2-luat-goc.md`); Minh duyệt 3 câu vá mục H + bỏ "Khoan đã." ở đầu bài 2 (spec mục H, mục I đã ghi).
-- Plan đã viết: `docs/superpowers/plans/2026-12-23-nguoi-thu-vi-dot-2.md` (5 task: kiểu Story → Figure mở rộng → nội dung ba bài + 20 hình → trình chơi + đăng bài (opus) → smoke/ui:snap/CLAUDE.md). **Chờ Minh duyệt plan.** Minh gõ "tiếp"/"ok" = duyệt → vào ⑤ Build bằng `superpowers:subagent-driven-development` từ Task 1 (chưa task nào làm). Sáu chỗ plan cụ thể hoá thêm nằm cuối file plan, báo Minh ở ⑦.
+- Plan: `docs/superpowers/plans/2026-12-23-nguoi-thu-vi-dot-2.md` (5 task). Build bằng `superpowers:subagent-driven-development`; sổ tiến độ (ledger) ở `.superpowers/sdd/2026-12-23-nguoi-thu-vi-dot-2/progress.md` (gitignored) — đọc sổ + `git log` để biết task nào xong.
+- Tiến độ: Task 1 ⏳ · Task 2 · Task 3 · Task 4 · Task 5. Sáu chỗ plan cụ thể hoá thêm nằm cuối file plan, báo Minh ở ⑦.
 
 ## Backlog
 0a. **[S] Tra lại mức thuế GTGT sau 01/01/2027** — thẻ thuế 1 dạy 10%; tới 21/12/2026 chưa có văn bản gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026). Nếu có gia hạn: hỏi Minh đổi bộ số (sẵn: trà sữa mật ong size S 54.000đ = 50.000 + 4.000) và câu chữ; nếu không: chỉ cập nhật `checkedOn` + dòng nguồn 3 trong `content/topics/thue/card-01.ts`. Kèm việc của Minh: nhìn hoá đơn KOI thật, bấm thử thẻ trên iPhone thật.
