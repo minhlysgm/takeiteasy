@@ -1,9 +1,11 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { goToScreen, openCard } from "./tap-helpers";
 
-// Trò "Phiếu lương của bạn" trên trang thử /thu/phieu-luong — tiêu chí 1–8 (spec 2026-12-23-tro-phieu-luong).
+// Trò "Phiếu lương của bạn" ở màn cuối bài gross-net-03 — tiêu chí 1–8 (spec 2026-12-23-tro-phieu-luong).
 test.use({ reducedMotion: "reduce" });
 
-const URL = "/thu/phieu-luong";
+const LESSON = "/chu-de/gross-net/3";
+const GAME_SCREEN = 10;
 const GROSS = "Lương gross (trên hợp đồng), đồng/tháng";
 const BASE = "Lương đóng bảo hiểm, đồng/tháng";
 const DEPS = "Người phụ thuộc (con, cha mẹ… đã đăng ký)";
@@ -16,7 +18,8 @@ const plus = (page: Page) => page.getByRole("button", { name: "thêm một ngư�
 const minus = (page: Page) => page.getByRole("button", { name: "bớt một người phụ thuộc" });
 
 async function open(page: Page) {
-  await page.goto(URL);
+  await openCard(page, LESSON);
+  await goToScreen(page, GAME_SCREEN);
   await expect(page.locator('[data-testid="payslip"][data-ready="true"]')).toBeVisible();
 }
 
@@ -282,3 +285,8 @@ for (const theme of ["light", "dark"] as const) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(390);
   });
 }
+
+test("trang thử cũ /thu/phieu-luong đã gỡ: ra 404", async ({ page }) => {
+  const res = await page.goto("/thu/phieu-luong");
+  expect(res?.status()).toBe(404);
+});
