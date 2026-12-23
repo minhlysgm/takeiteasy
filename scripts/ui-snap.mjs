@@ -1,7 +1,7 @@
 // Chụp màn hình để soi UI: mỗi route × (desktop, mobile) × (dark, light).
 // Dùng:  npm run ui:snap                       → các route mặc định
 //        npm run ui:snap -- / /chu-de/thue    → route tuỳ chọn
-// Thêm "#m<N>" vào route thẻ chạm (/chu-de/...) để chụp màn N: bấm "tiếp →" N − 1 lần; "#m7" bấm thêm cả 4 ô món.
+// Thêm "#m<N>" vào route thẻ chạm (/chu-de/...) để chụp màn N: bấm "tiếp →" N − 1 lần; "#m7" của trò chọn món bấm thêm cả 4 ô món.
 // Thêm ">>chữ nút" vào cuối route để bấm lần lượt các nút đó sau khi tải (theo tên nút, chờ 1,5 giây cho hình vẽ xong rồi chụp),
 //   ví dụ "/chu-de/thue/3>>câu tiếp theo>>câu tiếp theo" = bài tình huống, bấm hai lần. Bài tình huống lờ cú bấm ~700ms
 //   đầu mỗi màn chọn/trò (data-settling) → script tự chờ hết khoảng đó trước mỗi cú bấm.
@@ -73,7 +73,7 @@ try {
             await page.getByRole("button", { name: "tiếp →" }).click();
             await page.locator(`[data-testid="tap-card"][data-screen="${at + 1}"]`).waitFor();
           }
-          if (screenNo === "7") {
+          if (screenNo === "7" && (await page.getByTestId("pick-jar").count())) {
             // màn cuối lờ cú bấm ~700ms đầu (data-settling) → chờ qua rồi mới chọn món
             await page.locator('[data-testid="tap-card"]:not([data-settling])').waitFor();
             for (const name of [/Ly cà phê/, /Cuốc xe/, /Bữa trưa/, /Bó rau/]) {
