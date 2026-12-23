@@ -352,7 +352,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
     expect(topics.filter((t) => !isOpen(t)).length).toBeLessThanOrEqual(5);
   });
-  it("Thuế: bốn bài, bậc và số bài đúng; cả bốn đã đăng (bài 1 thẻ chạm, bài 2–4 tình huống)", () => {
+  it("Thuế: năm bài, bậc và số bài đúng; cả năm đã đăng (bài 1 và 4 thẻ chạm, bài 2, 3, 5 tình huống)", () => {
     const thue = getTopic("thue")!;
     expect(
       lessonsOf(thue).map((r) => [r.number, r.level, r.lesson.id, r.lesson.title, r.lesson.card?.id, r.lesson.story?.id]),
@@ -360,23 +360,25 @@ describe("nhóm, chủ đề, bậc, bài", () => {
       [1, 1, "thue-01", "Tháng này bạn có đóng thuế không?", "thue-01", undefined],
       [2, 1, "thue-02", "Thuế là gì, sao tui phải đóng?", undefined, "thue-02"],
       [3, 2, "thue-03", "Làm thêm 10 triệu, sao về có 9?", undefined, "thue-03"],
-      [4, 3, "thue-04", "Cuối năm: uỷ quyền hay tự quyết toán?", undefined, "thue-04"],
+      [4, 2, "thue-05", "Tăng lương mà nhảy bậc thuế, có bị lỗ không?", "thue-05", undefined],
+      [5, 3, "thue-04", "Cuối năm: uỷ quyền hay tự quyết toán?", undefined, "thue-04"],
     ]);
     expect(lessonsOf(thue).every((r) => isPublished(r.lesson))).toBe(true);
-    expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế"]);
+    expect(thue.terms).toEqual(["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế"]);
     expect(isOpen(thue)).toBe(true);
     expect(topics.filter(isOpen).map((t) => t.id)).toEqual(["thue", "gross-net"]);
   });
   it("getLesson: nhận số bài hợp lệ, kể cả bài đang viết", () => {
     expect(getLesson("thue", "1")?.lesson.card?.id).toBe("thue-01");
     expect(getLesson("thue", "2")).toMatchObject({ number: 2, level: 1 });
-    for (const bad of ["0", "5", "01", "1.0", "x", ""]) expect(getLesson("thue", bad)).toBeUndefined();
+    for (const bad of ["0", "6", "01", "1.0", "x", ""]) expect(getLesson("thue", bad)).toBeUndefined();
     expect(getLesson("abc", "1")).toBeUndefined();
     expect(getLesson("bhxh", "1")).toBeUndefined();
   });
   it("allCards chỉ gồm bài đã đăng", () => {
     expect(allCards().map((x) => [x.topic.id, x.card.id, x.number])).toEqual([
       ["thue", "thue-01", 1],
+      ["thue", "thue-05", 4],
       ["gross-net", "gross-net-03", 3],
     ]);
   });
@@ -389,7 +391,7 @@ describe("nhóm, chủ đề, bậc, bài", () => {
     expect(allStories().map((x) => [x.topic.id, x.story.id, x.number])).toEqual([
       ["thue", "thue-02", 2],
       ["thue", "thue-03", 3],
-      ["thue", "thue-04", 4],
+      ["thue", "thue-04", 5],
       ["gross-net", "gross-net-01", 1],
       ["gross-net", "gross-net-02", 2],
     ]);

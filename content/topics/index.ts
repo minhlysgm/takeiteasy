@@ -1,4 +1,5 @@
 import { card01 } from "./thue/card-01";
+import { card05 } from "./thue/card-05";
 import { story02 } from "./thue/story-02";
 import { story03 } from "./thue/story-03";
 import { story04 } from "./thue/story-04";
@@ -14,7 +15,7 @@ const thue: Topic = {
   title: "Thuế",
   hook: "Làm thêm 10 triệu, sao về có 9?",
   keywords: "thuế thu nhập cá nhân tncn đóng thuế",
-  terms: ["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế"],
+  terms: ["quỹ chung", "thuế thu nhập cá nhân", "khấu trừ thuế", "tạm tính", "quyết toán thuế", "hoàn thuế", "biểu thuế lũy tiến từng phần", "thu nhập tính thuế"],
   icon: "M9 10 H31 M12 10 V27 Q12 33 18 33 H22 Q28 33 28 27 V10 M17 26 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0",
   levels: [
     {
@@ -45,6 +46,14 @@ const thue: Topic = {
           keywords:
             "làm thêm job ngoài freelance bị trừ 10% khấu trừ thuế tạm tính 9 triệu chuyển thiếu tiền đặt cọc",
           story: story03,
+        },
+        {
+          id: "thue-05",
+          title: card05.question,
+          minutes: 2,
+          keywords:
+            "thuế lũy tiến từng phần luỹ tiến bậc thuế nhảy bậc thuế tăng lương bị lỗ thuế suất 5% 10% 20% 30% 35% thu nhập tính thuế phần tính thuế cách tính thuế thu nhập cá nhân tncn từ lương",
+          card: card05,
         },
       ],
     },
