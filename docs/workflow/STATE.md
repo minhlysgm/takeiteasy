@@ -5,7 +5,7 @@
 
 ## Đang làm
 
-**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑥ — Minh "ok" sửa cả 3 mục (đang làm)** (verify xanh: vitest 695 · e2e 366; commit 8b5fe30)
+**Task: Tra lại mức thuế GTGT sau 01/01/2027** (backlog 0a) · Cỡ **S** · nhánh `task/thue-gtgt-2027` · **Trạm ⑥ — đã sửa 3 mục (8850b55), verify xanh, đang lên Preview** (verify xanh: vitest 695 · e2e 366; commit 8b5fe30)
 
 - ② Kết quả tra (23/12/2026): tới 14/12/2026 chưa có nghị quyết/nghị định gia hạn mức giảm 8% (NQ 204/2025/QH15 hết hạn 31/12/2026; Chính phủ mới giao Bộ Tài chính nghiên cứu, NQ 353/NQ-CP) → từ 01/01/2027 về 10% (khoản 3 Điều 9 Luật 48/2024/QH15). Không đổi bộ số; chỉ sửa dòng nguồn 3 + `checkedOn` của `content/topics/thue/card-01.ts`.
 - Tiêu chí: (1) Khi mở tấm nguồn thẻ 1 thì thấy ngày kiểm 23/12/2026. (2) Khi đọc dòng thuế 10% thì thấy mức 8% chỉ tới hết 31/12/2026, chưa có văn bản gia hạn, từ 01/01/2027 về lại 10%.
