@@ -11,11 +11,11 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 |---|---|---|---|---|---|---|---|
 | gross-net-01 | 1 | tình huống | Deal lương 20 triệu, là 20 triệu nào? | ⑦ trên web | 2026-12-23 | 9c3c3f8 | `content/topics/gross-net/story-01.ts` |
 | gross-net-02 | 2 | tình huống | Ghi lương bảo hiểm 6 triệu, mình mất gì? | ⑦ trên web | 2026-12-23 | ccb0c0f | `content/topics/gross-net/story-02.ts` |
-| gross-net-03 | 3 | thẻ chạm | Lương về rồi, sao biết bị trừ đúng? (tạm) | ② dàn ý — chờ trò "Phiếu lương" (task code) | | | |
+| gross-net-03 | 3 | thẻ chạm | Lương về rồi, sao biết bị trừ đúng? | ④ nháp (nhánh `bai/gross-net-03`) | | | `content/topics/gross-net/card-03.ts` |
 
 ## Bài đang làm
 
-### gross-net-03 · Lương về rồi, sao biết bị trừ đúng? (tên tạm)
+### gross-net-03 · Lương về rồi, sao biết bị trừ đúng?
 - Bậc · kiểu: 3 · Mình tự xử lý được — thẻ chạm, kết bằng trò "Phiếu lương của bạn" (Minh chốt 2026-12-23)
 - Câu hỏi gốc: lương về tài khoản rồi, làm sao tự kiểm công ty trừ bảo hiểm, thuế có đúng không, và có đóng thật không?
 - Vướng: chủ đề Gross / Net chưa có trò nào áp vào đời người đọc (quy tắc 5); trò hợp nhất là "phiếu lương của bạn"
@@ -35,7 +35,7 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
   VssID là ứng dụng chính thức của BHXH Việt Nam, mục xem quá trình đóng (trang baohiemxahoi.gov.vn); kênh phản ánh khi
   công ty không đóng / đóng thiếu (luật + trang chính thức); công ty phải trả phiếu lương / thông báo bảng kê lương
   (Bộ luật Lao động); chứng từ khấu trừ thuế.
-- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý; chọn làm trò "Phiếu lương của bạn" trước (task code theo skill `workflow`), bài chờ — xong task thì sang ③
+- Nhật ký: 2026-12-23 ① nhận ý · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý; chọn làm trò "Phiếu lương của bạn" trước (task code theo skill `workflow`), bài chờ — xong task thì sang ③ · 2026-12-23 trò phiếu lương lên web (merge 45492ae) → ③ tra luật · 2026-12-23 ③ tra xong, 3 chỗ lệch dàn ý (màn 5, 6, 7) · 2026-12-23 Minh chọn: màn 5 tự xem VssID (thiếu tháng/mức thấp → hỏi công ty trước, không kết luận "không đóng"); màn 6 tách hai trường hợp (ủy quyền → công ty quyết toán thay; không ủy quyền → công ty phải cấp 1 chứng từ cả năm) + xem eTax Mobile; màn 7 hỏi HR/kế toán trước, rồi tổng đài BHXH 1900 90 68 hoặc phản ánh với cơ quan BHXH; sai thuế → hỏi công ty, xem eTax Mobile · 2026-12-23 ④ nháp trên nhánh `bai/gross-net-03`: 9 màn kể + trò phiếu lương (màn 7–8 tách thuế: trừ mỗi tháng / ủy quyền hay chứng từ; màn 9 bỏ "phản ánh với cơ quan BHXH" cho vừa 35 tiếng, để trong tấm nguồn)
 
 ## Chữ Minh — đừng sửa
 
@@ -52,6 +52,12 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 - **gross-net-02**: `docs/content/gross-net/gross-net-02-luat-goc.md` (tra 2026-12-23) — phụ cấp trả đều vẫn tính vào lương đóng
   bảo hiểm (Luật BHXH Điều 31), khai thấp = trốn đóng (Điều 39), phạt cả người lao động (NĐ 283/2026 Điều 48); trợ cấp
   thất nghiệp 60%, 2 năm → 3 tháng (Luật Việc làm 74/2025 Điều 39); phần công ty hơn 21% (21,5% → 21,3% từ 01/02/2027).
+
+- **gross-net-03**: `docs/content/gross-net/gross-net-03-luat-goc.md` (tra 2026-12-23) — phiếu lương: BLLĐ 45/2019 Điều 95 khoản 3
+  (bảng kê ghi rõ khoản khấu trừ; không bắt đủ 3 dòng); 10,5% khớp bài 1; **cơ quan BHXH** (không phải công ty) hằng tháng
+  cung cấp thông tin đóng qua điện tử (Luật BHXH 41/2024 Điều 10 khoản 1 điểm c); VssID còn dùng (12/2026); công ty khấu
+  trừ thuế hằng tháng (NĐ 253/2026 Điều 50); chứng từ khấu trừ: công ty phải lập 1 chứng từ/năm, trừ người đã ủy quyền
+  quyết toán (NĐ 254/2026 Điều 24); đóng thiếu → tố cáo với cơ quan BHXH (Điều 131 khoản 2), tổng đài 1900 90 68.
 
 Mốc phải tra lại: phần công ty đóng TNLĐ-BNN (0,3% hết 2027, NĐ 424/2026); lương tối thiểu vùng I (5,7 triệu năm 2027 — 6 triệu chỉ dư 300.000); lương cơ sở / trần đóng bảo hiểm mỗi lần đổi; giảm trừ gia cảnh nếu UBTVQH điều chỉnh.
 
