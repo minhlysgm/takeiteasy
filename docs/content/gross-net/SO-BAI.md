@@ -36,8 +36,7 @@ Mốc phải tra lại: phần công ty đóng TNLĐ-BNN (0,3% hết 2027, NĐ 4
 
 ## Ý cho bài sau
 
-- "Lương đóng bảo hiểm" thấp hơn lương thật (HR: "bên chị ghi đóng bảo hiểm 5 triệu, còn lại là phụ cấp nhé"): về tay
-  nhiều hơn hôm nay nhưng ốm đau, thai sản, thất nghiệp, lương hưu tính trên con số nhỏ — hợp bậc 2 hoặc 3.
+- ~~"Lương đóng bảo hiểm" thấp hơn lương thật~~ → đã viết thành gross-net-02.
 - Ký net mà luật thuế đổi (giảm trừ tăng…) thì phần lợi về ai — hợp bậc 2.
 - Tờ phiếu lương sinh ra từ lựa chọn của người chơi, và nút mở thẻ khái niệm giữa tình huống (backlog 0c, ý 3–4): cần
   kiểu màn mới → việc code, đưa vào backlog khi Minh muốn.
