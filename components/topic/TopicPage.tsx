@@ -8,7 +8,7 @@ import { LEVEL_NAMES, lessonsOf, levelHints, levelsDone, nextTopic } from "@/lib
 import { TopicRow } from "./TopicRow";
 
 const BTN =
-  "inline-flex min-h-[44px] touch-manipulation items-center justify-center border-[1.5px] px-[14px] text-[14px] transition-colors duration-150 motion-reduce:transition-none hover:bg-hover";
+  "inline-flex min-h-[44px] touch-manipulation items-center justify-center border-[1.5px] px-[14px] text-[14px] transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover";
 
 /** Trang một chủ đề: ba bậc, từng bài trong bậc, khái niệm sẽ gặp, chủ đề kế. */
 export function TopicPage({ topic, group }: { topic: TopicSummary; group: GroupSummary }) {

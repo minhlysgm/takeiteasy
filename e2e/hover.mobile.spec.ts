@@ -27,3 +27,21 @@ test("chip 'thử gõ' ở thư viện cao ≥ 44px", async ({ page }) => {
   const box = await first.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
+
+test("đang đè ngón lên phương án: nền đổi sang màu --hover (cảm ứng không có hover nên cần :active)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("tie:theme", "light"));
+  await openStory(page, "/chu-de/thue/3");
+  await through(page, ["s1", "s2", "s3", "c1"]);
+  await settled(page);
+  const opt = page.getByTestId("story-option").first();
+  const bgOf = () => opt.evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await bgOf()).not.toBe("rgb(227, 214, 185)");
+  const box = (await opt.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  try {
+    await expect.poll(bgOf).toBe("rgb(227, 214, 185)");
+  } finally {
+    await page.mouse.up();
+  }
+});

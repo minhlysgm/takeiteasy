@@ -54,7 +54,7 @@ export function TopicRow({
       data-testid="topic-row"
       data-topic={topic.id}
       data-state="open"
-      className={`group ${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover`}
+      className={`group ${FRAME} border-text bg-surface text-text transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover`}
     >
       {icon}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">

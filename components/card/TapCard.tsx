@@ -205,7 +205,7 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
               type="button"
               onClick={at === last ? done : forward}
               onKeyDown={ignoreRepeat}
-              className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover`}
+              className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover active:bg-hover`}
             >
               {at === last ? "xong" : "tiếp →"}
             </button>

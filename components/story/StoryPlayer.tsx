@@ -259,7 +259,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                           data-testid="story-option"
                           onClick={() => choose(o.to)}
                           onKeyDown={ignoreRepeat}
-                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover`}
+                          className={`min-h-[56px] w-full touch-manipulation border-[1.5px] border-text bg-surface px-4 py-[14px] text-left text-[15.5px] leading-[1.6] text-bright transition-colors duration-150 motion-reduce:transition-none hover:bg-hover active:bg-hover`}
                         >
                           {o.label}
                         </button>
@@ -321,7 +321,7 @@ export function StoryPlayer({ topic, story, level, title }: { topic: Pick<Topic,
                 type="button"
                 onClick={end ? done : advance}
                 onKeyDown={ignoreRepeat}
-                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover`}
+                className={`${BTN} w-[96px] whitespace-nowrap border-accent text-accent-strong hover:bg-hover active:bg-hover`}
               >
                 {end ? "xong" : "tiếp →"}
               </button>
