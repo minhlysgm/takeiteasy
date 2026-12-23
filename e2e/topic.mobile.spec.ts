@@ -10,7 +10,7 @@ for (const [width, height] of [
     await page.goto("/chu-de/thue");
     const start = page.getByRole("link", { name: "bắt đầu →" }).first();
     await expect(start).toBeVisible();
-    await expect(page.getByRole("link", { name: "bắt đầu →" })).toHaveCount(5);
+    await expect(page.getByRole("link", { name: "bắt đầu →" })).toHaveCount(6);
     const o = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
       cw: document.documentElement.clientWidth,

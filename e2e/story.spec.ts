@@ -3,6 +3,7 @@ import { story02 } from "@/content/topics/thue/story-02";
 import { story03 } from "@/content/topics/thue/story-03";
 import { story04 } from "@/content/topics/thue/story-04";
 import { card05 } from "@/content/topics/thue/card-05";
+import { card06 } from "@/content/topics/thue/card-06";
 import type { Story } from "@/content/topics/types";
 import { drawEndMs, screenById } from "@/lib/story";
 import { goToScreen, openCard } from "./tap-helpers";
@@ -337,7 +338,7 @@ test.describe("giảm chuyển động", () => {
     await back(page, "q0");
   });
 
-  test("T24 xem hết năm bài: trang chủ đề 3/3 bậc, ba số bậc ✓; thư viện tô đặc ba ô", async ({ page }) => {
+  test("T24 xem hết sáu bài: trang chủ đề 3/3 bậc, ba số bậc ✓; thư viện tô đặc ba ô", async ({ page }) => {
     await openCard(page);
     await goToScreen(page, 7);
     await page.getByRole("button", { name: "xong" }).click();
@@ -374,6 +375,12 @@ test.describe("giảm chuyển động", () => {
     await choose(page, "“Dạ để em tự làm.”", "r2b");
     await through(page, ["whyB", "hB", "endB", "game"]);
     await settled(page);
+    await page.getByRole("button", { name: "xong" }).click();
+    await expect(page).toHaveURL(TOPIC);
+    await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 2/3 bậc"); // bậc 3 còn bài 6
+
+    await openCard(page, "/chu-de/thue/6");
+    await goToScreen(page, card06.screens.length);
     await page.getByRole("button", { name: "xong" }).click();
     await expect(page).toHaveURL(TOPIC);
 
