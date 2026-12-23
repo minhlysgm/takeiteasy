@@ -13,36 +13,13 @@ Trạng thái ghi theo trạm: `① nhận ý` · `② dàn ý` · `③ tra lu�
 | thue-02 | 1 | tình huống | Thuế là gì, sao tui phải đóng? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-02.ts` |
 | thue-03 | 2 | tình huống | Làm thêm 10 triệu, sao về có 9? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-03.ts` |
 | thue-04 | 3 | tình huống | Cuối năm: uỷ quyền hay tự quyết toán? | ⑦ trên web | 2026-12-23 | 9b00b5a | `content/topics/thue/story-04.ts` |
-| thue-05 | 2 | thẻ chạm | Tăng lương mà nhảy bậc thuế, có bị lỗ không? | ⑥ soát | | | `content/topics/thue/card-05.ts` |
+| thue-05 | 2 | thẻ chạm | Tăng lương mà nhảy bậc thuế, có bị lỗ không? | ⑦ trên web | 2026-12-23 | 0b640fd | `content/topics/thue/card-05.ts` |
 
 Hình của ba bài tình huống nằm chung ở `content/topics/thue/story-figures.ts`. Commit là commit merge vào `main`.
 
 ## Bài đang làm
 
-### thue-05 · Tăng lương mà nhảy bậc thuế, có bị lỗ không?
-- Bậc · kiểu: 2 · Nó đụng tới mình thế nào — thẻ chạm, kết bằng trò "Phiếu lương của bạn" có sẵn (`payslip`), không cần code mới
-- Câu hỏi gốc: tăng lương mà "nhảy bậc thuế" thì về tay có ít đi không? Thuế lương tính thế nào khi lương cao lên?
-- Dàn ý (Minh chốt 2026-12-23), mỗi màn một hình + một câu:
-  1. Sếp tăng lương. Đồng nghiệp nhắc: "Coi chừng nhảy bậc thuế, về tay còn ít hơn." Đúng không?
-  2. Thuế lương không tính trên cả lương, mà trên "phần tính thuế" = lương − bảo hiểm − 15,5 triệu giảm trừ.
-  3. Phần tính thuế được cắt thành từng nấc: 10 triệu đầu 5%, tới 30 triệu 10%, tới 60 triệu 20%, tới 100 triệu 30%, trên nữa 35%.
-  4. Phần tính thuế 10 triệu: thuế 500.000. Lên 11 triệu thì sao, cả 11 triệu bị 10%, tức 1,1 triệu?
-  5. Không: chỉ 1 triệu vượt nấc bị 10%. Thuế 500.000 + 100.000 = 600.000; phần tính thuế tăng 1 triệu, về tay vẫn thêm 900.000.
-  6. Vậy nhảy bậc không bao giờ làm về tay ít đi. "Thuế cao nhất 10%" khác "bị trừ 10% cả lương".
-  7. Phần tính thuế 20 triệu: thuế 1,5 triệu, chỉ bằng 7,5%, không phải 10%.
-  8. Trò cuối: "Phiếu lương của bạn" — gõ lương mình, coi dòng "thuế cao nhất …%" và số thuế thật.
-- Khái niệm mới: biểu thuế lũy tiến từng phần (là gì: cắt phần tính thuế thành nấc, nấc cao chịu mức cao; bắt buộc:
-  luật thuế TNCN; tiền đi đâu: như thuế khác, vào quỹ chung — bài 1–2); phần tính thuế (thu nhập tính thuế).
-- Con số / điều cần tra: biểu 5 nấc (Luật 109/2025 Điều 9 khoản 2 — đã đọc, `gross-net-01-luat-goc.md`); giảm trừ
-  15,5 triệu (Điều 10); bảo hiểm trừ trước thuế (Điều 8 khoản 2); công ty khấu trừ hằng tháng theo biểu lũy tiến
-  (NĐ 253/2026 Điều 50 — `gross-net-03-luat-goc.md`). Kiểm lại: chữ "lũy tiến từng phần" và tên "thu nhập tính thuế" đúng văn bản.
-- Luật: `docs/content/thue/thue-05-luat-goc.md` — mọi số khớp văn bản gốc. Chữ đổi theo luật: "nấc" → "bậc" (Điều 9
-  khoản 2 gọi là bậc), màn 2 thêm "chưa kể người phụ thuộc" (Điều 10 còn giảm trừ người phụ thuộc). Bài vào bậc 2 sau
-  thue-03 nên link đổi: bài này là `/chu-de/thue/4`, thue-04 lùi xuống `/chu-de/thue/5`.
-- Nhánh: `bai/thue-05` · link Preview: https://takeiteasy-29jnjfqg7-minhly-3677s-projects.vercel.app/chu-de/thue/4
-- Nhật ký: 2026-12-23 ① nhận ý (Minh chọn "thuế bậc thang" trong ý cho bài sau) · 2026-12-23 ② gửi dàn ý cho Minh · 2026-12-23 ② Minh chốt dàn ý → ③
-  · 2026-12-23 ③ tra luật xong (`thue-05-luat-goc.md`) · 2026-12-23 ④ nháp: 7 màn kể + trò phiếu lương, verify xanh (vitest 358 / e2e 154)
-  · 2026-12-23 ⑤ Minh: "ổn rồi", không sửa chữ · 2026-12-23 ⑥ soát: đọc lại 7 màn, verify xanh (vitest 358 / e2e 154); Minh dặn soát xong lên web luôn
+Không có bài đang làm.
 
 <!-- Mẫu cho một bài đang làm — chép xuống dưới, điền dần theo trạm:
 ### thue-05 · <tên tạm>
