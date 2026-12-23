@@ -1,9 +1,13 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
+import { getLesson } from "@/lib/topics";
+import { goToScreen, openCard } from "./tap-helpers";
 
-// Trò "Phiếu lương của bạn" trên trang thử /thu/phieu-luong — tiêu chí 1–8 (spec 2026-12-23-tro-phieu-luong).
+// Trò "Phiếu lương của bạn" ở màn cuối bài gross-net-03 — tiêu chí 1–8 (spec 2026-12-23-tro-phieu-luong).
 test.use({ reducedMotion: "reduce" });
 
-const URL = "/thu/phieu-luong";
+const LESSON = "/chu-de/gross-net/3";
+// số màn của trò lấy từ dữ liệu bài: thêm/bớt màn kể thì test vẫn tới đúng màn trò
+const GAME_SCREEN = (getLesson("gross-net", "3")?.lesson.card?.screens.findIndex((s) => s.kind === "payslip") ?? -1) + 1;
 const GROSS = "Lương gross (trên hợp đồng), đồng/tháng";
 const BASE = "Lương đóng bảo hiểm, đồng/tháng";
 const DEPS = "Người phụ thuộc (con, cha mẹ… đã đăng ký)";
@@ -15,8 +19,11 @@ const slip = (page: Page, id: string) => page.getByTestId(`slip-${id}`);
 const plus = (page: Page) => page.getByRole("button", { name: "thêm một người phụ thuộc" });
 const minus = (page: Page) => page.getByRole("button", { name: "bớt một người phụ thuộc" });
 
+test("bài gross-net-03 có màn trò phiếu lương", () => expect(GAME_SCREEN).toBeGreaterThan(0));
+
 async function open(page: Page) {
-  await page.goto(URL);
+  await openCard(page, LESSON);
+  await goToScreen(page, GAME_SCREEN);
   await expect(page.locator('[data-testid="payslip"][data-ready="true"]')).toBeVisible();
 }
 
@@ -252,7 +259,10 @@ for (const theme of ["light", "dark"] as const) {
     await open(page);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-    const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    // trò nằm trong khung thẻ có thanh cuộn riêng (card-body): đo cả trang lẫn khung
+    const noOverflow = async () =>
+      (await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)) &&
+      (await page.getByTestId("card-body").evaluate((el) => el.scrollWidth <= el.clientWidth));
     expect(await noOverflow()).toBe(true);
 
     const game = page.getByTestId("payslip");
@@ -282,3 +292,8 @@ for (const theme of ["light", "dark"] as const) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(390);
   });
 }
+
+test("trang thử cũ /thu/phieu-luong đã gỡ: ra 404", async ({ page }) => {
+  const res = await page.goto("/thu/phieu-luong");
+  expect(res?.status()).toBe(404);
+});
