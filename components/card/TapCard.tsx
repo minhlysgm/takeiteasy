@@ -160,9 +160,9 @@ export function TapCard({ topic, card, level }: { topic: Pick<Topic, "id" | "tit
                         {screen.say}
                       </p>
                     </>
-                  ) : (
+                  ) : screen.kind === "pick" ? (
                     <PickGame screen={screen} settling={settling} titleRef={gameTitleRef} />
-                  )}
+                  ) : null /* payslip: Task 3 */}
                 </div>
               </div>
 

@@ -3,11 +3,12 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { COIN_SPOTS } from "@/components/card/PickGame";
 import { card01 } from "@/content/topics/thue/card-01";
-import type { Card, FigurePart, Lesson, PickScreen, SayScreen, Story, Topic } from "@/content/topics/types";
+import type { Card, FigurePart, Lesson, PayslipScreen, PickScreen, SayScreen, Story, Topic } from "@/content/topics/types";
 import { story02 } from "@/content/topics/thue/story-02";
 import { story03 } from "@/content/topics/thue/story-03";
 import { story04 } from "@/content/topics/thue/story-04";
 import { story02 as grossNet02 } from "@/content/topics/gross-net/story-02";
+import { PAYSLIP_SOURCES } from "@/lib/payslip";
 import { storyProblems } from "@/lib/story";
 import {
   allCards,
@@ -175,7 +176,7 @@ describe("trò chơi 'Hôm nay bạn mua gì?'", () => {
 
   it("thuế khớp công thức; món 0đ thì có note; hũ chỉ có 3 chỗ xu", () => {
     for (const i of pick.items) {
-      if (i.tax > 0) expect(i.tax).toBe(taxIncluded(i.price, card.rate));
+      if (i.tax > 0) expect(i.tax).toBe(taxIncluded(i.price, card.rate!));
       else expect(i.note).toBeTruthy();
     }
     expect(pick.items.filter((i) => i.tax > 0).length).toBeLessThanOrEqual(COIN_SPOTS.length);
@@ -196,9 +197,15 @@ function cardProblems(c: Card): string[] {
       if (n > 35) out.push(`${at}: câu ${n} tiếng > 35`);
       return;
     }
+    if (s.kind === "payslip") {
+      if (!s.title.trim()) out.push(`${at}: payslip thiếu title`);
+      for (const line of PAYSLIP_SOURCES) if (!c.sources.includes(line)) out.push(`${at}: thiếu nguồn: ${line}`);
+      return;
+    }
+    if (c.rate === undefined) out.push(`${at}: pick cần rate`);
     for (const it of s.items) {
       if (it.tax > 0) {
-        if (it.tax !== taxIncluded(it.price, c.rate)) out.push(`${at}: ${it.id} thuế ${it.tax} sai công thức`);
+        if (c.rate !== undefined && it.tax !== taxIncluded(it.price, c.rate)) out.push(`${at}: ${it.id} thuế ${it.tax} sai công thức`);
         if (it.tax % 1000 !== 0) out.push(`${at}: ${it.id} thuế ${it.tax} không tròn nghìn`);
       } else if (!it.note) out.push(`${at}: ${it.id} thuế 0đ mà không có ghi chú`);
     }
@@ -231,6 +238,41 @@ describe("luật nội dung chạy trên mọi chủ đề → mọi thẻ → m
       "thue-01 màn 7: 4 món có thuế > 3 chỗ xu trong hũ",
       "thue-01 màn 7: yearLine phải chứa đúng một {year}",
     ]);
+  });
+});
+
+describe("cardProblems với màn payslip", () => {
+  const payslip: PayslipScreen = { kind: "payslip", title: "Phiếu lương của bạn", hint: "Kéo thanh lương, xem tiền về." };
+  const sample = (): Card => ({
+    id: "mau-01",
+    question: "Lương về còn bao nhiêu?",
+    minutes: 1,
+    screens: [payslip],
+    sourceTitle: "Số và luật lấy ở đâu?",
+    sources: [...PAYSLIP_SOURCES],
+    checkedOn: "2026-12-23",
+  });
+
+  it("thẻ có màn payslip và đủ nguồn thì đạt", () => {
+    expect(cardProblems(sample())).toEqual([]);
+  });
+
+  it("bỏ một dòng nguồn → đúng một lỗi thiếu nguồn", () => {
+    const c = sample();
+    const gone = c.sources.splice(2, 1)[0];
+    expect(cardProblems(c)).toEqual([`mau-01 màn 1: thiếu nguồn: ${gone}`]);
+  });
+
+  it("title rỗng → lỗi", () => {
+    const c = sample();
+    (c.screens[0] as PayslipScreen).title = "  ";
+    expect(cardProblems(c)).toEqual(["mau-01 màn 1: payslip thiếu title"]);
+  });
+
+  it("thẻ có pick mà không có rate → lỗi pick cần rate", () => {
+    const c: Card = structuredClone(card);
+    delete c.rate;
+    expect(cardProblems(c)).toEqual(["thue-01 màn 7: pick cần rate"]);
   });
 });
 
