@@ -98,3 +98,10 @@ test("TC14 localStorage hỏng hoặc bị chặn: trang vẫn hiện, ghi 0/3, 
   await expect(page.getByTestId("topic-progress")).toHaveText("đã hiểu 0/3 bậc");
   expect(errors).toEqual([]);
 });
+
+test("gợi ý viết tay dưới bậc 2, 3 xuống dòng cân bằng, không để một chữ lẻ ở dòng cuối", async ({ page }) => {
+  await page.goto("/chu-de/thue");
+  const hint = page.getByText("nên xong bậc 1 trước, nhưng vào luôn cũng được");
+  await expect(hint).toBeVisible();
+  expect(await hint.evaluate((e) => getComputedStyle(e).getPropertyValue("text-wrap-style") || getComputedStyle(e).getPropertyValue("text-wrap"))).toContain("balance");
+});

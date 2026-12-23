@@ -64,7 +64,7 @@ export function TopicPage({ topic, group }: { topic: Topic; group: Group }) {
               </div>
               <div className="mb-1 flex min-w-0 flex-1 flex-col gap-[6px] border-[1.5px] border-text bg-surface px-[14px] pb-[14px] pt-3">
                 <span className="text-[12px] text-muted">{`Bậc ${no} · ${LEVEL_NAMES[i]}`}</span>
-                {hint && <span className="font-hand text-[17px] leading-[1.3] text-muted">{hint}</span>}
+                {hint && <span className="font-hand text-[17px] leading-[1.3] text-muted [text-wrap:balance]">{hint}</span>}
                 {level.lessons.map((lesson, j) => {
                   const ref = refs.find((r) => r.lesson.id === lesson.id)!;
                   const seen = done.includes(lesson.id);
