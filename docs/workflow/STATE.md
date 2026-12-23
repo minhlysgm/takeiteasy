@@ -7,7 +7,7 @@
 
 _(trống — gõ "tiếp" để chọn task kế)_ · đề xuất sau task này: backlog 14 (skill biên tập thẻ chạm/bài tình huống) — cần có trước khi viết tiếp bài mới cho chủ đề Thuế (0b).
 
-Việc ngoài code còn dở: xoá DB Upstash + thu hồi khoá Anthropic tra nghĩa (Claude làm trong trình duyệt `playwright-login` sau khi Minh đăng nhập 2026-12-23).
+Việc ngoài code còn dở: xoá DB Upstash của tra nghĩa — trình duyệt `playwright-login` chưa đăng nhập Upstash (Minh đăng nhập ở đó rồi Claude xoá). Khoá Anthropic `vercel-lookup` đã xoá 2026-12-23.
 
 ## Backlog
 0i. **[S · UI] Vụn vặt từ ⑥ vụn vặt UI** (mức thấp, có từ trước): `fig-pop` trên `<text>` có thể lệch ~5px giữa hiệu ứng ở Safari (bọc `<g>`; Minh xem iPhone thật trước); "·" rơi đầu dòng + "hoàn thuế" tách dòng ở "Khái niệm sẽ gặp"; ✕ thanh trên là ký tự, nhỏ hơn nút svg; dòng "đã hiểu N/3" khác cỡ/màu giữa trang chủ và trang chủ đề; `fig-fall` bị cắt mép trên vài khung; gợi ý bậc + chữ nút "bắt đầu/đọc lại" còn nháy một khung khi tải lại cả trang; payload test chỉ kiểm bản dev (đã có luật lint chặn).
